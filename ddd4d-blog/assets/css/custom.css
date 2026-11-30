@@ -1,0 +1,27 @@
+/* Parchment look: self-hosted fonts (SIL Open Font License, latin subset from Google Fonts) */
+@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../fonts/fraunces-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/literata-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/literata-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/jetbrains-mono-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/jetbrains-mono-italic-latin.woff2") format("woff2"); }
+
+:root {
+  --MAIN-font: "Literata", Georgia, "Times New Roman", serif;
+  --MAIN-font-weight: 400;
+  --MAIN-font-variation-settings: normal;
+  --MAIN-BOLD-font-weight: 650;
+  --MAIN-TITLES-font: "Fraunces", Georgia, serif;
+  --MAIN-TITLES-font-variation-settings: normal;
+  --MAIN-TITLES-font-weight: 600;
+  --MAIN-TITLES-H1-font-variation-settings: "opsz" 120;
+  --MAIN-TITLES-H1-font-weight: 700;
+  --MAIN-TITLES-H4-font-variation-settings: normal;
+  --MAIN-TITLES-H4-font-weight: 600;
+  --CODE-font: "JetBrains Mono", Consolas, Menlo, monospace;
+  --CODE-font-weight: 400;
+  --PRINT-MAIN-font: "Literata", Georgia, serif;
+  --PRINT-CODE-font: "JetBrains Mono", Consolas, Menlo, monospace;
+  --LOGO-font: "Fraunces", Georgia, serif;
+  --LOGO-LINK-color: var(--PRIMARY-color); /* site title in the game red */
+  --LOGO-LINK-HOVER-color: var(--PRIMARY-HOVER-color);
+}

@@ -1,0 +1,53 @@
+:root {
+  /* parchment-light: derived from Tessavar's HudStyle palette */
+  --PRIMARY-color: rgba( 168, 50, 45, 1 ); /* ACCENT #A8322D: brand primary color */
+  --PRIMARY-HOVER-color: rgba( 142, 41, 36, 1 ); /* ACCENT_PRESSED #8E2924 */
+  --SECONDARY-color: rgba( 138, 83, 0, 1 ); /* SELECTION #8A5300: links */
+  --SECONDARY-HOVER-color: rgba( 154, 59, 30, 1 ); /* TALK_NAME #9A3B1E */
+  --MENU-BORDER-color: rgba( 201, 181, 140, 1 ); /* TRACK #C9B58C */
+  --MENU-TOPBAR-BORDER-color: rgba( 230, 214, 178, 1 ); /* ROW #E6D6B2 */
+  --MENU-TOPBAR-SEPARATOR-color: rgba( 201, 181, 140, 1 );
+  --MENU-HEADER-BG-color: rgba( 230, 214, 178, 1 );
+  --MENU-HEADER-BORDER-color: rgba( 230, 214, 178, 1 );
+  --MENU-SEARCH-color: rgba( 92, 72, 51, 1 ); /* MUTED #5C4833 */
+  --MENU-SEARCH-BG-color: rgba( 255, 247, 227, 1 ); /* PANEL_RAISED #FFF7E3 */
+  --MENU-SEARCH-BORDER-color: rgba( 201, 181, 140, 1 );
+  --MENU-HOME-LINK-color: rgba( 46, 34, 22, 1 ); /* TEXT #2E2216 */
+  --MENU-HOME-LINK-HOVER-color: var( --PRIMARY-color );
+  --MENU-HOME-TOP-SEPARATOR-color: rgba( 201, 181, 140, 1 );
+  --MENU-HOME-SEPARATOR-color: rgba( 201, 181, 140, 1 );
+  --MENU-HOME-BOTTOM-SEPARATOR-color: rgba( 201, 181, 140, 1 );
+  --MENU-SECTIONS-BG-color: rgba( 230, 214, 178, 1 );
+  --MENU-SECTIONS-ACTIVE-BG-color: rgba( 221, 203, 164, 1 ); /* EMPTY_STORAGE_SPACE #DDCBA4 */
+  --MENU-SECTIONS-LINK-color: rgba( 46, 34, 22, 1 );
+  --MENU-SECTIONS-LINK-HOVER-color: var( --PRIMARY-color );
+  --MENU-SECTION-ACTIVE-CATEGORY-color: rgba( 46, 34, 22, 1 );
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: rgba( 242, 207, 126, 1 ); /* SELECTED_ROW #F2CF7E */
+  --MENU-SECTION-SEPARATOR-color: rgba( 201, 181, 140, 1 );
+  --TOPBAR-BG-color: rgba( 255, 247, 227, 1 );
+  --MAIN-TOPBAR-BORDER-color: rgba( 230, 214, 178, 1 );
+  --MAIN-BG-color: rgba( 255, 247, 227, 1 );
+  --MAIN-TEXT-color: rgba( 46, 34, 22, 1 );
+  --MAIN-TITLES-TEXT-color: rgba( 46, 34, 22, 1 );
+  --CODE-theme: parchment-light; /* assets/css/chroma-parchment-light.css */
+  --CODE-BLOCK-color: rgba( 46, 34, 22, 1 );
+  --CODE-BLOCK-BG-color: rgba( 243, 231, 201, 1 ); /* PANEL #F3E7C9 */
+  --CODE-BLOCK-BORDER-color: rgba( 201, 181, 140, 1 );
+  --CODE-INLINE-color: rgba( 154, 59, 30, 1 );
+  --CODE-INLINE-BG-color: rgba( 243, 231, 201, 1 );
+  --CODE-INLINE-BORDER-color: rgba( 230, 214, 178, 1 );
+  --BROWSER-theme: light;
+  --MERMAID-theme: neutral;
+  --OPENAPI-theme: light;
+  --OPENAPI-CODE-theme: idea;
+  --BOX-CAPTION-color: rgba( 255, 247, 227, 1 );
+  --BOX-BG-color: rgba( 255, 247, 227, 1 );
+  --BOX-TEXT-color: rgba( 46, 34, 22, 1 );
+  --BOX-BLUE-color: rgba( 31, 92, 153, 1 ); /* info: MANA_INK #1F5C99 */
+  --BOX-CYAN-color: rgba( 30, 105, 100, 1 ); /* important */
+  --BOX-GREEN-color: rgba( 37, 107, 42, 1 ); /* tip: GAIN #256B2A */
+  --BOX-GREY-color: rgba( 115, 94, 72, 1 ); /* FAINT #735E48 */
+  --BOX-MAGENTA-color: rgba( 122, 59, 110, 1 ); /* caution */
+  --BOX-ORANGE-color: rgba( 138, 83, 0, 1 ); /* note: SELECTION #8A5300 */
+  --BOX-RED-color: rgba( 168, 50, 45, 1 ); /* warning: ACCENT #A8322D */
+}

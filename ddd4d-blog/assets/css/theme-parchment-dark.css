@@ -1,0 +1,53 @@
+:root {
+  /* parchment-dark: Tessavar's HudStyle palette at night */
+  --PRIMARY-color: rgba( 239, 138, 106, 1 ); /* softened ACCENT #EF8A6A */
+  --PRIMARY-HOVER-color: rgba( 247, 164, 64, 1 ); /* DESTRUCTIVE #F7A440 */
+  --SECONDARY-color: rgba( 242, 207, 126, 1 ); /* SELECTED_ROW #F2CF7E: links */
+  --SECONDARY-HOVER-color: rgba( 247, 164, 64, 1 );
+  --MENU-BORDER-color: rgba( 74, 58, 40, 1 );
+  --MENU-TOPBAR-BORDER-color: rgba( 23, 18, 13, 1 );
+  --MENU-TOPBAR-SEPARATOR-color: rgba( 74, 58, 40, 1 );
+  --MENU-HEADER-BG-color: rgba( 23, 18, 13, 1 );
+  --MENU-HEADER-BORDER-color: rgba( 23, 18, 13, 1 );
+  --MENU-SEARCH-color: rgba( 184, 168, 138, 1 );
+  --MENU-SEARCH-BG-color: rgba( 33, 25, 18, 1 );
+  --MENU-SEARCH-BORDER-color: rgba( 74, 58, 40, 1 );
+  --MENU-HOME-LINK-color: rgba( 237, 226, 200, 1 );
+  --MENU-HOME-LINK-HOVER-color: var( --PRIMARY-color );
+  --MENU-HOME-TOP-SEPARATOR-color: rgba( 74, 58, 40, 1 );
+  --MENU-HOME-SEPARATOR-color: rgba( 74, 58, 40, 1 );
+  --MENU-HOME-BOTTOM-SEPARATOR-color: rgba( 74, 58, 40, 1 );
+  --MENU-SECTIONS-BG-color: rgba( 23, 18, 13, 1 );
+  --MENU-SECTIONS-ACTIVE-BG-color: rgba( 33, 25, 18, 1 );
+  --MENU-SECTIONS-LINK-color: rgba( 221, 208, 180, 1 );
+  --MENU-SECTIONS-LINK-HOVER-color: var( --PRIMARY-color );
+  --MENU-SECTION-ACTIVE-CATEGORY-color: rgba( 242, 207, 126, 1 );
+  --MENU-SECTION-ACTIVE-CATEGORY-BG-color: rgba( 58, 43, 28, 1 );
+  --MENU-SECTION-SEPARATOR-color: rgba( 74, 58, 40, 1 );
+  --TOPBAR-BG-color: rgba( 33, 25, 18, 1 );
+  --MAIN-TOPBAR-BORDER-color: rgba( 74, 58, 40, 1 );
+  --MAIN-BG-color: rgba( 33, 25, 18, 1 );
+  --MAIN-TEXT-color: rgba( 237, 226, 200, 1 );
+  --MAIN-TITLES-TEXT-color: rgba( 243, 231, 201, 1 );
+  --CODE-theme: parchment-dark; /* assets/css/chroma-parchment-dark.css */
+  --CODE-BLOCK-color: rgba( 237, 226, 200, 1 );
+  --CODE-BLOCK-BG-color: rgba( 23, 18, 13, 1 );
+  --CODE-BLOCK-BORDER-color: rgba( 74, 58, 40, 1 );
+  --CODE-INLINE-color: rgba( 239, 138, 106, 1 );
+  --CODE-INLINE-BG-color: rgba( 23, 18, 13, 1 );
+  --CODE-INLINE-BORDER-color: rgba( 74, 58, 40, 1 );
+  --BROWSER-theme: dark;
+  --MERMAID-theme: dark;
+  --OPENAPI-theme: dark;
+  --OPENAPI-CODE-theme: obsidian;
+  --BOX-CAPTION-color: rgba( 23, 18, 13, 1 );
+  --BOX-BG-color: rgba( 26, 20, 15, 1 );
+  --BOX-TEXT-color: rgba( 237, 226, 200, 1 );
+  --BOX-BLUE-color: rgba( 141, 187, 234, 1 );
+  --BOX-CYAN-color: rgba( 127, 200, 194, 1 );
+  --BOX-GREEN-color: rgba( 127, 207, 131, 1 );
+  --BOX-GREY-color: rgba( 184, 168, 138, 1 );
+  --BOX-MAGENTA-color: rgba( 215, 155, 203, 1 );
+  --BOX-ORANGE-color: rgba( 247, 164, 64, 1 );
+  --BOX-RED-color: rgba( 239, 138, 106, 1 );
+}

@@ -5,7 +5,7 @@ theme = 'hugo-theme-relearn'
 
 [params]
   linkTitle = "DDD Blog"
-  themeVariant = ['auto', 'zen-light', 'zen-dark']
+  themeVariant = ['auto', 'parchment-light', 'parchment-dark']
   disableLandingPageButton = true
   showVisitedLinks = true
   highlightWrap = false
@@ -19,4 +19,4 @@ theme = 'hugo-theme-relearn'
 [markup]
   [markup.highlight]
     lineNos = true
-    style = 'catppuccin-latte'
+    noClasses = false # colours come from assets/css/chroma-parchment-*.css
