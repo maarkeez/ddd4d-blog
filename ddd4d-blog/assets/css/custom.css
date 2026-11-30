@@ -25,3 +25,9 @@
   --LOGO-LINK-color: var(--PRIMARY-color); /* site title in the game red */
   --LOGO-LINK-HOVER-color: var(--PRIMARY-HOVER-color);
 }
+
+/* Titles in normal case instead of the theme's all caps */
+h1,
+#R-sidebar .nav-title {
+  text-transform: none;
+}
