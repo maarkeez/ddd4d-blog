@@ -61,6 +61,10 @@ tags = ['tessavar', 'event-sourcing']
 - No `diataxis` and no `topics`. Use tags (such as `bounded-context`) to connect a part to related notes.
 - A new saga is a folder `content/sagas/<slug>/_index.md` with `title`, `description`, `status` (`ongoing` or `finished`), `weight`, and optionally `plannedParts` to show a progress bar. Keep the `{{< saga-parts >}}` line in its body.
 
+## Diagrams
+
+Diagrams are hand-drawn SVGs in the Excalidraw look, made with `tools/sketch` and stored next to the post in its page bundle (`content/notes/<slug>/index.md`). Write a board file in `tools/sketch/boards/<slug>.mjs`, run it with `node`, and embed each SVG with `{{< sketch src="<name>.svg" >}}`. See `tools/sketch/boards/your-first-event-storming-session.mjs` for an example.
+
 ## Where things show up
 
 - **Home**: one card per topic with a 2×2 grid of Diátaxis types (newest note of each type), the saga shelf, the 8 latest notes and saga parts, and the most used tags.
