@@ -3,6 +3,7 @@
 @font-face { font-family: "Literata"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/literata-normal-latin.woff2") format("woff2"); }
 @font-face { font-family: "Literata"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/literata-italic-latin.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/jetbrains-mono-normal-latin.woff2") format("woff2"); }
+@font-face { font-family: "Excalifont"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/excalifont-latin.woff2") format("woff2"); } /* Excalidraw's hand-drawn font (OFL), for {{< sketch >}} diagrams */
 @font-face { font-family: "JetBrains Mono"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/jetbrains-mono-italic-latin.woff2") format("woff2"); }
 
 :root {
@@ -118,3 +119,7 @@ h1,
 #R-body ol.ddd4d-parts li { margin: .5rem 0; }
 .ddd4d-parts time { font-family: var(--CODE-font); font-size: .75rem; color: var(--DDD4D-muted); margin-left: .4rem; }
 .ddd4d-parts p { margin: .1rem 0 0; color: var(--DDD4D-muted); font-size: .92rem; }
+
+/* Hand-drawn diagrams ({{< sketch >}}, made with tools/sketch) */
+.sketch { margin: 1.5rem 0; text-align: center; color: var(--MAIN-TEXT-color); }
+.sketch svg { max-width: 100%; height: auto; }

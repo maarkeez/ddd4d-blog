@@ -1,0 +1,9 @@
+{
+  "name": "ddd4d-sketch",
+  "private": true,
+  "type": "module",
+  "description": "Hand-drawn SVG diagrams for the DDD4D blog",
+  "dependencies": {
+    "roughjs": "4.6.6"
+  }
+}

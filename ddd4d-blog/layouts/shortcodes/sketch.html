@@ -1,0 +1,8 @@
+{{- /* Inline a hand-drawn diagram (SVG in the page bundle, made with tools/sketch) so it follows the page font and theme.
+     Usage: {{< sketch src="board-1-events.svg" >}} */ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src -}}
+<figure class="sketch">{{ .Content | safeHTML }}</figure>
+{{- else -}}
+{{- errorf "sketch: %q not found next to %s" $src $.Page.File.Path -}}
+{{- end -}}
