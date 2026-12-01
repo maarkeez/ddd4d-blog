@@ -1,6 +1,6 @@
 +++
 title = 'Your first Event Storming session'
-date = '2026-12-01T20:25:00+01:00'
+date = '2026-06-14'
 draft = false
 description = 'Build your first Event Storming board, step by step, for a simple book tracking application.'
 

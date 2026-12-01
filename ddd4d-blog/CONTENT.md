@@ -19,12 +19,18 @@ hugo new content sagas/tessavar-devlog/saving-games-as-events.md
 
 New files start as `draft = true`. Set it to `false` to publish.
 
+## The date is when the idea was consolidated
+
+A post's `date` is the day the idea was first consolidated in Obsidian, not the day it went on the blog. Ideas mature as notes for a while before they are published, and the date should say when the thinking happened. Write it as a plain day, such as `date = '2026-06-14'`. Everything that sorts or shows dates (Latest, topic grids, saga part lists, the date under each title) uses this value.
+
+The archetypes fill in today's date. Replace it with the consolidation date before publishing. Never use a future date: Hugo does not build pages dated in the future.
+
 ## Notes
 
 ```toml
 +++
 title = 'Why a sword means two things'
-date = '2026-12-01T18:00:00+01:00'
+date = '2026-11-20'                       # day the idea was consolidated
 draft = false
 description = 'The same word, two models, one translation.'
 diataxis = ['explanation']                # exactly one
@@ -49,7 +55,7 @@ tags = ['bounded-context', 'ubiquitous-language']
 ```toml
 +++
 title = 'Saving games as events'
-date = '2026-12-01T18:00:00+01:00'
+date = '2026-11-20'                       # day the idea was consolidated
 draft = false
 description = 'Why Tessavar stores every move instead of the board.'
 weight = 5                                 # part number

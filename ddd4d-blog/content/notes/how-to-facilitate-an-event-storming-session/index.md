@@ -1,6 +1,6 @@
 +++
 title = 'How to facilitate an Event Storming session'
-date = '2026-12-01T22:15:00+01:00'
+date = '2026-06-15'
 draft = false
 description = 'Prepare and run an Event Storming workshop, from an empty wall to a timeline, its open questions and candidate boundaries.'
 
