@@ -1,0 +1,26 @@
+{{- $saga := . }}
+{{- $parts := $saga.RegularPages.ByWeight }}
+{{- $count := len $parts }}
+<article class="ddd4d-saga">
+  <div class="ddd4d-saga-text">
+    <div class="ddd4d-row">
+      <h3><a href="{{ $saga.RelPermalink }}">{{ $saga.LinkTitle }}</a></h3>
+      <span class="dx dx-saga">Saga{{ if $count }} · {{ $count }} {{ cond (eq $count 1) "part" "parts" }}{{ end }}{{ with $saga.Params.status }} · {{ . }}{{ end }}</span>
+    </div>
+    <p>{{ $saga.Description }}</p>
+    {{- with $saga.Params.plannedParts }}{{ if gt $count 0 }}
+    <div class="ddd4d-progress" role="img" aria-label="{{ $count }} of {{ . }} parts"><i style="width:{{ math.Min 100 (div (mul $count 100.0) .) }}%"></i></div>
+    {{- end }}{{ end }}
+    {{- if gt $count 1 }}
+    <small>Latest: part {{ $count }}, “{{ (index $parts (sub $count 1)).LinkTitle }}”</small>
+    {{- end }}
+  </div>
+  <div class="ddd4d-btns">
+    {{- if gt $count 0 }}
+    <a class="ddd4d-btn is-primary" href="{{ (index $parts 0).RelPermalink }}">Start at part 1</a>
+    {{- if gt $count 1 }}<a class="ddd4d-btn" href="{{ (index $parts (sub $count 1)).RelPermalink }}">Read part {{ $count }}</a>{{ end }}
+    {{- else }}
+    <span class="ddd4d-soon">Part 1 coming soon</span>
+    {{- end }}
+  </div>
+</article>

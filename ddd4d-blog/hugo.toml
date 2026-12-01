@@ -9,6 +9,30 @@ theme = 'hugo-theme-relearn'
   disableLandingPageButton = true
   showVisitedLinks = true
   highlightWrap = false
+  disableShortcutsTitle = false
+  # Order of the Diátaxis types wherever they are listed
+  diataxisOrder = ['tutorial', 'how-to', 'explanation', 'reference']
+
+# Three ways to classify a note (see CONTENT.md):
+#   topics   = hand-picked subjects (content/topics/<slug>/_index.md)
+#   diataxis = tutorial | how-to | explanation | reference (one per note)
+#   tags     = free-form Zettelkasten tags
+# Sagas are not a taxonomy: each saga is a folder under content/sagas/ read in order.
+[taxonomies]
+  topic = 'topics'
+  diataxis = 'diataxis'
+  tag = 'tags'
+
+[[menu.shortcuts]]
+  name = 'Topics'
+  pageRef = '/topics'
+  pre = '<i class="fa-fw fas fa-compass"></i> '
+  weight = 10
+[[menu.shortcuts]]
+  name = 'Tags'
+  pageRef = '/tags'
+  pre = '<i class="fa-fw fas fa-tags"></i> '
+  weight = 20
 [caches]
   [caches.images]
     dir = ':cacheDir/images'
@@ -20,3 +44,14 @@ theme = 'hugo-theme-relearn'
   [markup.highlight]
     lineNos = true
     noClasses = false # colours come from assets/css/chroma-parchment-*.css
+# "Related notes" at the end of each note: shared tags count most, then shared topics
+[related]
+  includeNewer = true
+  threshold = 50
+  toLower = true
+  [[related.indices]]
+    name = 'tags'
+    weight = 100
+  [[related.indices]]
+    name = 'topics'
+    weight = 40

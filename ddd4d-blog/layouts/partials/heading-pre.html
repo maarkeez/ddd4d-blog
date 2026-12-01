@@ -1,0 +1,12 @@
+{{- .Params.headingPre | safeHTML }}
+{{- if and .IsPage (in (slice "notes" "sagas") .Section) }}
+<div class="ddd4d-meta">
+  {{ partial "ddd4d/badge.html" . }}
+  {{- if eq .Section "sagas" }}
+  <span>of <a href="{{ .Parent.RelPermalink }}">{{ .Parent.LinkTitle }}</a></span>
+  {{- else }}
+  {{- range .GetTerms "topics" }}<a class="ddd4d-topic-link" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  {{- end }}
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+</div>
+{{- end }}

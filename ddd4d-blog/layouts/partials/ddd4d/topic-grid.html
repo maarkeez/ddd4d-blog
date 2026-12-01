@@ -1,0 +1,27 @@
+{{- /* 2×2 grid of Diátaxis types for one topic term page. Context: dict "topic" page "full" bool */ -}}
+{{- $topic := .topic }}
+{{- $full := .full }}
+<div class="ddd4d-quad{{ if $full }} is-full{{ end }}">
+{{- range site.Params.diataxisOrder }}
+  {{- $type := site.GetPage (printf "/diataxis/%s" .) }}
+  {{- $notes := (intersect $topic.Pages $type.Pages).ByDate.Reverse }}
+  <section class="ddd4d-cell">
+    <a class="dx dx-{{ . }}" href="{{ $type.RelPermalink }}">{{ $type.LinkTitle }}</a>
+    {{- if $full }}
+    <p class="ddd4d-cell-desc">{{ $type.Description }}</p>
+    {{- with $notes }}
+    <ul>{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+    {{- else }}
+    <p class="ddd4d-soon">Nothing yet.</p>
+    {{- end }}
+    {{- else }}
+    {{- with index $notes 0 }}
+    <a class="ddd4d-cell-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    <small>{{ len $notes }} {{ cond (eq (len $notes) 1) "note" "notes" }}</small>
+    {{- else }}
+    <span class="ddd4d-soon">Coming soon</span>
+    {{- end }}
+    {{- end }}
+  </section>
+{{- end }}
+</div>

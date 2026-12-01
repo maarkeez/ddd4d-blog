@@ -1,0 +1,8 @@
+<li class="ddd4d-note-row">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time>
+  <span class="ddd4d-note-main">
+    <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    {{- if and (eq .Section "sagas") .Parent }}<small>{{ .Parent.LinkTitle }}</small>{{ else }}{{ with .GetTerms "topics" }}<small>{{ range $i, $t := . }}{{ if $i }}, {{ end }}{{ $t.LinkTitle }}{{ end }}</small>{{ end }}{{ end }}
+  </span>
+  {{ partial "ddd4d/badge.html" . }}
+</li>

@@ -1,0 +1,72 @@
+# How content is organised
+
+The home page and navigation are generated from front matter. Follow these rules and new posts land in the right place automatically.
+
+## Two kinds of post
+
+| Kind | Folder | Read | Classified by |
+| --- | --- | --- | --- |
+| **Note** | `content/notes/<slug>.md` | in any order | one Diátaxis type, one or more topics, free tags |
+| **Saga part** | `content/sagas/<saga>/<slug>.md` | in order, part 1 first | its saga and `weight` (part number), free tags. No Diátaxis type |
+
+Create them from the archetypes so the front matter is right:
+
+```sh
+cd ddd4d-blog
+hugo new content notes/why-a-sword-means-two-things.md
+hugo new content sagas/tessavar-devlog/saving-games-as-events.md
+```
+
+New files start as `draft = true`. Set it to `false` to publish.
+
+## Notes
+
+```toml
++++
+title = 'Why a sword means two things'
+date = '2026-12-01T18:00:00+01:00'
+draft = false
+description = 'The same word, two models, one translation.'
+diataxis = ['explanation']                # exactly one
+topics = ['domain-driven-design']         # one or more
+tags = ['bounded-context', 'ubiquitous-language']
++++
+```
+
+- **`diataxis`**: exactly one of `tutorial`, `how-to`, `explanation`, `reference`.
+  - *tutorial*: learning by doing, a guided first run with a working result at the end.
+  - *how-to*: steps to reach one goal, for a reader who knows the basics.
+  - *explanation*: background and reasons, the "why".
+  - *reference*: exact facts to look up: patterns, notation, checklists.
+  
+  If a draft mixes two types, split it into two notes and link them.
+- **`topics`**: slugs of folders in `content/topics/`. Topics are chosen by hand. To add one, create `content/topics/<slug>/_index.md` with `title`, `linkTitle` (short name), `description` (one sentence) and `weight` (order on the home page).
+- **`tags`**: lowercase, words joined by dashes, singular (`aggregate`, not `Aggregates`). Reuse existing tags before inventing new ones. Tags drive "Related notes" at the end of every post, so they are how ideas link across topics and sagas.
+- **`description`**: one sentence. Shown in lists and search.
+
+## Saga parts
+
+```toml
++++
+title = 'Saving games as events'
+date = '2026-12-01T18:00:00+01:00'
+draft = false
+description = 'Why Tessavar stores every move instead of the board.'
+weight = 5                                 # part number
+tags = ['tessavar', 'event-sourcing']
++++
+```
+
+- `weight` is the part number and sets the reading order and the previous/next links.
+- No `diataxis` and no `topics`. Use tags (such as `bounded-context`) to connect a part to related notes.
+- A new saga is a folder `content/sagas/<slug>/_index.md` with `title`, `description`, `status` (`ongoing` or `finished`), `weight`, and optionally `plannedParts` to show a progress bar. Keep the `{{< saga-parts >}}` line in its body.
+
+## Where things show up
+
+- **Home**: one card per topic with a 2×2 grid of Diátaxis types (newest note of each type), the saga shelf, the 8 latest notes and saga parts, and the most used tags.
+- **Topic page** (`/topics/<slug>/`): every note of that topic grouped by Diátaxis type.
+- **All notes** (`/notes/`): everything, newest first.
+- **Tags** (`/tags/`): the Zettelkasten index.
+- Every note and saga part shows its type or part number above the title and related notes at the end.
+
+The templates for all of this are in `layouts/home/`, `layouts/topics/`, `layouts/partials/ddd4d/` and `layouts/shortcodes/`. Styles are at the end of `assets/css/custom.css`.

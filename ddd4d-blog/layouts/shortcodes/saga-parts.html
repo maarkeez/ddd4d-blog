@@ -1,0 +1,7 @@
+{{- /* The parts of the current saga, in reading order. */ -}}
+{{- $parts := .Page.RegularPages.ByWeight }}
+{{- with $parts }}
+<ol class="ddd4d-parts">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ with .Description }}<p>{{ . }}</p>{{ end }}</li>{{ end }}</ol>
+{{- else }}
+<p class="ddd4d-empty">Part 1 is coming soon.</p>
+{{- end }}
