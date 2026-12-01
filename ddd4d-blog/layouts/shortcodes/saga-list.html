@@ -1,0 +1,2 @@
+{{- /* Every saga as a card. */ -}}
+<div class="ddd4d-stack">{{ range (site.GetPage "/sagas").Sections.ByWeight }}{{ partial "ddd4d/saga-card.html" . }}{{ end }}</div>

@@ -1,0 +1,22 @@
+{{- if and .IsPage (eq .Section "sagas") }}
+  {{- $parts := .Parent.RegularPages.ByWeight }}
+  {{- $n := partial "ddd4d/part-number.html" . }}
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts">
+    {{- if gt $n 1 }}{{ with index $parts (sub $n 2) }}<a href="{{ .RelPermalink }}"><small>← Part {{ sub $n 1 }}</small>{{ .LinkTitle }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+    {{- if lt $n (len $parts) }}{{ with index $parts $n }}<a class="is-next" href="{{ .RelPermalink }}"><small>Part {{ add $n 1 }} →</small>{{ .LinkTitle }}</a>{{ end }}{{ else }}<span class="ddd4d-soon">{{ if eq .Parent.Params.status "finished" }}The end.{{ else }}Next part coming soon.{{ end }}</span>{{ end }}
+  </nav>
+{{- end }}
+{{- if and .IsPage (in (slice "notes" "sagas") .Section) }}
+  {{- $self := . }}
+  {{- $related := slice }}
+  {{- range site.RegularPages.Related . }}
+    {{- /* Other parts of the same saga are already linked by the part navigation */ -}}
+    {{- if not (and (eq $self.Section "sagas") (eq .Section "sagas") (eq .Parent $self.Parent)) }}{{ $related = $related | append . }}{{ end }}
+  {{- end }}
+  {{- with first 5 $related }}
+  <section class="ddd4d-related">
+    <h2>Related notes</h2>
+    <ul class="ddd4d-latest">{{ range . }}{{ partial "ddd4d/note-row.html" . }}{{ end }}</ul>
+  </section>
+  {{- end }}
+{{- end }}

@@ -1,0 +1,6 @@
+{{- /* Every note and saga part, newest first. */ -}}
+{{- with where site.RegularPages "Section" "in" (slice "notes" "sagas") }}
+<ul class="ddd4d-latest">{{ range .ByDate.Reverse }}{{ partial "ddd4d/note-row.html" . }}{{ end }}</ul>
+{{- else }}
+<p class="ddd4d-empty">No notes yet.</p>
+{{- end }}

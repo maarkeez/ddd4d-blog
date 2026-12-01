@@ -1,0 +1,52 @@
+{{- /* DDD4D home: intro, topic hubs, sagas, latest, tags. See CONTENT.md for the content model. */ -}}
+{{- $topics := (site.GetPage "/topics").Pages.ByWeight }}
+{{- $sagas := (site.GetPage "/sagas").Sections.ByWeight }}
+{{- $latest := where site.RegularPages "Section" "in" (slice "notes" "sagas") }}
+<article class="home ddd4d-home">
+  <header class="headline">
+    {{- partial "content-header.html" . }}
+  </header>
+  <h1 class="ddd4d-home-title">Notes on modelling software, and a game built with them</h1>
+  <div class="ddd4d-intro">{{ .Content }}</div>
+
+  <section class="ddd4d-section" aria-labelledby="ddd4d-topics">
+    <div class="ddd4d-section-h"><h2 id="ddd4d-topics">Topics</h2><a href="{{ (site.GetPage "/diataxis").RelPermalink }}">What the four types mean</a></div>
+    <div class="ddd4d-hubs">
+    {{- range $topics }}
+      {{- $n := len .Pages }}
+      <article class="ddd4d-hub">
+        <div class="ddd4d-row"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>{{ if $n }}<a class="ddd4d-more" href="{{ .RelPermalink }}">All {{ $n }} →</a>{{ end }}</div>
+        <p>{{ .Description }}</p>
+        {{ partial "ddd4d/topic-grid.html" (dict "topic" . "full" false) }}
+      </article>
+    {{- end }}
+    </div>
+  </section>
+
+  {{- with $sagas }}
+  <section class="ddd4d-section" aria-labelledby="ddd4d-sagas">
+    <div class="ddd4d-section-h"><h2 id="ddd4d-sagas">Sagas · read in order</h2><a href="{{ (site.GetPage "/sagas").RelPermalink }}">All sagas →</a></div>
+    <div class="ddd4d-stack">{{ range . }}{{ partial "ddd4d/saga-card.html" . }}{{ end }}</div>
+  </section>
+  {{- end }}
+
+  <section class="ddd4d-section" aria-labelledby="ddd4d-latest">
+    <div class="ddd4d-section-h"><h2 id="ddd4d-latest">Latest</h2>{{ with $latest }}<a href="{{ (site.GetPage "/notes").RelPermalink }}">All notes →</a>{{ end }}</div>
+    {{- with $latest }}
+    <ul class="ddd4d-latest">{{ range first 8 .ByDate.Reverse }}{{ partial "ddd4d/note-row.html" . }}{{ end }}</ul>
+    {{- else }}
+    <p class="ddd4d-empty">The first notes are on their way. New tutorials, guides and saga parts will show up here, newest first.</p>
+    {{- end }}
+  </section>
+
+  {{- with site.Taxonomies.tags }}
+  <section class="ddd4d-section" aria-labelledby="ddd4d-tags">
+    <div class="ddd4d-section-h"><h2 id="ddd4d-tags">Tags</h2><a href="{{ (site.GetPage "/tags").RelPermalink }}">All tags →</a></div>
+    <ul class="ddd4d-tagstrip">{{ range first 24 .ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ path.Base .Page.RelPermalink }}</a><sup>{{ .Count }}</sup></li>{{ end }}</ul>
+  </section>
+  {{- end }}
+
+  <footer class="footline">
+    {{- partial "content-footer.html" . }}
+  </footer>
+</article>

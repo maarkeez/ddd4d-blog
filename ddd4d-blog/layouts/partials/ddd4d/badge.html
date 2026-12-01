@@ -1,0 +1,10 @@
+{{- /* Small label for a page: its Diátaxis type, or "Saga · part N" for a saga part. */ -}}
+{{- $p := . }}
+{{- if and $p.IsPage (eq $p.Section "sagas") }}
+  {{- $n := partial "ddd4d/part-number.html" $p }}
+  <a class="dx dx-saga" href="{{ $p.Parent.RelPermalink }}">Saga · part {{ $n }}</a>
+{{- else }}
+  {{- range first 1 ($p.GetTerms "diataxis") }}
+  <a class="dx dx-{{ path.Base .RelPermalink }}" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+  {{- end }}
+{{- end }}

@@ -1,0 +1,4 @@
+{{- /* Position (1-based) of a saga part inside its saga, by weight. */ -}}
+{{- $n := 0 }}
+{{- range $i, $q := .Parent.RegularPages.ByWeight }}{{ if eq $q $ }}{{ $n = add $i 1 }}{{ end }}{{ end }}
+{{- return $n }}

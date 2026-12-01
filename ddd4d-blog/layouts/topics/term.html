@@ -1,0 +1,24 @@
+{{- define "storeOutputFormat" }}
+	{{- .Store.Set "relearnOutputFormat" "html" }}
+{{- end }}
+{{- define "body" }}
+<article class="ddd4d-topic">
+  <header class="headline"></header>
+  <h1 id="{{ .Title | anchorize }}">{{ .Title }}</h1>
+  {{ with .Description }}<p class="ddd4d-intro">{{ . }}</p>{{ end }}
+  {{ .Content }}
+  {{ partial "ddd4d/topic-grid.html" (dict "topic" . "full" true) }}
+  {{- with .Pages }}
+  {{- $tags := dict }}
+  {{- range . }}{{ range .GetTerms "tags" }}{{ $tags = merge $tags (dict (path.Base .RelPermalink) .RelPermalink) }}{{ end }}{{ end }}
+  {{- with $tags }}
+  <section class="ddd4d-section"><div class="ddd4d-section-h"><h2>Tags in this topic</h2></div>
+  <ul class="ddd4d-tagstrip">{{ range $name, $url := . }}<li><a href="{{ $url }}">#{{ $name }}</a></li>{{ end }}</ul></section>
+  {{- end }}
+  {{- end }}
+  <footer class="footline"></footer>
+</article>
+{{- end }}
+{{- define "menu" }}
+	{{- partial "menu.html" . }}
+{{- end }}
