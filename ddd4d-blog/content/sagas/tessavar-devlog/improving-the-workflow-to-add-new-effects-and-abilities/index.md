@@ -28,19 +28,7 @@ First, the targeting model initially assumed that an ability affected a single e
 
 Second, the responsibilities between abilities, effects and battle units weren't clear enough. The timing of an effect could be defined by the ability, while the effect itself implicitly contained rules about who should receive it. For example, an effect could effectively mean "apply X to a nearby ally". The target wasn't really a domain concept yet: it was hidden inside the effect type, sometimes resulting in long effect names that encoded too much information. This led to special rules during resolution: if the effect was one type and the ability application another type, do something different from the normal behaviour.
 
-The third problem was even more restrictive: all effects of an ability were effectively applied to the same target. That meant I couldn't naturally express something like this:
-
-```text
-Blood Sacrifice
-
-Target:
-    Enemy
-
-Effects:
-
-    Damage(10) → SelectedTarget
-    Damage(5)  → Caster
-```
+The third problem was even more restrictive: all effects of an ability were effectively applied to the same target. That meant I couldn't naturally express an ability like **Blood Sacrifice**. It targets an enemy and has two effects: 10 damage to the selected target, and 5 damage to the caster.
 
 The selected target was being treated as though it were the target of every effect.
 
