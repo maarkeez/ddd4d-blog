@@ -1,6 +1,6 @@
 +++
 title = '{{ replace .File.ContentBaseName "-" " " | strings.FirstUpper }}'
-# Day the idea was first consolidated in Obsidian, not the publish day (see CONTENT.md)
+# Publishing slot: next Tuesday or Thursday after the newest post (see CONTENT.md)
 date = '{{ now.Format "2006-01-02" }}'
 draft = true
 description = ''

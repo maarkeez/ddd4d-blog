@@ -1,6 +1,6 @@
 +++
 title = 'How to resolve common problems in an Event Storming session'
-date = '2026-06-15'
+date = '2025-11-18'
 draft = false
 description = 'Get an Event Storming workshop back on track when time runs short, the board grows too large, or the room stops agreeing.'
 

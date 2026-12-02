@@ -1,6 +1,6 @@
 +++
 title = 'Why Event Storming uses past tense'
-date = '2026-06-14'
+date = '2025-12-11'
 draft = false
 description = 'Why every event on an Event Storming board is written in the past tense, and what that small rule does for the team in the room.'
 

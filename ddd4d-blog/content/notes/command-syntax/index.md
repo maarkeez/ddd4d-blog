@@ -1,6 +1,6 @@
 +++
 title = 'Command syntax'
-date = '2026-06-14'
+date = '2025-12-02'
 draft = false
 description = 'How to name a command in Event Storming: the format, examples from the book tracking domain, and names to avoid.'
 

@@ -1,7 +1,8 @@
 +++
 title = 'Color legend'
-date = '2026-06-14'
+date = '2025-11-25'
 draft = false
+featured = ['event-storming']
 description = 'Which sticky note color stands for which Event Storming element, and where each note goes on the board.'
 
 diataxis = ['reference']

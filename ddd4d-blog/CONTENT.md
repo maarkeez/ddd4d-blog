@@ -19,18 +19,18 @@ hugo new content sagas/tessavar-devlog/saving-games-as-events.md
 
 New files start as `draft = true`. Set it to `false` to publish.
 
-## The date is when the idea was consolidated
+## The date is the post's publishing slot
 
-A post's `date` is the day the idea was first consolidated in Obsidian, not the day it went on the blog. Ideas mature as notes for a while before they are published, and the date should say when the thinking happened. Write it as a plain day, such as `date = '2026-06-14'`. Everything that sorts or shows dates (Latest, topic grids, saga part lists, the date under each title) uses this value.
+Posts come out on a fixed rhythm, one every Tuesday and Thursday. A post's `date` is its slot: the next Tuesday or Thursday after the newest published post (notes and saga parts share one schedule). Write it as a plain day, such as `date = '2025-12-18'`. Everything that sorts or shows dates (Latest, topic grids, saga part lists, the date under each title) uses this value.
 
-The archetypes fill in today's date. Replace it with the consolidation date before publishing. Never use a future date: Hugo does not build pages dated in the future.
+The archetypes fill in today's date. Replace it with the slot before publishing. Never use a future date: Hugo does not build pages dated in the future.
 
 ## Notes
 
 ```toml
 +++
 title = 'Why a sword means two things'
-date = '2026-11-20'                       # day the idea was consolidated
+date = '2025-12-18'                       # next Tuesday or Thursday slot
 draft = false
 description = 'The same word, two models, one translation.'
 diataxis = ['explanation']                # exactly one
@@ -49,13 +49,14 @@ tags = ['bounded-context', 'ubiquitous-language']
 - **`topics`**: slugs of folders in `content/topics/`. Topics are chosen by hand. To add one, create `content/topics/<slug>/_index.md` with `title`, `linkTitle` (short name), `description` (one sentence) and `weight` (order on the home page).
 - **`tags`**: lowercase, words joined by dashes, singular (`aggregate`, not `Aggregates`). Reuse existing tags before inventing new ones. Tags drive "Related notes" at the end of every post, so they are how ideas link across topics and sagas.
 - **`description`**: one sentence. Shown in lists and search.
+- **`featured`** (optional): topic slugs whose home page card should show this note in its Diátaxis slot, such as `featured = ['event-storming']`. Feature at most one note per type and topic. A slot with no featured note shows the newest note of that type.
 
 ## Saga parts
 
 ```toml
 +++
 title = 'Saving games as events'
-date = '2026-11-20'                       # day the idea was consolidated
+date = '2025-12-18'                       # next Tuesday or Thursday slot
 draft = false
 description = 'Why Tessavar stores every move instead of the board.'
 weight = 5                                 # part number
@@ -73,7 +74,7 @@ Diagrams are hand-drawn SVGs in the Excalidraw look, made with `tools/sketch` an
 
 ## Where things show up
 
-- **Home**: one card per topic with a 2×2 grid of Diátaxis types (newest note of each type), the saga shelf, the 8 latest notes and saga parts, and the most used tags.
+- **Home**: one card per topic with a 2×2 grid of Diátaxis types (the featured note of each type, or the newest one), the saga shelf, the 8 latest notes and saga parts, and the most used tags.
 - **Topic page** (`/topics/<slug>/`): every note of that topic grouped by Diátaxis type.
 - **All notes** (`/notes/`): everything, newest first.
 - **Tags** (`/tags/`): the Zettelkasten index.

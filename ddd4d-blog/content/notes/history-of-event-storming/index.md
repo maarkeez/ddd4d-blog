@@ -1,7 +1,8 @@
 +++
 title = 'History of Event Storming'
-date = '2026-06-14'
+date = '2025-12-04'
 draft = false
+featured = ['event-storming']
 description = 'Where Event Storming came from, what shaped it, and how one workshop grew into three formats.'
 
 diataxis = ['explanation']

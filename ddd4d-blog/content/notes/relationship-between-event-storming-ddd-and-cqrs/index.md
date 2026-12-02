@@ -1,6 +1,6 @@
 +++
 title = 'Relationship between Event Storming, DDD and CQRS'
-date = '2026-06-14'
+date = '2025-12-09'
 draft = false
 description = 'Why Event Storming fits so well with Domain-Driven Design and CQRS, and why it depends on neither.'
 

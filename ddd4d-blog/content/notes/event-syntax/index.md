@@ -1,6 +1,6 @@
 +++
 title = 'Event syntax'
-date = '2026-06-14'
+date = '2025-11-27'
 draft = false
 description = 'How to name an event in Event Storming: the format, examples from the book tracking domain, and names to avoid.'
 

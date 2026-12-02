@@ -1,7 +1,8 @@
 +++
 title = 'Your first Event Storming session'
-date = '2026-06-14'
+date = '2025-11-11'
 draft = false
+featured = ['event-storming']
 description = 'Build your first Event Storming board, step by step, for a simple book tracking application.'
 
 diataxis = ['tutorial']

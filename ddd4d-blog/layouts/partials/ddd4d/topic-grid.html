@@ -1,5 +1,8 @@
-{{- /* 2×2 grid of Diátaxis types for one topic term page. Context: dict "topic" page "full" bool */ -}}
+{{- /* 2×2 grid of Diátaxis types for one topic term page. Context: dict "topic" page "full" bool
+     Compact grid (home page): each cell shows the note whose `featured` list names this topic,
+     or the newest note of that type when none is featured. */ -}}
 {{- $topic := .topic }}
+{{- $slug := $topic.Data.Term | default (path.Base $topic.RelPermalink) }}
 {{- $full := .full }}
 <div class="ddd4d-quad{{ if $full }} is-full{{ end }}">
 {{- range site.Params.diataxisOrder }}
@@ -15,7 +18,9 @@
     <p class="ddd4d-soon">Nothing yet.</p>
     {{- end }}
     {{- else }}
-    {{- with index $notes 0 }}
+    {{- $pick := index $notes 0 }}
+    {{- range $notes }}{{ if in (.Params.featured | default slice) $slug }}{{ $pick = . }}{{ break }}{{ end }}{{ end }}
+    {{- with $pick }}
     <a class="ddd4d-cell-title" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
     <small>{{ len $notes }} {{ cond (eq (len $notes) 1) "note" "notes" }}</small>
     {{- else }}

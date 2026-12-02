@@ -1,7 +1,8 @@
 +++
 title = 'How to facilitate an Event Storming session'
-date = '2026-06-15'
+date = '2025-11-13'
 draft = false
+featured = ['event-storming']
 description = 'Prepare and run an Event Storming workshop, from an empty wall to a timeline, its open questions and candidate boundaries.'
 
 diataxis = ['how-to']

@@ -1,6 +1,6 @@
 +++
 title = 'Actor definitions'
-date = '2026-06-14'
+date = '2025-11-20'
 draft = false
 description = 'What an actor is in Event Storming, how to draw one, and how it differs from an entity with the same name.'
 

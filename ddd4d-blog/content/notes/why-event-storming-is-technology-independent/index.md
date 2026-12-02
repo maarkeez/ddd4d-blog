@@ -1,6 +1,6 @@
 +++
 title = 'Why Event Storming is technology-independent'
-date = '2026-06-14'
+date = '2025-12-16'
 draft = false
 description = 'Event Storming models what the business does, not how the software is built, and that is what keeps the board useful.'
 
