@@ -75,7 +75,7 @@ The top row shows good names. The bottom row shows the names to avoid, each with
 
 ## Command and event
 
-A command and its event describe the same action from two sides:
+A command and its event describe the same action from two sides. See [Event syntax]({{% relref "notes/event-syntax" %}}) for the other side.
 
 | Aspect | Command | Event |
 | --- | --- | --- |
@@ -87,6 +87,7 @@ A command and its event describe the same action from two sides:
 
 ## See also
 
+- [Event syntax]({{% relref "notes/event-syntax" %}}), for naming the event each command leads to.
 - [Your first Event Storming session]({{% relref "notes/your-first-event-storming-session" %}}), where commands are added to the board in step 3.
 - [Actor definitions]({{% relref "notes/actor-definitions" %}}), for who issues commands.
 - [Color legend]({{% relref "notes/color-legend" %}}), for where commands go in the template.
