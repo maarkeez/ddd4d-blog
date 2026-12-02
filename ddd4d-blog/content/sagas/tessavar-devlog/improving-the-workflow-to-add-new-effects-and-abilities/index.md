@@ -73,7 +73,13 @@ The domain refactor solved the architectural problem, but there was another one:
 
 I added a how-to guide for creating new effect outcomes. The guide describes what needs to be considered, how the concept is represented in the domain, and provides a checklist so important steps aren't accidentally skipped.
 
-I'm planning similar guides for EffectSpecs, ability applications and effect applications, along with an end-to-end reference showing how the user's action travels through the battle system. I also want to keep using [Event Storming]({{% relref "topics/event-storming" %}}) diagrams to make the flow easier to visualize. I'm following the Diátaxis framework to organize this documentation, separating procedural how-to guides from reference material and other types of documentation.
+I'm planning similar guides for EffectSpecs, ability applications and effect applications, along with an end-to-end reference showing how the user's action travels through the battle system. I also want to keep using [Event Storming]({{% relref "topics/event-storming" %}}) diagrams to make the flow easier to visualize.
+
+For Blood Sacrifice, the flow looks something like this:
+
+{{< sketch src="blood-sacrifice-event-storming.svg" >}}
+
+I'm following the Diátaxis framework to organize this documentation, separating procedural how-to guides from reference material and other types of documentation.
 
 This isn't just about future contributors. I'm a solo developer today, but future me is also a contributor who may return to this code after several weeks and have forgotten the reasoning behind it. Code can show what the system does. It doesn't always show why it was designed that way. For an open-source project, making that reasoning easier to recover is part of making the project easier to contribute to.
 
