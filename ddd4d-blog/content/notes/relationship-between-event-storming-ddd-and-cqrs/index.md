@@ -71,3 +71,4 @@ The way I think about it: Event Storming is the conversation, DDD is the way of 
 - [History of Event Storming]({{% relref "notes/history-of-event-storming" %}}), for where these ideas came from.
 - [Your first Event Storming session]({{% relref "notes/your-first-event-storming-session" %}}), to see commands, events and views appear on a real board.
 - [Color legend]({{% relref "notes/color-legend" %}}), [Actor definitions]({{% relref "notes/actor-definitions" %}}), [Command syntax]({{% relref "notes/command-syntax" %}}) and [Event syntax]({{% relref "notes/event-syntax" %}}), for the notation used on this blog.
+- [Why Event Storming uses past tense]({{% relref "notes/why-event-storming-uses-past-tense" %}}), for why every event on the board is a fact that has already happened.

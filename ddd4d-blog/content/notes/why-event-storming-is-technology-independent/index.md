@@ -73,3 +73,4 @@ The closest Event Storming gets to the code is the Software Design format, where
 - [History of Event Storming]({{% relref "notes/history-of-event-storming" %}}), for where the vocabulary came from.
 - [Relationship between Event Storming, DDD and CQRS]({{% relref "notes/relationship-between-event-storming-ddd-and-cqrs" %}}), for how the board connects to those two without depending on them.
 - [Color legend]({{% relref "notes/color-legend" %}}), [Actor definitions]({{% relref "notes/actor-definitions" %}}), [Command syntax]({{% relref "notes/command-syntax" %}}) and [Event syntax]({{% relref "notes/event-syntax" %}}), for the notation used on this blog.
+- [Why Event Storming uses past tense]({{% relref "notes/why-event-storming-uses-past-tense" %}}), for why every event on the board is a fact that has already happened.
