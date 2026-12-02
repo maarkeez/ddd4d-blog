@@ -1,4 +1,7 @@
 {{- if and .IsPage (eq .Section "sagas") }}
+  {{- with .Parent.Params.repo }}
+  <p class="ddd4d-saga-repo">{{ with $.Parent.Params.repoText }}{{ . }}{{ else }}The code is open source.{{ end }} <a href="{{ . }}">{{ strings.TrimPrefix "https://" . }}</a></p>
+  {{- end }}
   {{- $parts := .Parent.RegularPages.ByWeight }}
   {{- $n := partial "ddd4d/part-number.html" . }}
   <nav class="ddd4d-saga-nav" aria-label="Saga parts">

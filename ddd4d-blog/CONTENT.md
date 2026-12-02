@@ -67,6 +67,7 @@ tags = ['tessavar', 'event-sourcing']
 - `weight` is the part number and sets the reading order and the previous/next links.
 - No `diataxis` and no `topics`. Use tags (such as `bounded-context`) to connect a part to related notes.
 - A new saga is a folder `content/sagas/<slug>/_index.md` with `title`, `description`, `status` (`ongoing` or `finished`), `weight`, and optionally `plannedParts` to show a progress bar. Keep the `{{< saga-parts >}}` line in its body.
+- Optional `repo` (a URL) and `repoText` (the sentence before it) on a saga's `_index.md` add a link to that repository at the end of every part. The Tessavar devlog uses it to point to the game's code.
 
 ## Diagrams
 

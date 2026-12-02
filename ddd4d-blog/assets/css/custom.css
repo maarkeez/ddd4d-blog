@@ -114,6 +114,8 @@ h1,
 .ddd4d-saga-nav a { display: flex; flex-direction: column; text-decoration: none; padding: .6rem .8rem; border: 1px solid var(--DDD4D-line); border-radius: 8px; background: var(--DDD4D-card); }
 .ddd4d-saga-nav a.is-next, .ddd4d-saga-nav .ddd4d-soon { text-align: right; grid-column: 2; }
 .ddd4d-saga-nav small { font-family: var(--CODE-font); font-size: .75rem; color: var(--DDD4D-muted); }
+.ddd4d-saga-repo { margin-top: 2.5rem; padding: .7rem .9rem; border: 1px dashed var(--DDD4D-line); border-radius: 8px; }
+.ddd4d-saga-repo a { font-family: var(--CODE-font); font-size: .9rem; overflow-wrap: anywhere; }
 .ddd4d-related { margin-top: 2.5rem; }
 #R-body .ddd4d-related h2 { font-size: 1.2rem; }
 #R-body ol.ddd4d-parts li { margin: .5rem 0; }
