@@ -60,7 +60,12 @@ The important rule is:
 
 An ability execution receives the caster, the selected target and the battle state. It then resolves its effect specifications into concrete effect applications.
 
-{{< sketch src="blood-sacrifice.svg" >}}
+For Blood Sacrifice, that means:
+
+- The inputs are the caster, the selected enemy and the battle state.
+- The first EffectSpec, Damage(10), resolves its target to the selected enemy.
+- The second, Damage(5), resolves its target to the caster.
+- The result is two effect applications: 10 damage to the enemy and 5 damage to the caster.
 
 That distinction turned out to be surprisingly powerful. Now the selected tile or group can be one input to the ability without forcing every effect to affect it. One effect can target the selected enemy, another can target the caster, and another can resolve a group of nearby units.
 
