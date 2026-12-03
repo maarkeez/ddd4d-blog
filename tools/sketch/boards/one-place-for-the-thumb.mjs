@@ -1,0 +1,24 @@
+// Boards for sagas/tessavar-devlog/one-place-for-the-thumb.
+// Run: node boards/one-place-for-the-thumb.mjs
+import { N, G, BAR_H, box, note, write } from '../sketch.mjs';
+
+const col = (i) => i * (N + G);
+
+// Four answers to the hole left by the buttons. Spread won.
+function theHoleLeftBehind() {
+  const top = BAR_H + 16;
+  return [
+    box('orange', 0, 0, col(3) + N, BAR_H, 'What goes in the hole?'),
+    note('red', col(0), top, 'Longer text: a blank band', -2),
+    note('red', col(1), top, 'Shrink: a gap above the row', 1),
+    note('red', col(2), top, 'Grow: almost nothing added', -1),
+    note('green', col(3), top, 'Spread: same height, even gaps', 2),
+  ].join('');
+}
+
+write('ddd4d-blog/content/sagas/tessavar-devlog/one-place-for-the-thumb', {
+  'the-hole-left-behind': {
+    alt: 'Under an orange bar asking what goes in the hole, three red notes: a longer description leaves a blank band, shrinking leaves a gap above the row, growing adds almost nothing. A green note: spread, the panel keeps its height and evens out its gaps.',
+    svg: theHoleLeftBehind(),
+  },
+});
