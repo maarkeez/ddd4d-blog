@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="print">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Effects you can chain and read: two small outcomes that make effects interact, and the icons, counts and turns left that let the player see why.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Effect combos :: DDD4D">
+    <meta name="twitter:description" content="Effects you can chain and read: two small outcomes that make effects interact, and the icons, counts and turns left that let the player see why.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/effect-combos/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Effect combos :: DDD4D">
+    <meta property="og:description" content="Effects you can chain and read: two small outcomes that make effects interact, and the icons, counts and turns left that let the player see why.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-11-30T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-30T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Domain-Model">
+    <meta property="article:tag" content="Game-Ai">
+    <meta property="article:tag" content="Ui-Design">
+    <meta itemprop="name" content="Effect combos :: DDD4D">
+    <meta itemprop="description" content="Effects you can chain and read: two small outcomes that make effects interact, and the icons, counts and turns left that let the player see why.">
+    <meta itemprop="datePublished" content="2026-11-30T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-11-30T00:00:00+00:00">
+    <meta itemprop="wordCount" content="1099">
+    <meta itemprop="keywords" content="Tessavar,Domain-Model,Game-Ai,Ui-Design">
+    <title>Effect combos :: DDD4D</title>
+    <link href="http://localhost:1313/sagas/tessavar-devlog/effect-combos/index.html" rel="canonical" type="text/html" title="Effect combos :: DDD4D">
+    <link href="/sagas/tessavar-devlog/effect-combos/index.md" rel="alternate" type="text/markdown" title="Effect combos :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-print.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/effect-combos\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support print" data-origin="/sagas/tessavar-devlog/effect-combos/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#nothing-chained-yet">Nothing chained yet</a></li>
+    <li><a href="#building-blocks-not-conditions">Building blocks, not conditions</a></li>
+    <li><a href="#then-the-player-has-to-see-it">Then the player has to see it</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Effect combos</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/effect-combos/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/effect-combos/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html" title="Worlds anyone can build (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html" title="From dark navy to parchment (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/domain-model/index.html">Domain-Model</a></li>
+    <li><a class="term-link" href="/tags/game-ai/index.html">Game-Ai</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+    <li><a class="term-link" href="/tags/ui-design/index.html">Ui-Design</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 23</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-11-30">30 November 2026</time>
+</div>
+
+<h1 id="effect-combos">Effect combos</h1>
+
+<p>A water bat splashes the hero. A storm bat follows with Thunder.</p>
+<p>The hero&rsquo;s turn starts, and the hero can&rsquo;t move. Can&rsquo;t cast. Nothing. The effect icons show soak and one stun. The next turn the hero is stuck again, and this time there is no icon at all.</p>
+<blockquote>
+<p>Why can&rsquo;t I move?</p>
+</blockquote>
+<p>The combo worked exactly as designed. The player just couldn&rsquo;t see it.</p>
+<p><strong>A chain the player can&rsquo;t read is not a mechanic. It&rsquo;s a bug report waiting to happen.</strong></p>
+<h2 id="nothing-chained-yet">Nothing chained yet<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Chaining effects on your enemies is the core of the game. I said so on day one, and I said it again when I <a href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html">reworked how effects and abilities are added</a>.</p>
+<p>But nothing chained yet. An effect did its own outcome and knew about no other. Venom-strike dealt 3 damage on each of the target&rsquo;s next 5 turns, whatever else the target had. Water healed 5 and lava dealt 5 at each round start. Nothing rewarded casting one ability to set up another.</p>
+<p>And what was there, the player could barely read. The battle unit info showed each ongoing effect as a bare 20×20 icon. No name, no description, no turns left. Tapping one did nothing. A hero poisoned twice showed two identical green icons, which looked like a mistake.</p>
+<p>So this part is two plans that turned out to be one story:</p>
+<ul>
+<li><strong>Make effects interact</strong>: soak, burn, stun and venom.</li>
+<li><strong>Make every effect readable</strong>: what it is, what it does, and how long it has left.</li>
+</ul>
+<p>The scope was deliberate. Three new bats carry the new abilities, but they stay out of the campaign for now, waiting for a community world to playtest them in. No balancing yet either.</p>
+<h2 id="building-blocks-not-conditions">Building blocks, not conditions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>I wanted three interactions:</p>
+<ul>
+<li>Soak takes half the damage of burn.</li>
+<li>Thunder stuns a soaked enemy for 2 turns instead of 1.</li>
+<li>Fireball spreads venom to the adjacent allies of an enemy who is already poisoned.</li>
+</ul>
+<p>The obvious way is <strong>conditions</strong>: a &ldquo;soaked&rdquo; or &ldquo;poisoned&rdquo; state that rules are written against. I dropped it, because it was a new concept for a handful of rules.</p>
+<p>The second way is <strong>reactions</strong>: soak carrying &ldquo;when I&rsquo;m about to receive burn, halve it&rdquo;. That gives one effect two parts, and venom couldn&rsquo;t hold a reaction next to its own timing. I even found an unused <code>BEFORE_APPLYING_EFFECT</code> timing, an early try at exactly this, and deleted it.</p>
+<p>Instead, every effect keeps one outcome and one timing. An interaction is just one more effect that an ability carries, built from two new outcomes:</p>
+<ul>
+<li><strong>Apply if ongoing</strong>: apply effect X only if the recipient already has effect Y.</li>
+<li><strong>Resist</strong>: take a share less damage from a given effect, while ongoing.</li>
+</ul>
+<p>So Thunder is simply two effects:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -16 584 219" width="584" height="219" role="img" aria-labelledby="thunder-is-two-effects-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="thunder-is-two-effects-title">Under a blue Thunder bar, two effects: stun, and stun-long-if-soaked. Under a purple stun-long-if-soaked bar: if soak is ongoing, apply stun-long.</title><g><path d="M9.3 1.6 C82.1 -1.6, 154.7 1.8, 254.5 -0.9 C262.5 0.6, 264.0 4.3, 263.3 12.2 C268.0 14.6, 262.7 25.2, 263.0 34.1 C268.2 41.3, 264.8 44.6, 257.7 45.9 C178.9 48.5, 104.3 44.5, 10.7 46.9 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.0 -0.9 C61.4 1.2, 108.8 1.0, 253.3 -0.9 M11.1 -0.1 C95.7 1.5, 181.8 1.6, 254.5 -0.5 M254.5 0 C261.4 -1.1, 265.8 3.6, 266.4 12.9 M255.1 0.5 C264.1 -0.4, 266.4 3.6, 266.5 13.3 M266.0 13.0 C266.4 20.1, 266.9 25.9, 265.7 36.2 M265.4 11.6 C265.3 18.1, 266.4 23.2, 266.3 35.2 M266 34.5 C264.9 41.9, 261.4 45.9, 253.4 47.8 M267.0 35.0 C265.1 41.1, 260.1 46.9, 252.6 44.1 M254.6 45.7 C166.5 47.6, 76.0 46.4, 13.0 46.8 M253.8 46.7 C195.9 45.4, 136.5 45.7, 12.2 45.9 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="133" y="27.8" font-size="19" fill="#0f4c8a" text-anchor="middle">Thunder</text></g><g transform="rotate(-1 62 124)"><path d="M17.4 64.7 C52.0 64.7, 79.6 62.6, 108.5 63.1 C116.0 61.2, 127.1 71.0, 124.3 82.3 C121.9 112.2, 121.6 148.6, 121.1 169.0 C127.0 181.5, 118.6 183.9, 109.2 185.4 C87.2 188.4, 70.4 187.8, 21.3 183.8 C8.9 188.1, 3.0 182.5, -1.1 171.1 C-1.0 143.6, -3.2 118.7, 0.1 82.8 C1.3 65.0, 4.1 59.0, 17.9 62.3 C18 62, 18 62, 18 62" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 63.5 C35.1 60.9, 54.6 61.7, 105.7 63.0 M17.8 61.2 C51.1 61.2, 83.0 62.5, 106.3 61.1 M106 62 C119.5 60.5, 124.0 66.9, 124.7 78.8 M105.9 62.3 C117.0 63.0, 123.0 68.6, 124.9 81.2 M124.2 78.4 C123.1 101.4, 124.2 122.4, 122.4 169.6 M124.2 80.2 C124.2 99.8, 123.6 118.1, 123.2 167.9 M124 168 C124.5 178.4, 116.9 187.7, 105.0 185.7 M124.9 166.8 C125.0 180.2, 117.7 186.1, 105.9 187.7 M104.9 186.3 C72.0 185.6, 36.9 187.1, 19.8 187.4 M106.5 186.8 C82.2 186.5, 56.5 186.1, 18.0 185.9 M18 186 C7.7 185.9, 1.6 178.3, 1.3 166.4 M16.6 184.7 C6.8 187.1, -0.1 180.7, -1.1 167.0 M-1.2 166.8 C-0.2 142.8, 0.4 115.8, 0.7 81.5 M0.2 167.6 C-0.2 143.0, -0.7 118.8, -0.1 79.4 M0 80 C0.9 66.2, 7.3 61.3, 16.9 61.9 M1.0 80.7 C1.1 66.5, 5.3 60.7, 18.0 61.6 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="128.8" font-size="19" fill="#a8460a" text-anchor="middle">stun</text></g><g transform="rotate(1 204 124)"><path d="M161.4 58.6 C178.2 62.3, 201.4 60.8, 246.1 58.6 C262.4 59.8, 267.4 66.7, 269.3 77.0 C264.5 108.7, 262.4 138.3, 263.1 170.4 C263.0 177.0, 258.5 183.2, 251.2 184.9 C220.7 184.9, 196.0 188.4, 160.7 187.3 C145.8 183.7, 139.8 180.7, 138.6 166.0 C139.2 131.0, 144.4 99.7, 144.2 79.3 C138.8 71.0, 146.3 61.6, 162.8 64.4 C160 62, 160 62, 160 62" fill="#eebefa" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.7 62.6 C178.6 60.8, 194.3 62.5, 248.8 61.6 M160.1 62.3 C194.5 61.5, 229.7 62.3, 248.7 62.7 M248 62 C260.1 63.6, 266.2 69.7, 267.0 79.7 M247.2 62.1 C260.2 60.3, 267.7 69.4, 267.3 80.5 M266.5 78.9 C267.1 111.8, 265.1 145.5, 266.6 169.6 M265.2 80.4 C265.9 113.1, 265.4 146.5, 265.9 167.1 M266 168 C264.6 180.7, 258.5 185.9, 247.1 187.3 M266.8 168.7 C264.8 181.6, 261.5 185.3, 249.7 187.1 M249.2 187.0 C228.9 185.8, 210.6 186.6, 161.8 184.2 M248.0 186.8 C221.3 185.4, 193.8 186.1, 159.2 186.0 M160 186 C146.6 184.3, 143.6 180.5, 142.3 169.6 M159.5 184.7 C149.1 186.4, 142.7 180.6, 142.1 169.2 M143.6 167.7 C139.9 144.7, 141.5 124.0, 143.0 78.3 M142.8 168.1 C142.4 133.7, 142.7 99.4, 141.6 80.1 M142 80 C143.3 66.7, 146.5 61.8, 160.3 63.5 M143.4 80.2 C143.0 69.6, 150.0 62.9, 158.7 63.8 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="117.2" font-size="19" fill="#6a1f7d" text-anchor="middle">stun-long-</text><text x="204" y="140.3" font-size="19" fill="#6a1f7d" text-anchor="middle">if-soaked</text></g><g><path d="M292.7 -2.1 C369.0 2.2, 444.9 1.4, 539.0 -0.9 C546.2 3.2, 549.6 5.0, 549.5 10.1 C551.2 19.0, 547.4 24.0, 547.2 31.6 C547.8 41.5, 549.4 49.3, 541.7 44.4 C487.2 44.2, 433.0 44.9, 294.0 44.4 C287.3 46.1, 283.5 41.1, 285.2 34.1 C285.5 28.6, 284.5 21.3, 281.5 14.1 C283.1 6.1, 286.3 2.2, 294.5 -2.2 C295.5 0, 295.5 0, 295.5 0" fill="#eebefa" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M294.4 -0.3 C343.2 3.0, 393.0 2.3, 537.1 1.4 M295.9 -0.3 C346.9 0.6, 399.2 0.8, 537.9 0.4 M538.5 0 C544.9 1.2, 550.5 4.7, 551.4 12.2 M537.0 -0.1 C547.5 -0.3, 550.3 2.0, 551.6 11.4 M550.7 10.9 C548.5 16.7, 550.7 26.2, 549.3 36.1 M550.0 12.0 C549.4 19.2, 550.9 27.0, 550.6 34.6 M550 34.5 C550.2 41.5, 547.9 47.7, 537.7 45.2 M550.7 33.5 C550.8 40.9, 545.3 44.6, 537.8 46.5 M538.4 47.4 C480.3 44.6, 424.3 44.6, 297.0 44.9 M538.1 46.7 C455.2 46.1, 370.5 46.0, 295.7 46.1 M295.5 46 C286.9 46.3, 285.6 41.3, 283.3 35.7 M296.0 44.8 C289.3 45.8, 285.5 42.6, 285.2 33.8 M284.8 35.2 C284.8 30.8, 283.8 23.4, 285.3 10.2 M283.5 35.1 C284.8 27.9, 284.1 20.6, 283.2 12.3 M284 11.5 C285.6 3.0, 287.2 0.4, 297.3 -0.6 M285.7 11.1 C284.9 4.5, 288.5 -1.1, 297.0 -0.0 M295.5 0 C295.5 0, 295.5 0, 295.5 0 M295.5 0 C295.5 0, 295.5 0, 295.5 0" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="417" y="27.8" font-size="19" fill="#6a1f7d" text-anchor="middle">stun-long-if-soaked</text></g><g transform="rotate(-2 346 124)"><path d="M300.7 60.2 C337.3 60.6, 366.8 60.2, 393.0 63.1 C399.7 63.8, 405.9 64.9, 410.5 80.1 C410.6 101.7, 405.1 117.7, 405.2 166.5 C406.6 181.6, 403.2 188.6, 393.1 183.9 C363.3 188.4, 333.6 186.7, 304.4 187.6 C291.1 188.5, 285.1 177.1, 282.9 169.3 C281.4 147.7, 281.0 132.2, 283.7 79.1 C285.3 69.5, 288.7 60.0, 304.0 62.0 C302 62, 302 62, 302 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M303.3 60.7 C320.0 62.5, 338.9 62.7, 389.3 62.3 M302.8 62.8 C323.4 62.3, 344.2 62.0, 389.7 62.3 M390 62 C402.9 62.8, 408.7 68.1, 409.7 81.7 M391.4 61.7 C400.4 63.1, 406.9 67.0, 410.0 79.3 M409.0 79.9 C407.9 100.9, 407.1 121.3, 409.6 169.6 M408.8 80.7 C408.6 104.6, 408.5 129.4, 407.5 167.3 M408 168 C406.3 181.6, 403.4 185.8, 389.3 186.8 M408.6 168.8 C406.6 180.1, 402.9 187.9, 391.1 186.0 M388.7 184.9 C365.4 188.2, 345.4 187.5, 303.8 185.0 M390.8 186.8 C355.8 186.8, 322.8 186.0, 301.5 186.3 M302 186 C289.5 184.8, 285.6 181.4, 282.4 168.8 M303.4 184.8 C291.8 185.1, 282.1 180.2, 282.2 169.5 M283.9 169.7 C283.3 134.5, 283.3 101.7, 285.6 79.1 M284.1 167.4 C283.9 150.1, 284.0 130.9, 284.7 79.7 M284 80 C282.3 67.6, 290.2 63.0, 301.6 63.0 M282.5 79.0 C284.8 67.7, 289.3 63.1, 302.2 60.1 M302 62 C302 62, 302 62, 302 62 M302 62 C302 62, 302 62, 302 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="117.2" font-size="19" fill="#495057" text-anchor="middle">if soak is</text><text x="346" y="140.3" font-size="19" fill="#495057" text-anchor="middle">ongoing</text></g><g transform="rotate(1 488 124)"><path d="M444.7 60.9 C463.5 65.0, 488.6 58.5, 530.6 58.6 C546.1 62.5, 552.9 67.3, 548.8 81.7 C546.3 109.0, 545.9 142.6, 547.3 167.9 C549.4 177.1, 543.2 188.0, 535.1 183.4 C514.3 188.7, 494.4 184.3, 443.8 184.4 C434.7 184.1, 428.8 182.1, 422.6 171.0 C428.4 141.9, 428.6 113.3, 427.8 82.4 C422.8 68.7, 430.9 62.6, 442.1 64.1 C444 62, 444 62, 444 62" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M444.3 63.4 C460.0 62.4, 478.6 63.6, 532.4 60.8 M443.3 62.2 C466.8 62.5, 489.1 61.8, 532.0 62.0 M532 62 C543.5 62.4, 550.9 67.3, 548.4 79.0 M532.7 61.5 C543.6 60.4, 551.6 67.8, 548.3 78.6 M551.2 80.3 C548.3 111.2, 548.1 144.5, 550.2 169.6 M549.9 80.8 C550.3 100.4, 550.3 120.9, 550.1 168.3 M550 168 C549.9 180.3, 545.0 187.6, 531.4 184.7 M550.5 167.1 C550.5 181.4, 542.6 187.2, 530.8 185.4 M533.0 185.6 C508.3 186.8, 483.9 185.4, 445.8 185.4 M532.3 186.8 C512.5 185.7, 493.5 186.0, 444.5 186.4 M444 186 C431.9 186.8, 427.5 180.1, 427.0 168.4 M442.8 184.9 C430.0 184.5, 424.9 180.1, 425.4 167.6 M425.1 167.0 C427.0 136.4, 424.4 106.4, 424.3 79.5 M426.7 167.9 C424.9 140.7, 425.8 111.4, 426.3 80.4 M426 80 C424.7 68.1, 433.0 63.6, 445.0 60.9 M424.8 78.4 C426.7 66.7, 434.0 61.1, 442.9 62.4 M444 62 C444 62, 444 62, 444 62 M444 62 C444 62, 444 62, 444 62" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="117.2" font-size="19" fill="#a8460a" text-anchor="middle">apply</text><text x="488" y="140.3" font-size="19" fill="#a8460a" text-anchor="middle">stun-long</text></g></svg>
+</figure>
+<p>The win is that effects stay small, reusable pieces, and an ability just lists the ones it needs. The cost is that the rules name exact effect ids, not a &ldquo;poisoned&rdquo; state. A second kind of venom will have to be added by hand to every rule that names the first.</p>
+<p>Terrain joined in too. Water now soaks, and lava deals its damage and burns. Water no longer heals.</p>
+<p>The CPU had to learn the combos as well. A storm bat now stuns a soaked enemy over a dry one, and a water bat soaks an enemy when it knows Thunder is coming. A stun is worth the damage it prevents.</p>
+<p>Later, the punch essences let the hero learn them too. Fire, Thunder and Water Punch hit for 5 and then apply the same effects as the bats. That took no code at all, only resources.</p>
+<h2 id="then-the-player-has-to-see-it">Then the player has to see it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>First pass: icons grouped by effect, with a ×2 count and the longest duration left. Tap an icon and an effect info replaces the ability buttons:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -16 420 186" width="420" height="186" role="img" aria-labelledby="the-effect-info-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="the-effect-info-title">The effect info for Venom ×2: 3 damage at the start of each turn, with one stack at 4 turns left and one at 2 turns left.</title><g><path d="M13.2 -0.2 C125.2 -1.5, 236.9 -0.9, 375.2 -0.7 C381.9 -0.9, 387.2 5.7, 387.8 14.8 C385.6 16.5, 383.4 22.9, 383.3 35.8 C386.2 41.6, 379.3 47.3, 377.6 43.0 C260.6 47.3, 145.8 47.1, 9.8 47.2 C1.4 46.5, -2.4 42.5, 1.2 32.3 C-0.4 28.2, 0.3 25.7, -2.9 10.5 C-0.9 3.7, 2.9 3.2, 12.6 -2.5 C11.5 0, 11.5 0, 11.5 0" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.0 0.3 C84.0 -1.8, 157.1 -0.4, 375.5 0.6 M11.3 -0.3 C112.1 1.1, 212.5 0.3, 374.8 -0.1 M374.5 0 C383.9 -0.0, 387.1 2.3, 384.7 11.5 M374.5 -0.7 C382.9 -0.2, 386.2 4.5, 384.6 9.5 M387.5 12.3 C386.6 16.8, 387.0 23.0, 384.9 36.0 M386.7 10.7 C385.4 20.3, 385.6 29.1, 386.8 34.0 M386 34.5 C387.5 41.1, 382.8 45.8, 374.0 46.2 M386.4 35.5 C384.3 40.8, 382.5 46.4, 375.1 44.8 M374.3 46.2 C263.5 44.3, 151.1 45.2, 12.6 45.9 M374.3 46.5 C283.6 46.7, 193.5 46.5, 11.3 46.3 M11.5 46 C4.2 45.2, 1.5 40.9, 0.0 34.4 M11.2 44.9 C2.2 48.0, -0.4 42.1, 0.5 36.3 M-1.7 34.5 C-0.5 28.0, 1.4 20.4, -1.4 11.4 M-0.5 34.9 C-0.1 28.6, -0.2 23.6, -0.0 10.8 M0 11.5 C-1.0 4.3, 2.1 -1.4, 10.4 0.5 M-0.8 12.9 C0.5 5.7, 4.5 1.3, 13.3 -1.5 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="193" y="27.8" font-size="19" fill="#1d6b2e" text-anchor="middle">Venom ×2</text></g><g><path d="M9.3 56.3 C152.0 59.5, 290.1 60.4, 373.4 56.7 C379.9 53.7, 385.5 57.0, 384.0 64.5 C387.1 70.9, 383.2 80.2, 383.4 90.2 C387.0 96.2, 384.4 98.6, 378.6 101.3 C297.3 96.6, 218.4 94.9, 11.4 97.2 C2.7 100.9, -0.8 93.0, -1.1 87.0 C2.9 83.2, -2.5 75.4, -0.8 68.8 C1.4 58.6, 2.8 55.0, 7.7 55.6 C10.5 56, 10.5 56, 10.5 56" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.4 55.7 C84.4 55.4, 155.5 57.3, 374.9 55.7 M10.5 56.4 C119.1 58.2, 228.8 58.2, 376.0 55.7 M375.5 56 C382.8 55.6, 387.4 60.7, 385.0 67.5 M374.8 55.2 C384.4 57.2, 384.8 61.0, 385.0 68.0 M387.7 67.8 C384.9 72.3, 385.8 74.2, 387.2 89.0 M385.7 65.8 C385.8 73.4, 386.1 80.3, 385.7 88.0 M386 87.5 C385.6 95.7, 382.8 99.6, 375.1 99.8 M386.3 86.8 C386.3 94.4, 380.5 97.6, 373.7 96.3 M374.5 98.6 C254.9 98.1, 134.0 98.6, 11.6 98.2 M375.0 98.5 C271.5 99.3, 168.0 98.6, 10.9 98.4 M10.5 98 C4.3 99.2, 1.5 95.5, -0.9 87.0 M11.2 97.0 C2.2 99.3, 0.4 94.2, 1.7 87.4 M1.1 88.5 C1.8 80.9, 1.2 77.8, -1.1 66.8 M0.1 86.6 C0.3 80.0, -0.7 72.8, -0.4 66.5 M0 66.5 C-0.6 60.5, 2.6 55.1, 10.8 54.5 M-0.5 67.3 C0.4 60.4, 2.7 55.3, 11.0 56.8 M10.5 56 C10.5 56, 10.5 56, 10.5 56 M10.5 56 C10.5 56, 10.5 56, 10.5 56" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="193" y="81.8" font-size="19" fill="#495057" text-anchor="middle">3 damage at the start of each turn.</text></g><g><path d="M10.6 109.2 C51.3 107.6, 98.2 109.6, 176.7 104.6 C186.3 111.1, 185.7 111.5, 189.0 118.1 C191.3 123.0, 185.7 128.9, 185.5 136.8 C189.8 143.7, 184.3 149.9, 180.5 152.8 C126.7 153.7, 68.8 155.0, 9.4 152.2 C4.3 148.5, 0.9 143.2, -3.4 140.7 C0.3 134.1, 2.2 131.6, 1.4 117.3 C-3.1 109.8, 3.0 109.6, 10.7 109.8 C10.5 108, 10.5 108, 10.5 108" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.3 106.6 C43.2 110.7, 77.0 107.7, 177.6 109.7 M10.7 108.0 C64.5 107.5, 116.8 107.0, 176.9 107.4 M177.5 108 C183.5 107.1, 189.6 111.9, 187.3 116.8 M176.1 107.0 C183.4 106.5, 189.5 109.7, 187.4 119.4 M186.4 120.3 C188.7 126.0, 186.7 131.9, 187.9 141.0 M188.5 117.9 C188.5 124.4, 189.0 130.1, 188.4 139.2 M188 139.5 C189.2 146.4, 184.4 149.8, 177.2 149.7 M188.2 140.6 C186.1 147.7, 184.3 148.9, 177.5 151.8 M178.3 151.7 C117.6 147.6, 59.2 147.7, 12.3 150.7 M178.0 150.7 C124.2 150.4, 70.8 150.4, 10.4 150.7 M10.5 150 C4.7 149.6, 1.5 146.1, 1.7 138.6 M12.1 149.1 C2.6 150.7, 1.2 146.1, -1.3 141.6 M0.3 137.8 C0.2 135.8, 0.5 129.3, -0.8 119.2 M0.7 139.1 C0.7 134.2, 0.5 128.4, -0.7 119.3 M0 118.5 C-0.3 112.9, 3.4 107.7, 12.3 108.0 M-0.1 118.8 C0.3 111.5, 5.5 109.5, 9.7 106.9 M10.5 108 C10.5 108, 10.5 108, 10.5 108 M10.5 108 C10.5 108, 10.5 108, 10.5 108" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="94" y="133.8" font-size="19" fill="#495057" text-anchor="middle">4 turns left</text></g><g><path d="M210.6 110.0 C263.4 111.5, 315.6 107.3, 377.1 106.9 C381.9 109.8, 388.8 114.0, 383.2 119.6 C384.0 127.2, 383.4 134.1, 383.5 138.2 C388.6 146.1, 380.2 149.2, 378.5 152.3 C341.5 152.6, 301.2 151.3, 211.6 149.0 C204.0 150.9, 200.5 148.2, 199.2 142.3 C194.9 128.8, 197.4 127.4, 194.7 120.6 C197.2 109.0, 201.1 105.4, 211.7 105.1 C208.5 108, 208.5 108, 208.5 108" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M208.2 109.3 C242.7 108.2, 276.3 106.1, 376.7 108.2 M209.1 107.3 C265.6 108.2, 322.9 109.0, 375.2 107.1 M375.5 108 C383.7 106.7, 384.2 111.1, 385.6 117.8 M377.0 106.8 C382.6 107.9, 386.1 110.6, 385.7 118.8 M384.6 117.1 C385.0 123.4, 387.2 129.2, 384.5 141.0 M385.5 118.1 C385.1 123.3, 385.7 127.9, 385.3 140.2 M386 139.5 C385.3 145.1, 382.0 151.6, 375.3 151.3 M386.0 138.9 C386.0 144.9, 384.0 148.1, 377.3 151.3 M375.0 148.8 C311.1 152.2, 249.9 151.5, 210.2 151.1 M375.5 150.7 C316.6 151.2, 256.8 150.4, 207.6 150.8 M208.5 150 C203.2 151.6, 199.4 144.8, 198.7 138.2 M207.5 149.1 C200.9 150.0, 199.9 145.9, 197.9 139.6 M197.4 138.8 C196.6 131.0, 197.9 124.0, 197.5 119.7 M197.4 139.6 C197.3 132.2, 198.0 123.7, 198.7 118.2 M198 118.5 C198.0 109.8, 202.3 108.3, 208.1 109.6 M198.2 118.2 C198.2 110.5, 202.1 107.5, 210.5 109.2 M208.5 108 C208.5 108, 208.5 108, 208.5 108 M208.5 108 C208.5 108, 208.5 108, 208.5 108" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="292" y="133.8" font-size="19" fill="#495057" text-anchor="middle">2 turns left</text></g></svg>
+</figure>
+<p>That&rsquo;s not a popup, because phones have no hover. And it&rsquo;s not a line that&rsquo;s always shown, because the HUD has no room. While exploring, the icons now refresh every second too.</p>
+<p>Then I played the storm bat combo, and the opening of this part happened.</p>
+<p>A stack ended the moment its duration counted down to 0, at the start of the turn it was shaping. So the stun vanished during the very turn it stunned, and on the second turn stun-long was gone too:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -19 595 142" width="595" height="142" role="img" aria-labelledby="the-vanishing-stun-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="the-vanishing-stun-title">On the hero's first turn, stuck, the icons show soak (1) and stun-long (1). On the hero's second turn, still stuck, there are no icons at all.</title><g><path d="M9.1 2.4 C89.8 0.3, 176.0 -3.0, 216.0 1.0 C223.2 0.4, 231.0 2.1, 230.2 14.2 C230.3 20.8, 227.9 25.1, 227.6 34.6 C226.6 44.0, 228.7 44.5, 221.5 47.8 C154.8 46.9, 86.0 49.5, 12.0 48.3 C1.2 49.3, -2.6 42.0, -1.1 32.2 C1.0 29.0, -2.6 25.5, -1.2 10.2 C1.5 0.5, 3.7 -0.0, 10.8 -0.7 C11.5 0, 11.5 0, 11.5 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.4 0.3 C51.8 0.7, 93.1 -0.2, 217.3 -1.1 M12.3 0.4 C86.2 1.0, 161.3 1.2, 218.6 0.6 M218.5 0 C225.9 -1.7, 228.4 2.6, 230.0 11.8 M219.3 -1.4 C227.4 1.3, 228.7 3.7, 230.1 11.1 M228.9 10.6 C230.9 17.9, 230.1 20.4, 230.8 36.0 M230.3 11.2 C229.8 20.2, 230.6 30.5, 230.0 34.5 M230 34.5 C230.9 43.0, 225.3 45.8, 218.4 45.2 M229.9 35.8 C231.9 41.9, 225.4 47.5, 218.0 46.7 M216.9 45.6 C178.3 46.0, 136.2 44.8, 13.1 47.3 M218.1 46.6 C138.4 46.4, 58.5 46.7, 11.6 46.8 M11.5 46 C2.4 46.0, 1.4 42.7, -0.2 32.7 M11.4 45.2 C3.6 45.4, -1.5 41.4, 1.0 32.7 M-1.4 34.8 C0.5 28.2, -0.8 17.1, -0.1 13.1 M0.0 35.2 C-0.3 28.8, -0.6 21.3, 0.4 11.9 M0 11.5 C0.4 2.6, 5.4 0.9, 12.5 -0.5 M0.6 10.6 C0.1 1.9, 3.1 1.7, 12.2 -0.7 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="115" y="27.8" font-size="19" fill="#0f4c8a" text-anchor="middle">Hero's 1st turn, stuck</text></g><g><path d="M258.9 -3.3 C291.9 -1.8, 324.3 -4.9, 386.2 -3.4 C395.6 -1.0, 397.3 4.6, 401.2 9.0 C399.7 14.0, 395.7 21.6, 395.6 36.0 C395.4 39.5, 394.6 43.8, 389.5 47.3 C355.0 45.6, 332.1 45.8, 257.5 45.3 C250.8 44.9, 247.0 40.2, 244.7 33.8 C246.4 23.6, 250.1 14.0, 249.0 13.5 C244.9 6.5, 251.9 2.6, 261.8 1.5 C259.5 0, 259.5 0, 259.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M260.8 -0.6 C285.1 -1.7, 310.2 -1.8, 386.2 1.0 M258.9 -0.2 C309.1 -1.2, 357.6 -1.4, 387.0 0.5 M386.5 0 C392.6 1.5, 396.7 5.4, 398.3 12.7 M386.6 -1.6 C392.5 -1.4, 399.4 4.6, 398.5 10.5 M397.1 11.1 C397.2 19.8, 396.9 26.6, 397.5 36.0 M397.3 11.4 C398.1 19.1, 397.2 28.1, 398.7 33.7 M398 34.5 C397.0 41.7, 393.0 47.6, 386.5 46.7 M397.8 34.1 C397.7 43.2, 395.1 46.7, 387.8 46.1 M387.1 46.3 C358.9 46.8, 331.1 48.4, 261.2 44.3 M387.3 46.7 C358.7 46.7, 330.2 46.3, 258.9 45.2 M259.5 46 C250.8 44.4, 249.4 41.4, 246.8 35.9 M260.3 45.2 C252.0 44.8, 247.3 41.2, 246.0 34.9 M249.4 35.7 C246.9 27.6, 246.5 20.4, 248.2 9.9 M248.6 33.9 C247.7 26.6, 248.2 16.2, 248.0 10.8 M248 11.5 C248.7 3.0, 250.7 1.5, 258.4 1.1 M248.9 10.0 C248.0 5.0, 253.8 -0.3, 258.9 1.6 M259.5 0 C259.5 0, 259.5 0, 259.5 0 M259.5 0 C259.5 0, 259.5 0, 259.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="323" y="27.8" font-size="19" fill="#495057" text-anchor="middle">soak (1)</text></g><g><path d="M424.9 -2.5 C467.3 -0.1, 508.8 4.2, 552.6 -1.1 C557.3 -2.4, 559.6 7.0, 561.4 10.5 C558.4 18.5, 559.4 27.4, 559.7 37.4 C560.2 41.8, 556.6 43.1, 553.4 46.8 C506.5 49.6, 465.0 47.2, 425.7 48.8 C416.5 47.3, 412.7 45.2, 413.2 35.5 C413.8 29.5, 411.3 18.6, 415.1 10.0 C411.2 5.7, 416.1 -1.6, 421.9 -3.2 C423.5 0, 423.5 0, 423.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M423.8 -1.5 C450.6 -1.5, 475.5 -0.6, 551.3 -0.5 M423.2 -0.9 C449.9 -0.7, 475.4 0.3, 551.4 0.3 M550.5 0 C558.8 1.1, 560.9 4.6, 562.6 10.1 M549.9 -1.8 C557.6 -0.0, 562.0 5.4, 562.9 9.9 M561.4 11.6 C563.1 17.1, 563.4 23.7, 563.7 35.9 M562.1 11.5 C561.1 17.9, 562.1 25.7, 561.5 34.7 M562 34.5 C562.6 40.4, 556.6 45.7, 550.6 44.7 M561.7 35.9 C563.7 40.4, 556.8 46.0, 549.5 45.6 M549.8 47.0 C519.2 45.1, 486.1 45.9, 425.2 44.7 M550.8 46.7 C518.5 47.5, 485.0 46.3, 423.9 45.3 M423.5 46 C415.2 46.5, 413.4 43.6, 413.4 35.5 M425.3 45.3 C416.3 44.1, 412.1 41.1, 411.2 33.0 M412.6 33.1 C413.3 27.0, 413.9 23.7, 412.5 10.3 M411.4 34.4 C412.1 27.2, 411.7 22.0, 411.7 11.5 M412 11.5 C413.1 3.5, 415.5 -1.6, 423.8 -0.9 M413.3 13.0 C411.8 4.1, 416.4 1.9, 421.6 -0.3 M423.5 0 C423.5 0, 423.5 0, 423.5 0 M423.5 0 C423.5 0, 423.5 0, 423.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="487" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">stun-long (1)</text></g><g><path d="M8.6 58.4 C51.0 64.0, 98.7 62.3, 216.5 61.0 C222.9 63.1, 232.6 62.7, 232.5 72.1 C228.6 78.4, 227.9 90.7, 227.8 92.0 C229.0 104.2, 229.3 109.3, 221.4 106.3 C169.7 108.8, 123.6 104.3, 11.2 105.6 C6.1 102.8, 2.3 103.4, -1.1 97.2 C-0.9 84.0, -2.8 73.9, -1.6 73.3 C1.5 64.9, 4.2 61.0, 12.9 59.0 C11.5 60, 11.5 60, 11.5 60" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.8 61.0 C52.6 62.6, 93.4 61.1, 217.0 61.5 M11.5 60.2 C58.3 60.0, 106.1 60.5, 218.0 60.0 M218.5 60 C225.4 60.7, 229.1 63.8, 230.9 71.1 M217.2 61.6 C226.8 61.4, 228.5 62.1, 231.2 73.4 M229.6 72.1 C229.0 79.0, 229.9 89.9, 230.4 95.9 M229.2 71.6 C229.9 76.7, 231.0 83.3, 230.2 93.9 M230 94.5 C228.6 102.7, 227.8 107.5, 218.7 106.2 M229.6 94.2 C229.5 101.7, 226.6 105.2, 219.2 105.0 M220.0 107.5 C161.9 106.2, 105.3 106.3, 13.0 105.2 M218.4 106.6 C158.8 107.0, 97.1 106.9, 11.1 105.5 M11.5 106 C3.7 104.9, 1.4 102.3, 0.5 95.1 M10.6 105.4 C4.7 107.6, 0.8 100.9, 0.3 95.2 M-0.3 94.1 C-0.4 90.0, 1.2 83.3, 0.8 70.7 M-0.0 94.9 C0.6 84.9, -0.9 76.9, -0.7 72.2 M0 71.5 C1.4 63.9, 4.3 59.0, 13.2 60.6 M1.6 72.4 C-0.3 63.1, 3.1 59.9, 12.5 62.0 M11.5 60 C11.5 60, 11.5 60, 11.5 60 M11.5 60 C11.5 60, 11.5 60, 11.5 60" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="115" y="87.8" font-size="19" fill="#0f4c8a" text-anchor="middle">Hero's 2nd turn, stuck</text></g><g transform="rotate(-1 405 83)"><path d="M258.5 59.2 C338.7 60.8, 418.2 59.8, 550.6 57.5 C559.3 61.7, 562.9 65.2, 560.7 73.6 C562.1 78.3, 559.6 87.3, 559.8 93.4 C561.8 99.7, 559.2 108.6, 553.4 105.8 C453.9 108.3, 360.1 107.7, 257.3 108.3 C248.9 105.2, 245.2 101.6, 244.7 92.0 C250.5 89.9, 249.2 78.5, 248.6 69.8 C245.0 64.1, 252.4 56.8, 257.1 61.1 C259.5 60, 259.5 60, 259.5 60" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M258.2 60.2 C318.6 59.8, 376.1 59.3, 550.1 60.2 M259.8 59.7 C331.3 61.2, 403.9 61.2, 550.4 59.9 M550.5 60 C559.6 60.2, 561.3 63.0, 563.2 72.0 M552.2 61.4 C560.0 58.7, 563.3 63.0, 563.6 72.7 M561.9 72.5 C562.9 80.0, 560.8 87.0, 561.1 95.9 M562.0 71.8 C562.2 75.6, 561.7 80.9, 561.1 94.9 M562 94.5 C562.3 101.3, 559.5 105.7, 550.8 107.8 M561.5 96.1 C563.4 103.1, 556.2 104.4, 548.9 104.4 M550.8 105.1 C463.8 107.0, 378.5 106.6, 260.8 105.6 M550.0 106.5 C454.9 104.2, 361.0 103.6, 259.9 105.6 M259.5 106 C252.1 106.9, 249.3 101.0, 247.5 94.7 M259.6 105.4 C253.0 107.0, 249.6 100.7, 249.5 93.2 M246.9 95.1 C249.6 84.7, 248.6 77.4, 249.1 71.1 M248.6 93.6 C247.2 87.3, 248.4 80.9, 248.8 71.1 M248 71.5 C249.7 64.4, 253.2 59.6, 259.1 58.6 M246.4 71.9 C247.6 62.1, 253.8 57.9, 259.2 60.1 M259.5 60 C259.5 60, 259.5 60, 259.5 60 M259.5 60 C259.5 60, 259.5 60, 259.5 60" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="405" y="87.8" font-size="19" fill="#a51d1d" text-anchor="middle">(no icons)</text></g></svg>
+</figure>
+<p>The fix: <strong>a stack that reaches 0 stays until its recipient&rsquo;s turn finishes</strong>, reading 0 and &ldquo;Ends this turn&rdquo;. I also considered counting down at the end of the turn, but then the icon reads 1 through the last turn. 0 now has one meaning: spent, but still shaping this turn.</p>
+<p>While I was there, equipped effects got icons as well. The rune hammer&rsquo;s +30 maximum health had been invisible.</p>
+<p>What&rsquo;s still rough: a unit on water shows soak ×2 on its own turn, one stack at 0 and one at 1. It&rsquo;s true, so it stays. The effect info also doesn&rsquo;t tell you which abilities react to an effect. You still discover the Thunder combo by trying it.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Compose, don&rsquo;t special-case.</strong> Two small outcomes made three interactions, and the punches came out of resources alone.</li>
+<li><strong>A combo is only as good as its feedback.</strong> If the player can&rsquo;t see why it happened, it reads as a bug.</li>
+<li><strong>Play the feature, not just the tests.</strong> Every test passed while the stun icon vanished on the turn it mattered.</li>
+<li><strong>Give every number one meaning.</strong> 0 means spent but still active this turn, not gone.</li>
+<li><strong>Write down what you gave up.</strong> Naming effect ids is simpler than conditions, until the second venom arrives.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The water, fire and storm bats are waiting for a community world to playtest them in, and the numbers are untouched until then. Meanwhile the bats have started dropping something else: wings to cook at a campfire.</p>
+<p>The bigger lesson stays with me. <strong>Depth the player can&rsquo;t read is just noise. Every new mechanic needs its own way of explaining itself.</strong></p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/worlds-anyone-can-build/"><small>← Part 22</small>Worlds anyone can build</a><a class="is-next" href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/"><small>Part 24 →</small>From dark navy to parchment</a>
+  </nav>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Nov 30, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

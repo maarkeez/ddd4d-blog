@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="From a file to a community world: a world builder that places everything, a pull request instead of a server, and a layout that gives a phone screen to the world.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Worlds anyone can build :: DDD4D">
+    <meta name="twitter:description" content="From a file to a community world: a world builder that places everything, a pull request instead of a server, and a layout that gives a phone screen to the world.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/worlds-anyone-can-build/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Worlds anyone can build :: DDD4D">
+    <meta property="og:description" content="From a file to a community world: a world builder that places everything, a pull request instead of a server, and a layout that gives a phone screen to the world.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-11-21T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-21T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Ui-Design">
+    <meta property="article:tag" content="Prototype">
+    <meta itemprop="name" content="Worlds anyone can build :: DDD4D">
+    <meta itemprop="description" content="From a file to a community world: a world builder that places everything, a pull request instead of a server, and a layout that gives a phone screen to the world.">
+    <meta itemprop="datePublished" content="2026-11-21T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-11-21T00:00:00+00:00">
+    <meta itemprop="wordCount" content="902">
+    <meta itemprop="keywords" content="Tessavar,Ui-Design,Prototype">
+    <title>Worlds anyone can build :: DDD4D</title>
+    <link href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.md" rel="alternate" type="text/markdown" title="Worlds anyone can build :: DDD4D">
+    <link href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.print.html" rel="alternate" type="text/html" title="Worlds anyone can build :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-html.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/worlds-anyone-can-build\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#more-than-terrain">More than terrain</a></li>
+    <li><a href="#sharing-without-a-server">Sharing without a server</a>
+      <ul>
+        <li><a href="#seeding-the-list">Seeding the list</a></li>
+        <li><a href="#the-tradeoffs">The tradeoffs</a></li>
+      </ul>
+    </li>
+    <li><a href="#built-for-a-phone">Built for a phone</a>
+      <ul>
+        <li><a href="#undo-first">Undo first</a></li>
+        <li><a href="#then-the-layout">Then the layout</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Worlds anyone can build</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html" title="Is anyone actually playing? (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/effect-combos/index.html" title="Effect combos (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/prototype/index.html">Prototype</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+    <li><a class="term-link" href="/tags/ui-design/index.html">Ui-Design</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 22</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-11-21">21 November 2026</time>
+</div>
+
+<h1 id="worlds-anyone-can-build">Worlds anyone can build</h1>
+
+<p>I paint a lake of water on a 24x32 world and tap Export. The TOML lands on my clipboard.</p>
+<p>Nobody else can ever play it.</p>
+<p><strong>A world anyone can build is only worth something once everyone can play it.</strong></p>
+<h2 id="more-than-terrain">More than terrain<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p><a href="/sagas/tessavar-devlog/map-builder/index.html">The map builder</a> painted terrain and exported a battlefield. Then <a href="/sagas/tessavar-devlog/speaking-the-same-language/index.html">the glossary</a> renamed it the world builder, because a game is played in a world, not on a map.</p>
+<p>But it still only painted terrain. The campaign was spread over a battlefield, the fortress, 14 battle units, 8 npcs and 4 quests, each in its own folder. The game could play that one world, and nothing else.</p>
+<p>I was about to start posting every week. I wanted more worlds than I could ever build alone, and a reason for players to come back and share.</p>
+<p>So the world builder grew. It now places buildings, battle units and npcs, edits main and side quests, playtests the world, and saves it as one world file.</p>
+<p>Two things stayed out, on purpose:</p>
+<ul>
+<li><strong>No new art in a world.</strong> A world only places what the game already has.</li>
+<li><strong>No online server.</strong> No uploads, downloads, ratings or featured worlds.</li>
+</ul>
+<h2 id="sharing-without-a-server">Sharing without a server<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<blockquote>
+<p>How does my world reach another player?</p>
+</blockquote>
+<p>I looked at three answers:</p>
+<ul>
+<li><strong>An online service</strong> where players upload and download worlds. A server to run, and every world to moderate.</li>
+<li><strong>Players passing files</strong> to each other. No review, and no credit for the author.</li>
+<li><strong>A pull request</strong> that adds the world file to the repository.</li>
+</ul>
+<p>The pull request won. <strong>The repository already had everything a server would need: review, checks and a history that credits the author.</strong></p>
+<p>The path of one world:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -17 743 247" width="743" height="247" role="img" aria-labelledby="the-path-of-one-world-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="the-path-of-one-world-title">Six steps under three orange bars. World builder: Export saves the-sunken-keep.toml, and How to share opens the contributing guide. GitHub: a web upload into resources/world/ with no git needed, CI checks the world version, that it is playable, named after its world and that a real game sets up in it, and I review and merge it. The game: on the next deploy, Community worlds lists The Sunken Keep by its author.</title><g><path d="M9.1 1.7 C71.0 -1.7, 132.7 2.0, 216.6 -1.0 C224.5 0.6, 226.0 4.3, 225.3 12.2 C230.0 14.6, 224.7 25.2, 225.0 34.1 C230.2 41.3, 226.8 44.6, 219.7 45.9 C152.6 48.5, 89.8 44.2, 10.6 46.9 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.9 -1.0 C53.9 1.1, 93.6 0.9, 215.3 -1.0 M11.1 -0.1 C82.4 1.4, 155.3 1.4, 216.4 -0.6 M216.5 0 C223.4 -1.1, 227.8 3.6, 228.4 12.9 M217.1 0.5 C226.1 -0.4, 228.4 3.6, 228.5 13.3 M228.0 13.0 C228.4 20.1, 228.9 25.9, 227.7 36.2 M227.4 11.6 C227.3 18.1, 228.4 23.2, 228.3 35.2 M228 34.5 C226.9 41.9, 223.4 45.9, 215.4 47.8 M229.0 35.0 C227.1 41.1, 222.1 46.9, 214.6 44.1 M216.6 45.6 C142.4 47.5, 65.7 46.3, 13.1 46.9 M215.8 46.7 C167.2 45.5, 116.9 45.8, 12.2 45.9 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="114" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">World builder</text></g><g><path d="M251.1 1.9 C370.5 0.5, 485.0 -0.9, 578.2 0.8 C582.2 -0.8, 591.1 6.8, 588.3 13.8 C585.5 19.1, 585.2 30.9, 585.1 35.5 C591.0 43.6, 584.7 43.9, 579.7 45.4 C508.0 45.9, 440.8 45.5, 253.8 44.5 C246.8 48.1, 243.0 44.7, 238.9 37.6 C239.9 28.2, 237.8 21.4, 240.1 14.3 C241.3 0.9, 242.0 -3.0, 251.4 0.3 C251.5 0, 251.5 0, 251.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M252.0 1.1 C316.2 -1.7, 382.5 -1.2, 576.3 0.7 M251.4 -0.5 C372.3 -1.2, 492.3 -0.3, 576.7 -0.6 M576.5 0 C585.7 -1.5, 588.0 2.7, 588.7 10.3 M576.4 0.3 C583.2 1.0, 587.0 4.4, 588.9 12.7 M588.2 9.9 C586.7 17.4, 587.8 22.9, 586.4 36.1 M588.2 11.7 C588.1 16.9, 587.5 20.8, 587.2 34.4 M588 34.5 C588.5 40.6, 583.0 47.7, 575.5 45.7 M588.9 33.3 C589.0 42.4, 583.9 46.1, 576.4 47.7 M575.7 46.2 C450.3 45.3, 323.4 46.4, 252.7 47.0 M576.8 46.6 C486.9 46.0, 396.0 45.7, 251.5 46.0 M251.5 46 C245.6 45.9, 241.6 40.4, 241.3 32.9 M250.1 44.7 C244.6 47.1, 239.9 42.9, 238.9 33.5 M238.8 33.3 C240.1 28.4, 240.7 20.5, 240.7 13.0 M240.2 34.1 C240.0 27.7, 239.4 21.7, 239.9 10.9 M240 11.5 C240.9 2.1, 245.1 -0.7, 250.4 -0.1 M241.0 12.2 C241.1 2.3, 243.1 -1.3, 251.5 -0.4 M251.5 0 C251.5 0, 251.5 0, 251.5 0 M251.5 0 C251.5 0, 251.5 0, 251.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="414" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">GitHub</text></g><g><path d="M612.9 -3.4 C629.0 0.4, 651.5 -1.2, 694.6 -3.4 C706.6 -2.2, 709.4 2.5, 711.3 8.5 C707.0 19.0, 704.9 27.5, 705.1 36.9 C705.0 39.2, 702.7 43.2, 699.7 44.9 C670.1 44.9, 646.3 48.4, 612.2 47.3 C601.6 43.7, 597.8 42.9, 596.6 32.5 C597.3 22.7, 602.6 16.8, 602.2 10.8 C596.8 6.9, 602.1 -0.4, 614.3 2.4 C611.5 0, 611.5 0, 611.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M611.2 0.6 C629.5 -1.2, 644.6 0.5, 697.3 -0.4 M611.6 0.3 C644.8 -0.5, 678.9 0.3, 697.2 0.7 M696.5 0 C704.3 1.6, 708.2 5.5, 709.0 11.2 M695.7 0.1 C704.3 -1.7, 709.7 5.2, 709.3 12.0 M708.5 10.4 C708.6 19.4, 706.7 29.2, 708.6 36.1 M707.2 11.9 C708.4 20.3, 708.0 29.4, 707.9 33.6 M708 34.5 C706.6 42.8, 702.7 45.9, 695.6 47.3 M708.8 35.2 C706.8 43.7, 705.7 45.3, 698.2 47.1 M697.7 47.0 C678.0 45.8, 660.3 46.6, 613.3 44.2 M696.5 46.8 C670.7 45.4, 644.2 46.1, 610.7 46.0 M611.5 46 C602.4 44.3, 601.6 42.7, 600.3 36.1 M611.0 44.7 C604.9 46.4, 600.7 42.7, 600.1 35.7 M601.6 34.2 C598.4 27.8, 600.1 23.8, 601.0 9.8 M600.8 34.6 C600.4 25.5, 600.7 16.6, 599.6 11.6 M600 11.5 C601.3 2.5, 602.4 -0.2, 611.8 1.5 M601.4 11.7 C601.0 5.5, 605.9 0.9, 610.2 1.8 M611.5 0 C611.5 0, 611.5 0, 611.5 0 M611.5 0 C611.5 0, 611.5 0, 611.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="654" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">The game</text></g><g transform="rotate(-1 54 137)"><path d="M14.6 59.4 C39.9 62.8, 64.8 61.8, 90.6 60.9 C102.1 65.2, 107.6 69.2, 107.5 78.6 C110.3 112.3, 106.6 142.2, 105.2 191.1 C105.8 205.3, 105.3 215.3, 93.2 210.4 C75.2 211.3, 56.8 212.2, 16.1 210.1 C5.4 212.1, -0.5 204.9, 1.2 193.6 C2.4 161.0, 1.5 126.5, -2.5 82.6 C-0.9 70.3, 4.5 64.2, 17.0 59.8 C18 62, 18 62, 18 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.7 61.7 C31.3 64.1, 47.2 63.3, 88.3 63.7 M18.5 61.7 C32.8 61.7, 48.6 61.9, 89.3 62.5 M90 62 C100.7 63.2, 108.5 68.9, 109.4 80.7 M88.5 61.9 C103.4 61.7, 108.3 66.1, 109.6 79.9 M108.7 79.4 C105.7 112.3, 107.9 148.9, 107.3 195.6 M108.0 80.5 C107.3 117.4, 108.8 155.0, 108.6 194.1 M108 194 C108.2 205.3, 103.7 213.7, 89.2 211.2 M108.7 193.0 C108.8 204.8, 101.2 210.6, 89.3 212.5 M89.9 213.7 C71.9 210.4, 56.5 210.5, 19.8 210.6 M89.5 212.8 C66.0 212.1, 40.4 212.0, 18.2 212.2 M18 212 C5.0 212.3, 1.6 205.2, -0.7 195.2 M18.5 210.8 C7.5 211.8, 1.5 206.4, 1.2 193.3 M0.8 194.7 C1.3 170.5, 0.3 143.4, 1.3 78.7 M-0.5 194.6 C1.1 160.1, 0.4 125.5, -0.8 80.8 M0 80 C1.6 67.1, 5.4 62.4, 19.8 61.4 M1.7 79.6 C0.9 68.7, 6.6 60.9, 19.5 62.0 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="111.7" font-size="16" fill="#0f4c8a" text-anchor="middle">Export:</text><text x="54" y="131.2" font-size="16" fill="#0f4c8a" text-anchor="middle">the-sunken-</text><text x="54" y="150.8" font-size="16" fill="#0f4c8a" text-anchor="middle">keep.toml is</text><text x="54" y="170.3" font-size="16" fill="#0f4c8a" text-anchor="middle">saved</text></g><g transform="rotate(1 174 137)"><path d="M136.7 60.2 C167.4 60.5, 190.9 60.2, 213.0 63.1 C219.7 63.8, 225.9 64.9, 230.5 80.1 C230.5 107.4, 225.0 129.2, 225.2 192.5 C226.6 207.6, 223.2 214.6, 213.1 209.9 C188.3 214.3, 163.7 212.5, 140.4 213.6 C127.1 214.5, 121.1 203.1, 118.9 195.3 C117.1 168.3, 116.7 147.4, 119.7 79.1 C121.3 69.5, 124.7 60.0, 140.0 62.0 C138 62, 138 62, 138 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M139.3 60.7 C152.8 62.6, 168.5 62.7, 209.3 62.3 M138.8 62.8 C155.7 62.4, 172.7 62.1, 209.7 62.3 M210 62 C222.9 62.8, 228.7 68.1, 229.7 81.7 M211.4 61.7 C220.4 63.1, 226.9 67.0, 230.0 79.3 M229.0 79.9 C227.7 106.8, 227.0 133.2, 229.6 195.6 M228.8 80.7 C228.8 111.9, 228.7 143.9, 227.5 193.3 M228 194 C226.3 207.6, 223.4 211.8, 209.3 212.8 M228.6 194.8 C226.6 206.1, 222.9 213.9, 211.1 212.0 M208.7 210.9 C189.5 214.0, 173.7 213.4, 139.8 211.0 M210.8 212.8 C181.9 212.8, 155.0 212.0, 137.5 212.3 M138 212 C125.5 210.8, 121.6 207.4, 118.4 194.8 M139.4 210.8 C127.8 211.1, 118.1 206.2, 118.2 195.5 M119.9 195.7 C119.3 150.6, 119.3 108.0, 121.6 79.1 M120.1 193.4 C120.0 170.6, 120.1 146.0, 120.7 79.7 M120 80 C118.3 67.6, 126.2 63.0, 137.6 63.0 M118.5 79.0 C120.8 67.7, 125.3 63.1, 138.2 60.1 M138 62 C138 62, 138 62, 138 62 M138 62 C138 62, 138 62, 138 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="174" y="102.0" font-size="16" fill="#0f4c8a" text-anchor="middle">How to</text><text x="174" y="121.5" font-size="16" fill="#0f4c8a" text-anchor="middle">share:</text><text x="174" y="141.0" font-size="16" fill="#0f4c8a" text-anchor="middle">opens the</text><text x="174" y="160.5" font-size="16" fill="#0f4c8a" text-anchor="middle">contributing</text><text x="174" y="180.0" font-size="16" fill="#0f4c8a" text-anchor="middle">guide</text></g><g transform="rotate(-1 294 137)"><path d="M258.7 60.9 C273.6 65.1, 294.9 58.5, 328.6 58.6 C344.1 62.5, 350.9 67.3, 346.8 81.7 C343.9 118.6, 343.5 161.7, 345.3 193.9 C347.4 203.1, 341.2 214.0, 333.1 209.4 C315.8 214.8, 299.3 210.4, 257.8 210.4 C248.7 210.1, 242.8 208.1, 236.6 197.0 C242.4 159.6, 242.6 122.7, 241.8 82.4 C236.8 68.7, 244.9 62.6, 256.1 64.1 C258 62, 258 62, 258 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M258.3 63.4 C270.8 62.3, 286.2 63.5, 330.4 60.8 M257.3 62.2 C276.7 62.6, 294.9 61.8, 330.0 62.0 M330 62 C341.5 62.4, 348.9 67.3, 346.4 79.0 M330.7 61.5 C341.6 60.4, 349.6 67.8, 346.3 78.6 M349.2 80.3 C346.2 120.5, 346.0 163.0, 348.2 195.6 M347.9 80.8 C348.2 106.4, 348.2 132.9, 348.1 194.3 M348 194 C347.9 206.3, 343.0 213.6, 329.4 210.7 M348.5 193.1 C348.5 207.4, 340.6 213.2, 328.8 211.4 M331.0 211.6 C310.8 212.7, 290.9 211.4, 259.8 211.4 M330.3 212.8 C314.0 211.7, 298.3 212.0, 258.5 212.4 M258 212 C245.9 212.8, 241.5 206.1, 241.0 194.4 M256.8 210.9 C244.0 210.5, 238.9 206.1, 239.4 193.6 M239.1 193.0 C240.9 153.5, 238.3 114.6, 238.3 79.5 M240.7 193.9 C238.7 158.4, 239.6 120.8, 240.3 80.4 M240 80 C238.7 68.1, 247.0 63.6, 259.0 60.9 M238.8 78.4 C240.7 66.7, 248.0 61.1, 256.9 62.4 M258 62 C258 62, 258 62, 258 62 M258 62 C258 62, 258 62, 258 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="294" y="86.6" font-size="18" fill="#0f4c8a" text-anchor="middle">Web</text><text x="294" y="108.6" font-size="18" fill="#0f4c8a" text-anchor="middle">upload</text><text x="294" y="130.5" font-size="18" fill="#0f4c8a" text-anchor="middle">into</text><text x="294" y="152.5" font-size="18" fill="#0f4c8a" text-anchor="middle">resources/</text><text x="294" y="174.4" font-size="18" fill="#0f4c8a" text-anchor="middle">world/, no</text><text x="294" y="196.4" font-size="18" fill="#0f4c8a" text-anchor="middle">git needed</text></g><g transform="rotate(1 414 137)"><path d="M380.8 61.7 C401.1 62.9, 420.9 63.7, 451.1 60.9 C461.7 61.1, 469.2 69.8, 469.8 83.3 C468.0 113.7, 465.8 148.7, 465.3 195.3 C468.2 205.4, 459.1 213.3, 453.1 209.0 C428.9 211.0, 406.2 210.8, 375.2 213.9 C363.6 212.5, 357.6 206.3, 361.2 191.8 C361.0 166.9, 361.8 143.7, 357.1 79.0 C359.1 67.9, 365.1 65.2, 379.1 59.5 C378 62, 378 62, 378 62" fill="#eebefa" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M377.2 62.5 C392.3 60.8, 407.5 62.9, 451.5 63.0 M377.6 61.5 C397.7 62.8, 417.2 61.5, 450.4 61.8 M450 62 C463.7 62.0, 469.1 66.5, 466.7 80.0 M450.0 61.3 C462.7 61.8, 468.2 68.7, 466.6 78.0 M469.5 80.8 C468.2 111.4, 468.6 143.7, 466.9 195.5 M468.7 79.2 C467.9 123.8, 468.1 167.5, 468.8 193.5 M468 194 C469.5 205.0, 462.6 211.8, 449.5 212.2 M468.4 195.0 C466.3 204.6, 462.4 212.4, 450.6 210.8 M449.7 212.3 C428.4 211.5, 404.5 213.0, 379.8 211.8 M449.8 212.8 C431.6 212.4, 414.7 212.0, 377.7 212.5 M378 212 C366.4 211.2, 361.5 204.7, 360.0 193.9 M377.7 210.9 C364.4 214.0, 359.6 205.9, 360.5 195.8 M358.3 194.0 C358.9 160.0, 360.9 124.9, 358.6 79.9 M359.5 194.4 C359.3 167.1, 359.3 141.2, 360.0 79.3 M360 80 C359.0 68.5, 364.3 60.6, 376.9 62.5 M359.2 81.4 C360.5 69.9, 366.6 63.3, 379.8 60.5 M378 62 C378 62, 378 62, 378 62 M378 62 C378 62, 378 62, 378 62" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="414" y="85.9" font-size="15" fill="#6a1f7d" text-anchor="middle">CI: world</text><text x="414" y="104.2" font-size="15" fill="#6a1f7d" text-anchor="middle">version,</text><text x="414" y="122.5" font-size="15" fill="#6a1f7d" text-anchor="middle">playable,</text><text x="414" y="140.8" font-size="15" fill="#6a1f7d" text-anchor="middle">named after</text><text x="414" y="159.1" font-size="15" fill="#6a1f7d" text-anchor="middle">its world, a</text><text x="414" y="177.4" font-size="15" fill="#6a1f7d" text-anchor="middle">real game</text><text x="414" y="195.7" font-size="15" fill="#6a1f7d" text-anchor="middle">set up in it</text></g><g transform="rotate(-1 534 137)"><path d="M496.0 62.5 C528.6 63.1, 553.7 64.5, 566.7 63.2 C579.4 59.7, 587.5 65.5, 586.0 78.0 C588.2 108.8, 584.3 142.5, 585.4 196.7 C589.0 207.7, 583.9 212.6, 573.1 215.3 C556.4 211.5, 541.9 208.7, 499.5 210.7 C485.2 214.9, 479.2 204.5, 478.9 193.5 C482.4 158.2, 477.0 119.0, 479.2 82.3 C481.4 67.1, 485.3 61.0, 495.2 61.6 C498 62, 498 62, 498 62" fill="#eebefa" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M496.2 61.5 C513.8 60.6, 525.2 63.7, 569.0 61.5 M497.9 62.6 C518.8 63.0, 541.2 63.0, 570.8 61.6 M570 62 C582.3 61.6, 589.4 69.2, 587.0 81.0 M569.3 61.2 C583.9 63.2, 586.8 69.5, 587.0 81.5 M589.7 81.3 C586.7 106.0, 587.7 128.0, 589.2 195.5 M587.7 79.3 C587.4 118.3, 587.7 156.5, 587.7 194.5 M588 194 C587.6 207.2, 582.3 213.6, 569.6 213.8 M588.3 193.3 C588.3 205.9, 580.0 211.6, 568.2 210.3 M568.5 213.0 C546.1 211.5, 521.7 212.3, 499.8 212.3 M569.3 212.7 C549.3 213.1, 529.3 212.0, 498.7 212.6 M498 212 C486.8 213.2, 481.5 207.0, 479.1 193.5 M498.7 211.0 C484.7 213.3, 480.4 205.7, 481.7 193.9 M481.1 195.0 C482.6 162.8, 481.9 135.1, 478.9 80.3 M480.1 193.1 C480.0 154.9, 479.0 116.0, 479.6 80.0 M480 80 C479.4 69.0, 485.1 61.1, 498.3 60.5 M479.5 80.8 C480.4 68.9, 485.2 61.3, 498.5 62.8 M498 62 C498 62, 498 62, 498 62 M498 62 C498 62, 498 62, 498 62" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="534" y="107.0" font-size="19" fill="#6a1f7d" text-anchor="middle">Review: I</text><text x="534" y="130.2" font-size="19" fill="#6a1f7d" text-anchor="middle">read it,</text><text x="534" y="153.3" font-size="19" fill="#6a1f7d" text-anchor="middle">and merge</text><text x="534" y="176.5" font-size="19" fill="#6a1f7d" text-anchor="middle">it</text></g><g transform="rotate(2 654 137)"><path d="M618.1 63.2 C634.8 60.8, 657.8 62.8, 689.2 58.6 C703.8 65.1, 705.7 68.0, 709.0 79.6 C712.3 104.0, 706.6 129.4, 705.5 191.3 C709.8 203.2, 701.8 211.9, 693.0 214.8 C669.5 214.5, 641.9 215.8, 616.9 214.2 C606.8 210.5, 600.9 202.7, 596.6 195.2 C601.0 165.6, 602.9 140.0, 601.4 78.8 C596.9 66.3, 605.5 63.6, 618.2 63.8 C618 62, 618 62, 618 62" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M618.8 60.6 C631.7 63.9, 646.4 60.9, 690.1 63.7 M618.2 62.0 C641.6 61.9, 663.5 61.4, 689.4 61.4 M690 62 C701.0 61.1, 709.6 68.4, 707.3 78.3 M688.6 61.0 C700.9 60.5, 709.5 66.2, 707.4 80.9 M706.4 81.8 C708.7 119.7, 706.7 157.8, 707.9 195.5 M708.5 79.4 C708.8 112.8, 709.3 145.5, 708.4 193.7 M708 194 C709.2 205.9, 701.9 211.8, 689.7 211.7 M708.2 195.1 C706.1 207.2, 701.8 210.9, 690.0 213.8 M690.8 213.7 C663.7 210.2, 638.9 210.3, 619.8 212.7 M690.5 212.7 C667.0 212.0, 643.9 211.9, 617.9 212.7 M618 212 C607.2 211.6, 601.5 205.6, 601.7 193.1 M619.6 211.1 C605.1 212.7, 601.2 205.6, 598.7 196.1 M600.3 192.3 C600.6 169.3, 600.9 141.7, 599.2 80.7 M600.7 193.6 C600.7 165.5, 600.6 136.4, 599.3 80.8 M600 80 C599.7 69.4, 605.9 61.7, 619.8 62.0 M599.9 80.3 C600.3 68.0, 608.0 63.5, 617.2 60.9 M618 62 C618 62, 618 62, 618 62 M618 62 C618 62, 618 62, 618 62" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="654" y="95.0" font-size="15" fill="#1d6b2e" text-anchor="middle">Next deploy:</text><text x="654" y="113.3" font-size="15" fill="#1d6b2e" text-anchor="middle">Community</text><text x="654" y="131.6" font-size="15" fill="#1d6b2e" text-anchor="middle">worlds lists</text><text x="654" y="149.9" font-size="15" fill="#1d6b2e" text-anchor="middle">"The Sunken</text><text x="654" y="168.2" font-size="15" fill="#1d6b2e" text-anchor="middle">Keep, by</text><text x="654" y="186.5" font-size="15" fill="#1d6b2e" text-anchor="middle">&lt;author>"</text></g></svg>
+</figure>
+<p>One surprise: CI only ran on pushes. A world uploaded from a fork would never have been checked. Now it runs on pull requests too.</p>
+<h3 id="seeding-the-list">Seeding the list<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>An empty Community worlds panel invites nobody. So the first two are mine: Ashen Pass and The Drowned Mill. A script generated them, keeping the CPU&rsquo;s battle units out of sight of the start, or the first battle would begin at once.</p>
+<h3 id="the-tradeoffs">The tradeoffs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<ul>
+<li><strong>A world reaches players only on a deploy</strong>, never the moment its author finishes it.</li>
+<li><strong>A first pull request waits.</strong> GitHub runs no CI for a first-time contributor until I approve it.</li>
+</ul>
+<h2 id="built-for-a-phone">Built for a phone<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Then I opened the world builder on a phone.</p>
+<p>The world showed in the battle&rsquo;s viewport, 6x6 tiles, less than a sixth of a new 16x16 world. Under it, the HUD filled the rest of the screen, half empty on the Terrain tab. And undoing a lava tile meant reaching down for a small button below the world.</p>
+<h3 id="undo-first">Undo first<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Drawing apps on a tablet already taught everyone the gesture: a two-finger tap undoes, a three-finger tap redoes. The info line pops <code>Undo</code> or <code>Redo</code>, and the two buttons moved to the top of the menu, for desktop.</p>
+<p>It wasn&rsquo;t free. KorGE turns a touch into mouse events whenever exactly one finger is down. So the first finger of a two-finger tap also painted a tile. The battlefield now holds back that tap until it knows how many fingers came.</p>
+<h3 id="then-the-layout">Then the layout<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>I prototyped four and compared them on screenshots: a bottom sheet, edge rails, today&rsquo;s HUD behind a button, and a floating toolbar.</p>
+<p>The floating toolbar won. The world fills the screen, 6x13 tiles, under a thin strip with the title and the menu. A pill floats at the bottom:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 510 91" width="510" height="91" role="img" aria-labelledby="the-floating-toolbar-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="the-floating-toolbar-title">A floating pill toolbar: a Brush button on the left, then Paint, Fill and Erase.</title><g><path d="M15.5 1.0 C159.3 1.8, 302.7 -0.2, 462.3 -0.5 C470.6 1.8, 478.8 7.4, 473.2 15.6 C474.0 26.0, 473.4 35.8, 473.5 42.2 C478.6 52.7, 468.9 57.2, 464.5 60.3 C364.3 58.7, 264.1 58.1, 16.0 57.5 C7.3 58.9, 2.5 54.9, 1.2 46.3 C-3.2 30.0, -0.7 25.7, -3.3 16.6 C-0.8 2.3, 4.5 -2.6, 17.7 -2.9 C14.5 0, 14.5 0, 14.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.4 0.6 C104.3 -0.2, 193.8 -1.2, 462.1 0.1 M14.8 -0.3 C167.2 0.2, 320.1 0.6, 461.4 -0.4 M461.5 0 C472.3 -1.3, 474.2 4.5, 475.6 13.8 M463.0 -1.2 C471.3 -0.1, 476.1 3.9, 475.7 14.8 M474.6 13.1 C475.0 21.6, 477.2 29.6, 474.5 45.0 M475.5 14.1 C475.0 21.2, 475.6 27.8, 475.3 44.2 M476 43.5 C475.3 51.8, 470.7 59.6, 461.3 59.3 M476.0 42.9 C476.0 51.6, 472.7 56.1, 463.3 59.3 M461.3 57.4 C292.1 59.6, 124.4 59.3, 15.4 58.5 M461.5 58.4 C303.5 59.3, 145.0 58.9, 14.1 58.4 M14.5 58 C6.5 59.6, 1.4 51.5, 0.7 42.2 M13.5 57.1 C4.3 58.0, 1.9 52.6, -0.1 43.6 M-0.6 42.8 C-1.4 31.9, -0.1 21.8, -0.5 15.7 M-0.6 43.6 C-0.7 33.3, -0.0 22.0, 0.7 14.2 M0 14.5 C0.0 3.1, 5.6 0.3, 14.1 1.6 M0.2 14.2 C0.2 3.8, 5.5 -0.5, 16.5 1.2 M14.5 0 C14.5 0, 14.5 0, 14.5 0 M14.5 0 C14.5 0, 14.5 0, 14.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M16.8 12.7 C49.5 11.1, 88.3 7.5, 101.7 11.2 C107.9 10.4, 115.0 11.4, 114.2 22.2 C114.2 27.5, 112.0 30.7, 111.7 38.6 C110.6 46.7, 113.3 46.5, 107.5 49.8 C80.4 47.4, 50.6 50.3, 20.1 50.5 C10.5 51.3, 7.4 44.7, 8.9 36.2 C11.0 34.1, 7.5 31.5, 8.9 18.2 C11.5 9.9, 13.0 10.0, 18.8 9.3 C19.5 10, 19.5 10, 19.5 10" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.2 10.3 C35.2 10.2, 52.1 9.2, 103.2 8.8 M20.4 10.4 C49.9 10.4, 80.7 10.6, 104.6 10.7 M104.5 10 C110.6 8.3, 112.4 12.0, 114.0 19.8 M105.3 8.6 C112.1 11.3, 112.7 13.1, 114.1 19.1 M112.9 18.7 C114.9 25.0, 114.1 26.8, 114.8 39.9 M114.3 19.2 C113.8 26.7, 114.5 35.3, 114.0 38.5 M114 38.5 C114.9 45.7, 110.0 47.8, 104.4 47.2 M113.9 39.8 C115.9 44.6, 110.0 49.5, 104.0 48.7 M102.8 47.5 C88.9 48.5, 71.4 47.1, 21.2 49.5 M104.0 48.7 C71.9 47.7, 39.3 48.0, 19.6 48.9 M19.5 48 C11.7 48.0, 11.4 45.4, 9.8 36.7 M19.4 47.2 C13.0 47.4, 8.5 44.1, 11.0 36.7 M8.7 38.8 C10.5 33.5, 9.3 24.0, 9.9 21.0 M10.0 39.1 C9.7 33.9, 9.4 27.5, 10.3 19.9 M10 19.5 C10.4 11.9, 14.8 10.9, 20.5 9.5 M10.6 18.6 C10.1 11.2, 12.4 11.7, 20.2 9.3 M19.5 10 C19.5 10, 19.5 10, 19.5 10 M19.5 10 C19.5 10, 19.5 10, 19.5 10" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="33.8" font-size="19" fill="#a8460a" text-anchor="middle">Brush</text></g><g><path d="M142.9 6.7 C164.9 8.8, 186.2 5.7, 228.2 6.6 C236.3 9.0, 237.3 13.9, 241.2 17.0 C239.6 21.1, 235.8 27.7, 235.8 39.9 C235.4 42.2, 235.3 45.8, 231.5 49.3 C206.4 47.7, 192.8 47.9, 141.5 47.3 C136.1 46.9, 133.0 42.9, 130.7 37.8 C132.4 29.2, 136.0 21.2, 134.9 21.4 C130.9 15.9, 137.2 12.6, 145.8 11.5 C143.5 10, 143.5 10, 143.5 10" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M144.8 9.4 C160.7 8.5, 177.4 8.5, 228.2 11.0 M142.9 9.8 C177.0 9.1, 209.3 8.9, 229.0 10.5 M228.5 10 C233.2 11.5, 236.7 14.8, 238.3 20.7 M228.6 8.4 C233.1 8.6, 239.4 13.9, 238.5 18.5 M237.2 19.1 C237.2 26.4, 237.0 32.0, 237.5 39.9 M237.4 19.4 C238.2 25.7, 237.3 33.3, 238.6 37.7 M238 38.5 C237.0 44.4, 233.6 49.6, 228.5 48.7 M237.8 38.1 C237.7 45.9, 235.8 48.7, 229.8 48.1 M229.1 48.3 C210.3 48.6, 192.0 50.1, 145.2 46.3 M229.3 48.7 C210.1 48.4, 191.0 48.0, 142.9 47.2 M143.5 48 C136.1 46.4, 135.4 44.0, 132.8 39.9 M144.3 47.2 C137.3 46.8, 133.3 43.9, 132.0 38.9 M135.3 39.7 C133.0 32.8, 132.6 26.9, 134.2 18.0 M134.6 37.9 C133.8 32.1, 134.3 23.3, 134.0 18.8 M134 19.5 C134.7 12.4, 136.0 11.5, 142.4 11.1 M134.9 18.0 C134.0 14.4, 139.2 9.7, 142.9 11.6 M143.5 10 C143.5 10, 143.5 10, 143.5 10 M143.5 10 C143.5 10, 143.5 10, 143.5 10" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="186" y="33.8" font-size="19" fill="#0f4c8a" text-anchor="middle">Paint</text></g><g><path d="M258.9 7.5 C287.3 9.3, 314.8 13.7, 344.6 8.9 C347.9 7.6, 349.6 16.4, 351.4 18.5 C348.6 25.0, 349.6 32.3, 349.8 41.3 C350.2 44.5, 347.2 45.1, 345.4 48.8 C312.2 50.9, 284.2 48.5, 259.7 50.8 C251.8 49.3, 248.7 47.9, 249.2 39.5 C249.7 34.5, 247.3 25.0, 251.0 18.1 C247.2 15.1, 251.4 8.4, 255.9 6.8 C257.5 10, 257.5 10, 257.5 10" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M257.8 8.5 C276.2 8.4, 292.7 9.3, 343.3 9.5 M257.2 9.1 C275.3 9.4, 292.1 10.4, 343.4 10.3 M342.5 10 C349.4 11.1, 350.9 14.0, 352.6 18.1 M341.9 8.2 C348.3 10.0, 352.0 14.8, 352.9 17.9 M351.4 19.6 C353.0 24.1, 353.3 29.6, 353.6 39.9 M352.1 19.5 C351.1 24.7, 352.1 31.3, 351.6 38.6 M352 38.5 C352.6 43.1, 347.3 47.7, 342.6 46.7 M351.7 39.9 C353.7 43.1, 347.4 48.0, 341.5 47.6 M341.8 49.0 C321.6 47.2, 298.9 48.0, 259.2 46.7 M342.8 48.7 C321.3 49.1, 298.7 48.0, 257.9 47.3 M257.5 48 C250.6 48.5, 249.4 46.3, 249.4 39.5 M259.3 47.3 C251.7 46.1, 248.1 43.7, 247.2 37.0 M248.5 37.2 C249.2 32.1, 249.8 29.8, 248.4 18.3 M247.4 38.4 C248.2 32.4, 247.7 28.3, 247.7 19.5 M248 19.5 C249.1 12.8, 250.8 8.4, 257.8 9.1 M249.3 21.0 C247.8 13.4, 251.8 11.9, 255.6 9.7 M257.5 10 C257.5 10, 257.5 10, 257.5 10 M257.5 10 C257.5 10, 257.5 10, 257.5 10" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="300" y="33.8" font-size="19" fill="#0f4c8a" text-anchor="middle">Fill</text></g><g><path d="M368.2 8.2 C385.8 13.8, 409.5 11.9, 454.2 11.2 C459.6 13.1, 468.6 12.1, 468.5 20.1 C464.7 25.1, 464.0 35.8, 463.9 36.1 C465.0 46.8, 466.0 51.3, 459.4 48.3 C434.9 51.3, 416.5 46.2, 371.2 47.6 C367.4 44.8, 364.3 46.1, 360.9 41.2 C361.2 29.6, 359.3 21.2, 360.5 21.2 C363.5 14.3, 365.6 11.0, 372.9 9.0 C371.5 10, 371.5 10, 371.5 10" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M370.7 11.1 C388.2 11.9, 404.4 10.2, 454.8 11.7 M371.5 10.3 C390.6 9.6, 410.8 10.2, 456.0 10.1 M456.5 10 C462.0 10.7, 465.1 13.1, 466.9 19.1 M455.2 11.6 C463.5 11.4, 464.5 11.5, 467.2 21.4 M465.7 20.0 C465.1 25.5, 465.9 34.8, 466.4 39.8 M465.2 19.6 C465.8 23.8, 467.0 29.3, 466.2 37.9 M466 38.5 C464.6 45.3, 464.5 49.5, 456.7 48.2 M465.6 38.2 C465.5 44.4, 463.2 47.2, 457.2 47.0 M458.2 49.7 C433.0 47.4, 409.5 47.5, 373.2 47.1 M456.3 48.7 C432.6 48.1, 406.3 48.0, 371.1 47.4 M371.5 48 C365.0 46.9, 363.4 45.0, 362.5 39.1 M370.6 47.4 C366.0 49.6, 362.8 43.6, 362.3 39.2 M361.8 38.1 C361.6 34.8, 363.2 29.2, 362.7 18.7 M362.0 38.9 C362.5 30.6, 361.2 24.0, 361.3 20.2 M362 19.5 C363.4 13.3, 365.7 9.0, 373.2 10.6 M363.6 20.4 C361.7 12.4, 364.4 9.9, 372.5 12.0 M371.5 10 C371.5 10, 371.5 10, 371.5 10 M371.5 10 C371.5 10, 371.5 10, 371.5 10" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="414" y="33.8" font-size="19" fill="#0f4c8a" text-anchor="middle">Erase</text></g></svg>
+</figure>
+<p>Tapping the brush opens a palette card above it, in two rows that scroll sideways. On Units, one row per player, Human and CPU, ten units each.</p>
+<p>The last bug: KorGE draws a rounded rectangle on the GPU, which ignores a clip. A scrolled row drew its slots right over the card, until they were drawn as bitmaps.</p>
+<p>Community worlds lists two worlds, and both are mine. Nobody else has shared one yet.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Let the repository be the server.</strong> A pull request gives review, CI and credit, with nothing to run or moderate.</li>
+<li><strong>A world is only worth it once it&rsquo;s played.</strong> Exporting a file isn&rsquo;t sharing it.</li>
+<li><strong>Give the world the screen.</strong> Let the UI float over what the player builds, instead of sharing the screen with it.</li>
+<li><strong>Borrow the gestures players know.</strong> Two fingers to undo, as in drawing apps, frees the row of tools.</li>
+<li><strong>Seed the list yourself.</strong> An empty Community worlds panel invites nobody, so the first two worlds are mine.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The world builder clip is recorded with the floating toolbar. Next, it goes out with the weekly posts. Then I wait for the first pull request from someone who isn&rsquo;t me.</p>
+<p>A tool is finished when someone else uses it.</p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/is-anyone-actually-playing/"><small>← Part 21</small>Is anyone actually playing?</a><a class="is-next" href="/sagas/tessavar-devlog/effect-combos/"><small>Part 23 →</small>Effect combos</a>
+  </nav>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Nov 21, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-row" href="/index.html">
+          <span class="logo-title default-animation">DDD Blog</span>
+        </a>
+        <search><form action="/search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/notes/index.html"><a class="padding default-animation" href="/notes/index.html">All notes<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-56ddd28e5c6776f76f8fbdd8face0232" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/sagas/index.html"><a class="padding default-animation" href="/sagas/index.html">Sagas<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-8bffe2d2b67c34bc2a83a459c95f0975" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/sagas/tessavar-devlog/index.html"><a class="padding default-animation" href="/sagas/tessavar-devlog/index.html">Tessavar devlog<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-4820e506059f219e91c4856bc5b332b1" class="collapsible-menu">
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-i-started-my-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-i-started-my-game/index.html">How I started my game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html"><a class="padding" href="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html">Building the CPU brain early<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html"><a class="padding" href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html">Improving the workflow to add new effects and abilities<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html"><a class="padding" href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html">Cleaning up my idea backlog<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">How to build a type-safe EventBus for KorGE<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/scrollable-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/scrollable-battlefield/index.html">Scrollable battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html">Wang auto-tiling battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html"><a class="padding" href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html">The cost of adding a “simple” feature<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html"><a class="padding" href="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html">Explore UI design with AI<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improved-game-feel/index.html"><a class="padding" href="/sagas/tessavar-devlog/improved-game-feel/index.html">Improved game feel<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/add-loot-mechanic/index.html"><a class="padding" href="/sagas/tessavar-devlog/add-loot-mechanic/index.html">Add loot mechanic<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/map-builder/index.html"><a class="padding" href="/sagas/tessavar-devlog/map-builder/index.html">Map builder<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/open-world/index.html"><a class="padding" href="/sagas/tessavar-devlog/open-world/index.html">Open world<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/game-economy/index.html"><a class="padding" href="/sagas/tessavar-devlog/game-economy/index.html">Game economy<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/architecture-redesign/index.html"><a class="padding" href="/sagas/tessavar-devlog/architecture-redesign/index.html">Architecture redesign<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/storybook/index.html"><a class="padding" href="/sagas/tessavar-devlog/storybook/index.html">Storybook<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html">How to snapshot a game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html"><a class="padding" href="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html">Quests<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html"><a class="padding" href="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html">One place for the thumb<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/speaking-the-same-language/index.html"><a class="padding" href="/sagas/tessavar-devlog/speaking-the-same-language/index.html">Speaking the same language<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html"><a class="padding" href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html">Is anyone actually playing?<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="active " data-nav-id="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html"><a class="padding" href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html">Worlds anyone can build<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/effect-combos/index.html"><a class="padding" href="/sagas/tessavar-devlog/effect-combos/index.html">Effect combos<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html"><a class="padding" href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html">From dark navy to parchment<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html"><a class="padding" href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html">Cooking bat wings at a campfire<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/topics/index.html"><a class="padding" href="/topics/index.html"><i class="fa-fw fas fa-compass"></i> Topics<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/tags/index.html"><a class="padding" href="/tags/index.html"><i class="fa-fw fas fa-tags"></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-auto" value="auto" selected>Auto</option>
+                    <option id="R-select-variant-parchment-light" value="parchment-light">Parchment Light</option>
+                    <option id="R-select-variant-parchment-dark" value="parchment-dark">Parchment Dark</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
+      </div>
+    </aside>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

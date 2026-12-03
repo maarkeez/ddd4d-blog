@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="print">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="How my first EventBus was more generic than the game needed, and how I replaced it with a small typed contract and a queued in-memory adapter.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to build a type-safe EventBus for KorGE :: DDD4D">
+    <meta name="twitter:description" content="How my first EventBus was more generic than the game needed, and how I replaced it with a small typed contract and a queued in-memory adapter.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="How to build a type-safe EventBus for KorGE :: DDD4D">
+    <meta property="og:description" content="How my first EventBus was more generic than the game needed, and how I replaced it with a small typed contract and a queued in-memory adapter.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-09-22T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-09-22T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Domain-Event">
+    <meta property="article:tag" content="Clean-Architecture">
+    <meta itemprop="name" content="How to build a type-safe EventBus for KorGE :: DDD4D">
+    <meta itemprop="description" content="How my first EventBus was more generic than the game needed, and how I replaced it with a small typed contract and a queued in-memory adapter.">
+    <meta itemprop="datePublished" content="2026-09-22T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-09-22T00:00:00+00:00">
+    <meta itemprop="wordCount" content="1405">
+    <meta itemprop="keywords" content="Tessavar,Domain-Event,Clean-Architecture">
+    <title>How to build a type-safe EventBus for KorGE :: DDD4D</title>
+    <link href="http://localhost:1313/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html" rel="canonical" type="text/html" title="How to build a type-safe EventBus for KorGE :: DDD4D">
+    <link href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.md" rel="alternate" type="text/markdown" title="How to build a type-safe EventBus for KorGE :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-print.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/how-to-build-a-type-safe-eventbus-for-korge\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support print" data-origin="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#why-the-game-needs-an-eventbus">Why the game needs an EventBus</a></li>
+    <li><a href="#the-first-implementation-was-too-generic">The first implementation was too generic</a></li>
+    <li><a href="#the-domain-only-knows-the-eventbus-contract">The domain only knows the EventBus contract</a></li>
+    <li><a href="#type-safe-subscriptions">Type-safe subscriptions</a></li>
+    <li><a href="#publishing-doesnt-mean-dispatching">Publishing doesn&rsquo;t mean dispatching</a></li>
+    <li><a href="#one-action-can-produce-multiple-events">One action can produce multiple events</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">How to build a type-safe EventBus for KorGE</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html" title="Cleaning up my idea backlog (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/scrollable-battlefield/index.html" title="Scrollable battlefield (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/clean-architecture/index.html">Clean-Architecture</a></li>
+    <li><a class="term-link" href="/tags/domain-event/index.html">Domain-Event</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 5</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-09-22">22 September 2026</time>
+</div>
+
+<h1 id="how-to-build-a-type-safe-eventbus-for-korge">How to build a type-safe EventBus for KorGE</h1>
+
+<p>I started designing an EventBus because I wanted the game&rsquo;s architecture to be event-driven. The idea was straightforward: gameplay systems should be able to communicate without knowing about each other. Combat shouldn&rsquo;t need to know about quests. Quests shouldn&rsquo;t need to know about the UI. The battle system shouldn&rsquo;t need to know who is interested in the fact that a unit was defeated.</p>
+<p>My first implementation worked, but it was also a good example of designing something more generic than I actually needed. It subscribed every listener to every event, required listeners to decide whether they cared about an event, and dispatched events immediately when they were published.</p>
+<p>After implementing more of the game, I replaced it with something smaller: a type-safe domain interface backed by an in-memory implementation with queued dispatch. That change ended up being less about building an EventBus and more about discovering what the game actually needed.</p>
+<h2 id="why-the-game-needs-an-eventbus">Why the game needs an EventBus<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The EventBus is part of the core architecture of the game. I&rsquo;m building the game around independent vertical slices and want to keep ownership separated. A battle system should be replaceable without forcing changes into unrelated systems. The same applies to inventory, quests, the UI and other parts of the game.</p>
+<p><a href="/notes/event-syntax/index.html">Domain events</a> provide a useful boundary. When a battle unit is defeated, <code>BattleUnit</code> publishes <code>BattleUnitDefeated</code>, and both <code>Battle</code> and <code>Battlefield</code> react to it. <code>BattleUnit</code> only knows that it publishes a domain event. It doesn&rsquo;t know who consumes it.</p>
+<p>This fits naturally with Clean Architecture: the domain defines what it needs, while the concrete EventBus implementation lives outside the domain.</p>
+<h2 id="the-first-implementation-was-too-generic">The first implementation was too generic<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>My first EventBus followed a fairly common approach. There was one collection of listeners, and every listener received every event. Each listener had to perform its own filtering, asking &ldquo;Is this my event?&rdquo; for everything that was published. Publishing an event also meant dispatching it immediately.</p>
+<p>That seemed convenient at first, but it created two problems:</p>
+<ul>
+<li><strong>Unnecessary filtering.</strong> Every event could result in a large number of listeners being invoked just so they could determine that the event wasn&rsquo;t relevant to them.</li>
+<li><strong>Everything happened in the same frame.</strong> If one event generated another event, which generated another event, the entire chain could execute immediately.</li>
+</ul>
+<p>For a tactical game where one action can trigger many consequences, that can become expensive and difficult to reason about. So I changed the design.</p>
+<h2 id="the-domain-only-knows-the-eventbus-contract">The domain only knows the EventBus contract<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Instead of putting the implementation in the domain, I defined the smallest interface the domain actually needs:</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="c1">// shared/domain/DomainEvent.kt
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">interface</span> <span class="nc">DomainEvent</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// shared/domain/Subscription.kt
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">class</span> <span class="nc">Subscription</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">val</span> <span class="py">disposeAction</span><span class="p">:</span> <span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">fun</span> <span class="nf">dispose</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">disposeAction</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1">// shared/domain/EventBus.kt
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">import</span> <span class="nn">kotlin.reflect.KClass</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">EventBus</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">fun</span> <span class="nf">publish</span><span class="p">(</span><span class="n">events</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">DomainEvent</span><span class="p">&gt;)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">fun</span> <span class="nf">publish</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">DomainEvent</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">fun</span> <span class="nf">dispatch</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">fun</span> <span class="p">&lt;</span><span class="nc">T</span> <span class="p">:</span> <span class="nc">DomainEvent</span><span class="p">&gt;</span> <span class="nf">subscribe</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">eventType</span><span class="p">:</span> <span class="n">KClass</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">handler</span><span class="p">:</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">):</span> <span class="n">Subscription</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">inline</span> <span class="k">fun</span> <span class="p">&lt;</span><span class="k">reified</span> <span class="nc">T</span> <span class="p">:</span> <span class="nc">DomainEvent</span><span class="p">&gt;</span> <span class="nf">EventBus</span><span class="p">.</span><span class="n">subscribe</span><span class="p">(</span><span class="k">noinline</span> <span class="n">handler</span><span class="p">:</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Unit</span><span class="p">):</span> <span class="n">Subscription</span> <span class="p">=</span> <span class="n">subscribe</span><span class="p">(</span><span class="n">T</span><span class="o">::</span><span class="k">class</span><span class="p">,</span> <span class="n">handler</span><span class="p">)</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p>The actual implementation is an adapter:</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt"> 1
+</span><span class="lnt"> 2
+</span><span class="lnt"> 3
+</span><span class="lnt"> 4
+</span><span class="lnt"> 5
+</span><span class="lnt"> 6
+</span><span class="lnt"> 7
+</span><span class="lnt"> 8
+</span><span class="lnt"> 9
+</span><span class="lnt">10
+</span><span class="lnt">11
+</span><span class="lnt">12
+</span><span class="lnt">13
+</span><span class="lnt">14
+</span><span class="lnt">15
+</span><span class="lnt">16
+</span><span class="lnt">17
+</span><span class="lnt">18
+</span><span class="lnt">19
+</span><span class="lnt">20
+</span><span class="lnt">21
+</span><span class="lnt">22
+</span><span class="lnt">23
+</span><span class="lnt">24
+</span><span class="lnt">25
+</span><span class="lnt">26
+</span><span class="lnt">27
+</span><span class="lnt">28
+</span><span class="lnt">29
+</span><span class="lnt">30
+</span><span class="lnt">31
+</span><span class="lnt">32
+</span><span class="lnt">33
+</span><span class="lnt">34
+</span><span class="lnt">35
+</span><span class="lnt">36
+</span><span class="lnt">37
+</span><span class="lnt">38
+</span><span class="lnt">39
+</span><span class="lnt">40
+</span><span class="lnt">41
+</span><span class="lnt">42
+</span><span class="lnt">43
+</span><span class="lnt">44
+</span><span class="lnt">45
+</span><span class="lnt">46
+</span><span class="lnt">47
+</span><span class="lnt">48
+</span><span class="lnt">49
+</span><span class="lnt">50
+</span><span class="lnt">51
+</span><span class="lnt">52
+</span><span class="lnt">53
+</span><span class="lnt">54
+</span><span class="lnt">55
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="c1">// shared/adapters/events/InMemoryEventBus.kt
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span><span class="k">import</span> <span class="nn">shared.domain.DomainEvent</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="nn">shared.domain.EventBus</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="nn">shared.domain.Subscription</span>
+</span></span><span class="line"><span class="cl"><span class="k">import</span> <span class="nn">kotlin.reflect.KClass</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">class</span> <span class="nc">InMemoryEventBus</span> <span class="p">:</span> <span class="n">EventBus</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">val</span> <span class="py">handlers</span> <span class="p">=</span>
+</span></span><span class="line"><span class="cl">        <span class="n">mutableMapOf</span><span class="p">&lt;</span><span class="n">KClass</span><span class="p">&lt;</span><span class="k">out</span> <span class="n">DomainEvent</span><span class="p">&gt;,</span> <span class="n">MutableList</span><span class="p">&lt;(</span><span class="n">DomainEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Unit</span><span class="p">&gt;&gt;()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">private</span> <span class="k">val</span> <span class="py">queue</span> <span class="p">=</span>
+</span></span><span class="line"><span class="cl">        <span class="n">ArrayDeque</span><span class="p">&lt;</span><span class="n">DomainEvent</span><span class="p">&gt;()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">override</span> <span class="k">fun</span> <span class="nf">publish</span><span class="p">(</span><span class="n">events</span><span class="p">:</span> <span class="n">Set</span><span class="p">&lt;</span><span class="n">DomainEvent</span><span class="p">&gt;)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">events</span><span class="p">.</span><span class="n">forEach</span><span class="p">(</span><span class="o">::</span><span class="n">publish</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">override</span> <span class="k">fun</span> <span class="nf">publish</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n">DomainEvent</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="n">queue</span> <span class="o">+=</span> <span class="n">event</span>
+</span></span><span class="line"><span class="cl">        <span class="n">println</span><span class="p">(</span><span class="s2">&#34;[EVENT] Queued: </span><span class="si">${event::class.simpleName}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">override</span> <span class="k">fun</span> <span class="nf">dispatch</span><span class="p">()</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">while</span> <span class="p">(</span><span class="n">queue</span><span class="p">.</span><span class="n">isNotEmpty</span><span class="p">())</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="k">val</span> <span class="py">event</span> <span class="p">=</span> <span class="n">queue</span><span class="p">.</span><span class="n">removeFirst</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="n">handlers</span><span class="p">[</span><span class="n">event</span><span class="o">::</span><span class="k">class</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">                <span class="o">?.</span><span class="n">toList</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">                <span class="o">?.</span><span class="n">forEach</span> <span class="p">{</span> <span class="k">it</span><span class="p">(</span><span class="n">event</span><span class="p">)</span> <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">            <span class="n">println</span><span class="p">(</span><span class="s2">&#34;[EVENT] Dispatched: </span><span class="si">${event::class.simpleName}</span><span class="s2">&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="k">override</span> <span class="k">fun</span> <span class="p">&lt;</span><span class="nc">T</span> <span class="p">:</span> <span class="nc">DomainEvent</span><span class="p">&gt;</span> <span class="nf">subscribe</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">eventType</span><span class="p">:</span> <span class="n">KClass</span><span class="p">&lt;</span><span class="n">T</span><span class="p">&gt;,</span>
+</span></span><span class="line"><span class="cl">        <span class="n">handler</span><span class="p">:</span> <span class="p">(</span><span class="n">T</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Unit</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">    <span class="p">):</span> <span class="n">Subscription</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="k">val</span> <span class="py">list</span> <span class="p">=</span>
+</span></span><span class="line"><span class="cl">            <span class="n">handlers</span><span class="p">.</span><span class="n">getOrPut</span><span class="p">(</span><span class="n">eventType</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                <span class="n">mutableListOf</span><span class="p">()</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="k">val</span> <span class="py">wrapper</span><span class="p">:</span> <span class="p">(</span><span class="n">DomainEvent</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Unit</span> <span class="p">=</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nd">@Suppress</span><span class="p">(</span><span class="s2">&#34;UNCHECKED_CAST&#34;</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">            <span class="n">handler</span><span class="p">(</span><span class="k">it</span> <span class="k">as</span> <span class="n">T</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="n">list</span> <span class="o">+=</span> <span class="n">wrapper</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">        <span class="k">return</span> <span class="n">Subscription</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="n">list</span> <span class="o">-=</span> <span class="n">wrapper</span>
+</span></span><span class="line"><span class="cl">        <span class="p">}</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p>This separation is important to me. The domain doesn&rsquo;t care whether events are stored in memory, logged, replayed, sent somewhere else, or handled by a different implementation in the future. It only knows that it can publish events and subscribe to them.</p>
+<h2 id="type-safe-subscriptions">Type-safe subscriptions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>One of the biggest changes was making subscriptions specific to an event type. Instead of subscribing to everything and filtering:</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">eventBus</span><span class="p">.</span><span class="n">subscribe</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">if</span> <span class="p">(</span><span class="k">it</span> <span class="k">is</span> <span class="n">BattleUnitDefeated</span><span class="p">)</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">        <span class="c1">// ...
+</span></span></span><span class="line"><span class="cl"><span class="c1"></span>    <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p>the caller can say exactly what it wants:</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">eventBus</span><span class="p">.</span><span class="n">subscribe</span><span class="p">&lt;</span><span class="n">BattleUnitDefeated</span><span class="p">&gt;</span> <span class="p">{</span> <span class="n">event</span> <span class="o">-&gt;</span>
+</span></span><span class="line"><span class="cl">    <span class="n">defeatPlayer</span><span class="p">(</span><span class="n">event</span><span class="p">.</span><span class="n">playerId</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p>The important part here is Kotlin&rsquo;s <code>reified</code> type parameter on <code>subscribe</code>. Because <code>T</code> is reified, the EventBus can obtain the runtime class with <code>T::class</code> and store handlers by event type. Conceptually, the internal structure becomes a map from each event class to its listeners: <code>BattleUnitDefeated</code> has the Battlefield listener, the Battle listener and the BattleUnit presentation listener, <code>PlayerDefeated</code> has its own, and so on.</p>
+<p>This eliminates the unnecessary filtering from the first implementation. The unchecked cast still exists internally, when converting the generic handler into the common representation used by the map, but callers interact with a typed API. The important difference is that the type decision happens when subscribing, rather than forcing every listener to inspect every event.</p>
+<h2 id="publishing-doesnt-mean-dispatching">Publishing doesn&rsquo;t mean dispatching<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The second major change was separating these two operations. <code>publish()</code> puts an event into the queue. <code>dispatch()</code> processes the queue. That distinction lets the main game screen control when domain events are processed.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 743 505" width="743" height="505" role="img" aria-labelledby="publish-then-dispatch-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="publish-then-dispatch-title">Under a bar labelled This frame, a blue user action note, a grey note where gameplay publishes the event, and a yellow event queue. Under a bar labelled Next frame, the updater calls dispatch(), and dotted arrows fan out to green Quest, Battle and UI notes.</title><g><path d="M9.9 1.1 C123.5 -1.2, 236.9 1.3, 396.5 -0.7 C404.5 0.6, 406.0 4.3, 405.3 12.2 C410.0 14.6, 404.7 25.2, 405.0 34.1 C410.2 41.3, 406.8 44.6, 399.7 45.9 C277.2 48.3, 158.6 45.4, 10.9 46.6 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.4 -0.7 C89.5 1.3, 165.6 1.1, 395.7 -0.7 M11.2 -0.1 C145.6 1.8, 280.9 1.8, 396.5 -0.4 M396.5 0 C403.4 -1.1, 407.8 3.6, 408.4 12.9 M397.1 0.5 C406.1 -0.4, 408.4 3.6, 408.5 13.3 M408.0 13.0 C408.4 20.1, 408.9 25.9, 407.7 36.2 M407.4 11.6 C407.3 18.1, 408.4 23.2, 408.3 35.2 M408 34.5 C406.9 41.9, 403.4 45.9, 395.4 47.8 M409.0 35.0 C407.1 41.1, 402.1 46.9, 394.6 44.1 M396.6 45.8 C256.4 47.6, 114.6 46.8, 12.6 46.6 M396.0 46.5 C303.4 45.4, 209.8 45.6, 12.0 45.9 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="27.8" font-size="19" fill="#495057" text-anchor="middle">This frame</text></g><g><path d="M437.0 2.2 C532.9 1.0, 623.0 -0.7, 698.5 0.9 C702.2 -0.8, 711.1 6.8, 708.3 13.8 C705.5 19.1, 705.2 30.9, 705.1 35.5 C711.0 43.6, 704.7 43.9, 699.7 45.4 C641.8 46.5, 588.7 46.0, 440.1 44.2 C432.8 48.1, 429.0 44.7, 424.9 37.6 C425.9 28.2, 423.8 21.4, 426.1 14.3 C427.3 0.9, 428.0 -3.0, 437.4 0.3 C437.5 0, 437.5 0, 437.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M438.1 1.2 C488.9 -1.7, 542.2 -1.0, 696.2 0.8 M437.4 -0.6 C533.9 -1.2, 629.4 -0.2, 696.8 -0.7 M696.5 0 C705.7 -1.5, 708.0 2.7, 708.7 10.3 M696.4 0.3 C703.2 1.0, 707.0 4.4, 708.9 12.7 M708.2 9.9 C706.7 17.4, 707.8 22.9, 706.4 36.1 M708.2 11.7 C708.1 16.9, 707.5 20.8, 707.2 34.4 M708 34.5 C708.5 40.6, 703.0 47.7, 695.5 45.7 M708.9 33.3 C709.0 42.4, 703.9 46.1, 696.4 47.7 M695.6 46.3 C596.0 45.4, 494.6 46.5, 438.9 47.1 M696.9 46.7 C625.2 46.1, 552.5 45.8, 437.5 46.0 M437.5 46 C431.6 45.9, 427.6 40.4, 427.3 32.9 M436.1 44.7 C430.6 47.1, 425.9 42.9, 424.9 33.5 M424.8 33.3 C426.1 28.4, 426.7 20.5, 426.7 13.0 M426.2 34.1 C426.0 27.7, 425.4 21.7, 425.9 10.9 M426 11.5 C426.9 2.1, 431.1 -0.7, 436.4 -0.1 M427.0 12.2 C427.1 2.3, 429.1 -1.3, 437.5 -0.4 M437.5 0 C437.5 0, 437.5 0, 437.5 0 M437.5 0 C437.5 0, 437.5 0, 437.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="567" y="27.8" font-size="19" fill="#495057" text-anchor="middle">Next frame</text></g><g><path d="M19.4 58.6 C36.2 62.3, 59.4 60.8, 104.1 58.6 C120.4 59.8, 125.4 66.7, 127.3 77.0 C122.5 108.7, 120.4 138.3, 121.1 170.4 C121.0 177.0, 116.5 183.2, 109.2 184.9 C78.7 184.9, 54.0 188.4, 18.7 187.3 C3.8 183.7, -2.2 180.7, -3.4 166.0 C-2.8 131.0, 2.4 99.7, 2.2 79.3 C-3.2 71.0, 4.3 61.6, 20.8 64.4 C18 62, 18 62, 18 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 62.6 C36.6 60.8, 52.3 62.5, 106.8 61.6 M18.1 62.3 C52.5 61.5, 87.7 62.3, 106.7 62.7 M106 62 C118.1 63.6, 124.2 69.7, 125.0 79.7 M105.2 62.1 C118.2 60.3, 125.7 69.4, 125.3 80.5 M124.5 78.9 C125.1 111.8, 123.1 145.5, 124.6 169.6 M123.2 80.4 C123.9 113.1, 123.4 146.5, 123.9 167.1 M124 168 C122.6 180.7, 116.5 185.9, 105.1 187.3 M124.8 168.7 C122.8 181.6, 119.5 185.3, 107.7 187.1 M107.2 187.0 C86.9 185.8, 68.6 186.6, 19.8 184.2 M106.0 186.8 C79.3 185.4, 51.8 186.1, 17.2 186.0 M18 186 C4.6 184.3, 1.6 180.5, 0.3 169.6 M17.5 184.7 C7.1 186.4, 0.7 180.6, 0.1 169.2 M1.6 167.7 C-2.1 144.7, -0.5 124.0, 1.0 78.3 M0.8 168.1 C0.4 133.7, 0.7 99.4, -0.4 80.1 M0 80 C1.3 66.7, 4.5 61.8, 18.3 63.5 M1.4 80.2 C1.0 69.6, 8.0 62.9, 16.7 63.8 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="128.8" font-size="19" fill="#0f4c8a" text-anchor="middle">User action</text></g><g><path d="M156.6 59.4 C186.8 63.0, 216.5 62.0, 248.6 60.9 C260.1 65.2, 265.6 69.2, 265.5 78.6 C268.0 105.2, 264.3 128.0, 263.2 165.1 C263.8 179.3, 263.3 189.3, 251.2 184.4 C229.8 185.2, 208.0 186.1, 158.1 184.1 C147.4 186.1, 141.5 178.9, 143.2 167.6 C144.2 142.7, 143.2 116.0, 139.5 82.6 C141.1 70.3, 146.5 64.2, 159.0 59.8 C160 62, 160 62, 160 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.7 61.7 C176.5 64.2, 195.6 63.4, 246.3 63.7 M160.5 61.7 C178.2 61.8, 197.5 62.0, 247.3 62.5 M248 62 C258.7 63.2, 266.5 68.9, 267.4 80.7 M246.5 61.9 C261.4 61.7, 266.3 66.1, 267.6 79.9 M266.7 79.4 C263.9 104.5, 266.2 133.4, 265.3 169.6 M266.0 80.5 C265.3 108.9, 266.8 138.0, 266.6 168.1 M266 168 C266.2 179.3, 261.7 187.7, 247.2 185.2 M266.7 167.0 C266.8 178.8, 259.2 184.6, 247.3 186.5 M247.9 187.7 C226.1 184.4, 207.0 184.4, 161.8 184.6 M247.5 186.8 C218.4 186.1, 187.3 186.0, 160.2 186.2 M160 186 C147.0 186.3, 143.6 179.2, 141.3 169.2 M160.5 184.8 C149.5 185.8, 143.5 180.4, 143.2 167.3 M142.8 168.7 C143.2 150.2, 142.2 128.7, 143.3 78.7 M141.5 168.6 C143.0 141.9, 142.3 115.1, 141.2 80.8 M142 80 C143.6 67.1, 147.4 62.4, 161.8 61.4 M143.7 79.6 C142.9 68.7, 148.6 60.9, 161.5 62.0 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="105.6" font-size="19" fill="#495057" text-anchor="middle">Gameplay</text><text x="204" y="128.8" font-size="19" fill="#495057" text-anchor="middle">publishes</text><text x="204" y="151.9" font-size="19" fill="#495057" text-anchor="middle">the event</text></g><g><path d="M300.7 60.2 C337.3 60.6, 366.8 60.2, 393.0 63.1 C399.7 63.8, 405.9 64.9, 410.5 80.1 C410.6 101.7, 405.1 117.7, 405.2 166.5 C406.6 181.6, 403.2 188.6, 393.1 183.9 C363.3 188.4, 333.6 186.7, 304.4 187.6 C291.1 188.5, 285.1 177.1, 282.9 169.3 C281.4 147.7, 281.0 132.2, 283.7 79.1 C285.3 69.5, 288.7 60.0, 304.0 62.0 C302 62, 302 62, 302 62" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M303.3 60.7 C320.0 62.5, 338.9 62.7, 389.3 62.3 M302.8 62.8 C323.4 62.3, 344.2 62.0, 389.7 62.3 M390 62 C402.9 62.8, 408.7 68.1, 409.7 81.7 M391.4 61.7 C400.4 63.1, 406.9 67.0, 410.0 79.3 M409.0 79.9 C407.9 100.9, 407.1 121.3, 409.6 169.6 M408.8 80.7 C408.6 104.6, 408.5 129.4, 407.5 167.3 M408 168 C406.3 181.6, 403.4 185.8, 389.3 186.8 M408.6 168.8 C406.6 180.1, 402.9 187.9, 391.1 186.0 M388.7 184.9 C365.4 188.2, 345.4 187.5, 303.8 185.0 M390.8 186.8 C355.8 186.8, 322.8 186.0, 301.5 186.3 M302 186 C289.5 184.8, 285.6 181.4, 282.4 168.8 M303.4 184.8 C291.8 185.1, 282.1 180.2, 282.2 169.5 M283.9 169.7 C283.3 134.5, 283.3 101.7, 285.6 79.1 M284.1 167.4 C283.9 150.1, 284.0 130.9, 284.7 79.7 M284 80 C282.3 67.6, 290.2 63.0, 301.6 63.0 M282.5 79.0 C284.8 67.7, 289.3 63.1, 302.2 60.1 M302 62 C302 62, 302 62, 302 62 M302 62 C302 62, 302 62, 302 62" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="117.2" font-size="19" fill="#9c4f00" text-anchor="middle">Event</text><text x="346" y="140.3" font-size="19" fill="#9c4f00" text-anchor="middle">queue</text></g><g><path d="M444.7 60.9 C463.5 65.0, 488.6 58.5, 530.6 58.6 C546.1 62.5, 552.9 67.3, 548.8 81.7 C546.3 109.0, 545.9 142.6, 547.3 167.9 C549.4 177.1, 543.2 188.0, 535.1 183.4 C514.3 188.7, 494.4 184.3, 443.8 184.4 C434.7 184.1, 428.8 182.1, 422.6 171.0 C428.4 141.9, 428.6 113.3, 427.8 82.4 C422.8 68.7, 430.9 62.6, 442.1 64.1 C444 62, 444 62, 444 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M444.3 63.4 C460.0 62.4, 478.6 63.6, 532.4 60.8 M443.3 62.2 C466.8 62.5, 489.1 61.8, 532.0 62.0 M532 62 C543.5 62.4, 550.9 67.3, 548.4 79.0 M532.7 61.5 C543.6 60.4, 551.6 67.8, 548.3 78.6 M551.2 80.3 C548.3 111.2, 548.1 144.5, 550.2 169.6 M549.9 80.8 C550.3 100.4, 550.3 120.9, 550.1 168.3 M550 168 C549.9 180.3, 545.0 187.6, 531.4 184.7 M550.5 167.1 C550.5 181.4, 542.6 187.2, 530.8 185.4 M533.0 185.6 C508.3 186.8, 483.9 185.4, 445.8 185.4 M532.3 186.8 C512.5 185.7, 493.5 186.0, 444.5 186.4 M444 186 C431.9 186.8, 427.5 180.1, 427.0 168.4 M442.8 184.9 C430.0 184.5, 424.9 180.1, 425.4 167.6 M425.1 167.0 C427.0 136.4, 424.4 106.4, 424.3 79.5 M426.7 167.9 C424.9 140.7, 425.8 111.4, 426.3 80.4 M426 80 C424.7 68.1, 433.0 63.6, 445.0 60.9 M424.8 78.4 C426.7 66.7, 434.0 61.1, 442.9 62.4 M444 62 C444 62, 444 62, 444 62 M444 62 C444 62, 444 62, 444 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="105.6" font-size="19" fill="#495057" text-anchor="middle">Updater</text><text x="488" y="128.8" font-size="19" fill="#495057" text-anchor="middle">calls</text><text x="488" y="151.9" font-size="19" fill="#495057" text-anchor="middle">dispatch()</text></g><g transform="rotate(-1 646 124)"><path d="M604.8 61.7 C630.1 62.7, 654.9 63.5, 691.1 60.9 C701.7 61.1, 709.2 69.8, 709.8 83.3 C707.9 105.5, 705.7 132.3, 705.3 169.3 C708.2 179.4, 699.1 187.3, 693.1 183.0 C663.8 185.2, 636.1 185.0, 599.2 187.9 C587.6 186.5, 581.6 180.3, 585.2 165.8 C584.6 146.9, 585.4 129.6, 581.1 79.0 C583.1 67.9, 589.1 65.2, 603.1 59.5 C602 62, 602 62, 602 62" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M601.2 62.5 C619.5 60.7, 637.9 62.9, 691.5 63.0 M601.6 61.5 C626.2 62.8, 650.1 61.6, 690.4 61.8 M690 62 C703.7 62.0, 709.1 66.5, 706.7 80.0 M690.0 61.3 C702.7 61.8, 708.2 68.7, 706.6 78.0 M709.5 80.8 C708.3 104.0, 708.7 128.8, 706.9 169.5 M708.7 79.2 C707.8 113.8, 707.9 147.5, 708.8 167.5 M708 168 C709.5 179.0, 702.6 185.8, 689.5 186.2 M708.4 169.0 C706.3 178.6, 702.4 186.4, 690.6 184.8 M689.7 186.3 C663.5 185.3, 634.7 186.8, 603.8 185.8 M689.8 186.8 C667.6 186.4, 646.7 186.0, 601.7 186.5 M602 186 C590.4 185.2, 585.5 178.7, 584.0 167.9 M601.7 184.9 C588.4 188.0, 583.6 179.9, 584.5 169.8 M582.3 168.0 C583.1 141.8, 585.0 114.6, 582.6 79.9 M583.5 168.4 C583.5 147.1, 583.5 127.2, 584.0 79.3 M584 80 C583.0 68.5, 588.3 60.6, 600.9 62.5 M583.2 81.4 C584.5 69.9, 590.6 63.3, 603.8 60.5 M602 62 C602 62, 602 62, 602 62 M602 62 C602 62, 602 62, 602 62" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="646" y="128.8" font-size="19" fill="#1d6b2e" text-anchor="middle">Quest</text></g><g transform="rotate(1 646 266)"><path d="M600.0 204.5 C638.7 205.3, 670.0 206.7, 686.7 205.2 C699.4 201.7, 707.5 207.5, 706.0 220.0 C708.4 244.0, 704.5 270.8, 705.4 312.7 C709.0 323.7, 703.9 328.6, 693.1 331.3 C672.9 327.5, 654.9 324.6, 603.5 326.7 C589.2 330.9, 583.2 320.5, 582.9 309.5 C586.6 283.0, 581.2 252.6, 583.2 224.3 C585.4 209.1, 589.3 203.0, 599.2 203.6 C602 204, 602 204, 602 204" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M600.2 203.5 C621.0 202.6, 635.6 205.7, 689.0 203.5 M601.9 204.6 C627.5 205.1, 654.8 205.1, 690.8 203.6 M690 204 C702.3 203.6, 709.4 211.2, 707.0 223.0 M689.3 203.2 C703.9 205.2, 706.8 211.5, 707.0 223.5 M709.7 223.3 C706.7 242.3, 707.7 258.7, 709.2 311.5 M707.7 221.3 C707.5 251.5, 707.8 281.0, 707.7 310.5 M708 310 C707.6 323.2, 702.3 329.6, 689.6 329.8 M708.3 309.3 C708.3 321.9, 700.0 327.6, 688.2 326.3 M688.5 329.0 C660.8 327.5, 631.1 328.3, 603.8 328.3 M689.3 328.7 C664.8 329.2, 640.2 328.0, 602.7 328.6 M602 328 C590.8 329.2, 585.5 323.0, 583.1 309.5 M602.7 327.0 C588.7 329.3, 584.4 321.7, 585.7 309.9 M585.1 311.0 C586.4 285.7, 585.7 264.8, 582.9 222.3 M584.1 309.1 C584.1 279.7, 583.1 249.7, 583.6 222.0 M584 222 C583.4 211.0, 589.1 203.1, 602.3 202.5 M583.5 222.8 C584.4 210.9, 589.2 203.3, 602.5 204.8 M602 204 C602 204, 602 204, 602 204 M602 204 C602 204, 602 204, 602 204" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="646" y="270.8" font-size="19" fill="#1d6b2e" text-anchor="middle">Battle</text></g><g transform="rotate(-1 646 408)"><path d="M602.1 347.2 C622.9 345.0, 649.8 347.0, 689.2 342.6 C703.8 349.1, 705.7 352.0, 709.0 363.6 C712.0 382.5, 706.3 402.5, 705.5 449.3 C709.8 461.2, 701.8 469.9, 693.0 472.8 C664.4 472.7, 631.7 474.0, 600.9 472.2 C590.8 468.5, 584.9 460.7, 580.6 453.2 C584.8 430.0, 586.7 410.9, 585.4 362.8 C580.9 350.3, 589.5 347.6, 602.2 347.8 C602 346, 602 346, 602 346" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M602.8 344.6 C618.9 348.1, 636.9 345.0, 690.1 347.7 M602.2 346.0 C630.7 345.8, 657.7 345.3, 689.4 345.4 M690 346 C701.0 345.1, 709.6 352.4, 707.3 362.3 M688.6 345.0 C700.9 344.5, 709.5 350.2, 707.4 364.9 M706.4 365.8 C708.7 394.7, 706.7 423.8, 707.9 453.5 M708.5 363.4 C708.7 389.3, 709.2 414.4, 708.4 451.7 M708 452 C709.2 463.9, 701.9 469.8, 689.7 469.7 M708.2 453.1 C706.1 465.2, 701.8 468.9, 690.0 471.8 M690.8 471.7 C658.1 468.1, 627.6 468.2, 603.8 470.7 M690.5 470.7 C661.9 470.1, 633.7 470.0, 601.9 470.7 M602 470 C591.2 469.6, 585.5 463.6, 585.7 451.1 M603.6 469.1 C589.1 470.7, 585.2 463.6, 582.7 454.1 M584.3 450.3 C584.5 433.2, 584.8 411.5, 583.2 364.7 M584.7 451.6 C584.7 430.0, 584.6 407.4, 583.3 364.8 M584 364 C583.7 353.4, 589.9 345.7, 603.8 346.0 M583.9 364.3 C584.3 352.0, 592.0 347.5, 601.2 344.9 M602 346 C602 346, 602 346, 602 346 M602 346 C602 346, 602 346, 602 346" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="646" y="412.8" font-size="19" fill="#1d6b2e" text-anchor="middle">UI</text></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M554,124 Q566.0,124.0 578,124" stroke-dasharray="1 6"/><path d="M568.0,130.0 L578,124 L568.0,118.0"/></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M554,124 Q566.0,195.0 578,266" stroke-dasharray="1 6"/><path d="M570.4,257.1 L578,266 L582.2,255.1"/></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M554,134 Q560.0,271.5 578,408" stroke-dasharray="1 6"/><path d="M570.7,398.9 L578,408 L582.6,397.3"/></g></svg>
+</figure>
+<p>The main screen has an updater that invokes <code>dispatch()</code> every frame. This gives the game a predictable boundary between producing events and processing them.</p>
+<p>It also makes testing easier. A test can publish events and decide explicitly when to dispatch them, instead of having publishing immediately trigger the entire downstream system.</p>
+<h2 id="one-action-can-produce-multiple-events">One action can produce multiple events<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Another detail that became important is that a domain operation doesn&rsquo;t necessarily result in a single event. Consider a battle unit being defeated. The battle system can react to that fact and evaluate the entire battle state. Depending on the result, several things might have happened.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -18 473 444" width="473" height="444" role="img" aria-labelledby="one-action-many-events-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="one-action-many-events-title">A yellow BattleUnitDefeated event leads to a purple note, evaluate battle state, which fans out to three possible yellow events: PlayerTurnStarted, PlayerDefeated and BattleFinished.</title><g><path d="M20.1 144.0 C47.4 145.4, 74.1 141.2, 107.6 140.9 C117.4 143.8, 126.8 150.5, 121.2 161.1 C121.7 192.6, 121.2 223.4, 121.5 246.7 C126.6 259.6, 115.7 265.2, 109.0 268.3 C89.5 269.0, 66.5 267.7, 21.1 265.0 C8.5 266.9, 2.5 261.7, 1.2 250.8 C-4.0 213.4, -1.5 187.9, -3.3 162.1 C-0.8 145.5, 5.6 139.4, 21.2 139.1 C18 142, 18 142, 18 142" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.7 143.3 C36.4 142.4, 54.1 140.3, 107.2 142.2 M18.6 141.3 C48.1 142.1, 78.5 142.9, 105.7 141.1 M106 142 C119.2 140.7, 122.2 147.6, 123.6 159.3 M107.5 140.8 C118.1 141.9, 124.1 147.1, 123.7 160.3 M122.6 158.6 C123.2 183.4, 125.3 207.7, 122.5 249.5 M123.5 159.6 C122.6 181.0, 123.2 201.9, 123.3 248.7 M124 248 C123.3 258.6, 117.5 267.6, 105.8 267.3 M124.0 247.4 C124.0 258.4, 119.5 264.1, 107.8 267.3 M105.5 264.8 C71.4 267.9, 40.0 267.2, 19.7 267.1 M106.0 266.7 C75.1 266.8, 43.2 266.0, 17.1 266.8 M18 266 C7.7 267.6, 1.4 258.3, 0.7 246.7 M17.0 265.1 C5.4 266.0, 1.9 259.4, -0.1 248.1 M-0.6 247.3 C-1.4 213.5, -0.1 180.5, -0.5 161.2 M-0.6 248.1 C-0.5 216.6, 0.2 184.0, 0.7 159.7 M0 160 C0.0 146.3, 6.8 142.3, 17.6 143.6 M0.2 159.7 C0.2 147.0, 6.6 141.5, 20.0 143.2 M18 142 C18 142, 18 142, 18 142 M18 142 C18 142, 18 142, 18 142" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="207.3" font-size="13" fill="#9c4f00" text-anchor="middle">BattleUnitDefeated</text></g><g><path d="M157.3 144.7 C191.2 143.1, 231.2 139.4, 245.2 143.2 C257.0 142.4, 267.0 146.2, 266.2 162.7 C267.3 189.1, 265.0 213.1, 263.6 248.1 C262.6 261.9, 262.5 264.5, 251.0 267.8 C222.9 265.5, 192.1 268.3, 160.6 268.5 C145.3 269.3, 139.4 259.9, 140.9 245.7 C143.0 225.1, 139.3 204.2, 140.8 158.7 C143.5 144.7, 147.8 142.0, 159.3 141.3 C160 142, 160 142, 160 142" fill="#eebefa" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.7 142.3 C176.3 142.2, 193.8 141.2, 246.7 140.8 M160.9 142.4 C191.5 142.4, 223.4 142.7, 248.1 142.7 M248 142 C259.8 140.3, 264.4 146.8, 266.0 160.3 M248.8 140.6 C261.3 143.3, 264.7 147.9, 266.1 159.6 M264.9 159.1 C267.2 179.8, 266.3 195.7, 266.8 249.5 M266.3 159.7 C265.9 194.4, 266.7 230.3, 266.0 248.0 M266 248 C266.9 260.9, 259.2 265.8, 247.9 265.2 M265.9 249.3 C267.9 259.7, 259.2 267.5, 247.5 266.7 M246.3 265.5 C231.8 266.5, 213.7 265.1, 161.7 267.5 M247.5 266.7 C214.2 265.7, 180.5 266.0, 160.1 266.9 M160 266 C146.5 266.0, 143.4 260.6, 141.8 246.2 M159.9 265.2 C147.8 265.4, 140.5 259.2, 143.0 246.2 M140.6 248.3 C142.3 218.9, 141.0 185.2, 141.9 161.6 M142.0 248.7 C142.1 224.8, 141.8 199.7, 142.4 160.4 M142 160 C142.4 146.7, 149.6 142.9, 161.0 141.5 M142.6 159.1 C142.1 146.0, 147.2 143.7, 160.7 141.3 M160 142 C160 142, 160 142, 160 142 M160 142 C160 142, 160 142, 160 142" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="185.6" font-size="19" fill="#6a1f7d" text-anchor="middle">Evaluate</text><text x="204" y="208.8" font-size="19" fill="#6a1f7d" text-anchor="middle">battle</text><text x="204" y="231.9" font-size="19" fill="#6a1f7d" text-anchor="middle">state</text></g><g transform="rotate(-1 376 62)"><path d="M331.4 -3.3 C354.2 -1.3, 376.3 -4.3, 419.7 -3.4 C433.5 -1.0, 437.3 6.7, 441.2 15.5 C439.9 36.8, 435.8 60.8, 435.6 107.5 C435.4 115.4, 432.4 121.8, 423.0 125.3 C397.2 123.7, 383.0 123.9, 330.0 123.3 C319.0 122.9, 313.0 116.1, 310.7 105.3 C313.2 70.5, 316.9 36.5, 315.0 20.0 C310.9 8.7, 320.0 2.6, 334.3 1.5 C332 0, 332 0, 332 0" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M333.3 -0.6 C349.8 -1.5, 367.1 -1.5, 419.7 1.0 M331.4 -0.2 C366.6 -0.9, 400.1 -1.2, 420.5 0.5 M420 0 C430.4 1.5, 436.7 7.6, 438.3 19.2 M420.1 -1.6 C430.3 -1.4, 439.4 6.8, 438.5 17.0 M437.1 17.6 C437.6 48.1, 437.3 76.8, 437.5 107.5 M437.3 17.9 C437.6 48.2, 436.7 79.8, 438.7 105.2 M438 106 C437.0 117.5, 430.8 125.6, 420.0 124.7 M437.8 105.6 C437.7 119.1, 433.0 124.7, 421.3 124.1 M420.6 124.3 C401.1 124.6, 382.1 126.2, 333.7 122.3 M420.8 124.7 C400.9 124.4, 381.1 124.0, 331.4 123.2 M332 124 C319.0 122.4, 315.4 117.2, 312.8 107.4 M332.8 123.2 C320.1 122.8, 313.3 117.1, 312.0 106.4 M315.4 107.2 C312.4 78.8, 312.0 51.4, 314.2 16.4 M314.6 105.4 C313.2 73.4, 313.7 38.3, 314.0 17.3 M314 18 C314.7 5.2, 318.8 1.5, 330.9 1.1 M314.9 16.5 C314.0 7.2, 322.0 -0.3, 331.4 1.6 M332 0 C332 0, 332 0, 332 0 M332 0 C332 0, 332 0, 332 0" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="376" y="65.3" font-size="13" fill="#9c4f00" text-anchor="middle">PlayerTurnStarted</text></g><g transform="rotate(1 376 204)"><path d="M333.4 139.5 C362.8 141.4, 391.3 145.7, 422.1 140.9 C431.1 139.6, 435.6 151.2, 437.4 159.0 C433.6 192.9, 434.6 227.7, 435.7 250.9 C436.2 259.7, 430.4 263.1, 422.9 266.8 C388.7 269.0, 359.8 266.6, 334.2 268.8 C320.6 267.3, 314.7 263.1, 315.2 249.0 C315.2 224.3, 312.7 194.7, 317.1 158.5 C313.2 149.9, 320.2 140.4, 330.4 138.8 C332 142, 332 142, 332 142" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M332.3 140.5 C351.3 140.4, 368.4 141.3, 420.8 141.5 M331.7 141.1 C350.4 141.4, 367.9 142.4, 420.9 142.3 M420 142 C432.6 143.1, 436.9 148.8, 438.6 158.6 M419.4 140.2 C431.5 142.0, 438.0 149.6, 438.9 158.4 M437.4 160.1 C439.6 182.9, 439.9 206.7, 439.7 249.4 M438.1 160.0 C437.1 185.9, 438.1 213.2, 437.5 248.2 M438 248 C438.6 258.2, 430.4 265.7, 420.1 264.7 M437.7 249.4 C439.7 258.2, 430.6 266.0, 419.0 265.6 M419.3 267.0 C398.4 265.2, 374.9 266.0, 333.7 264.7 M420.3 266.7 C398.1 267.2, 374.6 266.0, 332.4 265.3 M332 266 C319.4 266.5, 315.4 261.5, 315.4 249.0 M333.8 265.3 C320.5 264.1, 314.1 258.9, 313.2 246.5 M314.6 246.6 C315.7 222.7, 316.3 201.7, 314.5 158.8 M313.4 247.9 C313.8 221.8, 313.3 197.8, 313.7 160.0 M314 160 C315.1 147.6, 319.7 140.4, 332.3 141.1 M315.3 161.5 C313.8 148.2, 320.6 143.9, 330.1 141.7 M332 142 C332 142, 332 142, 332 142 M332 142 C332 142, 332 142, 332 142" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="376" y="207.5" font-size="14" fill="#9c4f00" text-anchor="middle">PlayerDefeated</text></g><g transform="rotate(-1 376 346)"><path d="M328.7 282.2 C346.9 287.8, 371.2 285.9, 417.7 285.2 C428.7 287.1, 440.6 288.9, 440.5 302.6 C437.2 331.4, 436.4 366.2, 435.8 387.5 C437.0 404.0, 435.1 411.3, 422.9 408.3 C397.8 411.3, 378.6 406.2, 331.7 407.6 C322.3 404.8, 316.3 403.3, 312.9 392.7 C313.4 353.7, 311.5 317.8, 312.4 303.8 C315.5 291.1, 320.4 285.0, 333.4 283.0 C332 284, 332 284, 332 284" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M331.2 285.1 C349.3 285.9, 366.1 284.2, 418.3 285.7 M332.0 284.3 C351.8 283.6, 372.6 284.2, 419.5 284.1 M420 284 C431.2 284.7, 437.1 290.0, 438.9 301.6 M418.7 285.6 C432.6 285.4, 436.5 288.3, 439.2 303.9 M437.6 302.6 C436.4 335.2, 437.3 371.8, 438.4 391.4 M437.2 302.1 C438.4 323.7, 439.6 346.7, 438.2 389.4 M438 390 C436.6 402.5, 433.7 409.5, 420.2 408.2 M437.6 389.7 C437.5 401.6, 432.4 407.2, 420.7 407.0 M421.7 409.7 C395.7 407.4, 371.4 407.5, 333.7 407.1 M419.8 408.7 C395.2 408.1, 368.1 408.0, 331.6 407.4 M332 408 C319.9 406.9, 315.4 402.1, 314.5 390.6 M331.1 407.4 C320.9 409.6, 314.8 400.7, 314.3 390.7 M313.7 389.6 C313.8 370.2, 315.4 348.3, 314.8 301.2 M314.0 390.4 C314.4 354.4, 313.0 320.4, 313.3 302.7 M314 302 C315.4 290.1, 320.5 283.0, 333.7 284.6 M315.6 302.9 C313.7 289.3, 319.2 283.9, 333.0 286.0 M332 284 C332 284, 332 284, 332 284 M332 284 C332 284, 332 284, 332 284" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="376" y="349.8" font-size="15" fill="#9c4f00" text-anchor="middle">BattleFinished</text></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M270,192 Q283.2,125.3 308,62" stroke-dasharray="1 6"/><path d="M309.9,73.5 L308,62 L298.8,69.1"/></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M270,204 Q289.0,204.0 308,204" stroke-dasharray="1 6"/><path d="M298.0,210.0 L308,204 L298.0,198.0"/></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M270,216 Q283.2,282.7 308,346" stroke-dasharray="1 6"/><path d="M298.8,338.9 L308,346 L309.9,334.5"/></g></svg>
+</figure>
+<p>Not all of these will happen every time, but the domain may discover multiple facts as a consequence of one operation. That&rsquo;s why the EventBus supports publishing a set of events:</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span><span class="lnt">6
+</span><span class="lnt">7
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="n">eventBus</span><span class="p">.</span><span class="n">publish</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="n">setOf</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="n">PlayerTurnStarted</span><span class="p">(</span><span class="o">..</span><span class="p">.),</span>
+</span></span><span class="line"><span class="cl">        <span class="n">PlayerDefeated</span><span class="p">(</span><span class="o">..</span><span class="p">.),</span>
+</span></span><span class="line"><span class="cl">        <span class="n">BattleFinished</span><span class="p">(</span><span class="o">..</span><span class="p">.)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">)</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p>The important thing is that the domain can describe the result without coupling itself to the order or implementation of downstream consumers.</p>
+<blockquote>
+<p>Events are facts about what happened. The EventBus is responsible for delivering those facts.</p>
+</blockquote>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Start with the smallest abstraction the game actually needs.</strong> My first design was more generic than necessary.</li>
+<li><strong>Type subscriptions at the API boundary.</strong> <code>subscribe&lt;T&gt;()</code> avoids forcing every listener to inspect every event.</li>
+<li><strong>Separate publishing from dispatching.</strong> Queuing events creates a clear boundary between producing domain facts and processing their consequences.</li>
+<li><strong>Let the domain produce multiple events.</strong> A single gameplay operation can reveal several independent domain facts.</li>
+<li><strong>Keep the implementation outside the domain.</strong> The domain defines the EventBus contract, and the in-memory implementation is an adapter.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>There are still things I haven&rsquo;t solved. In particular, subscription lifecycle and disposal need more exploration. I don&rsquo;t want to pretend the current implementation has solved scene lifecycle management just because I know subscriptions eventually need to be disposed. There are also ideas I deliberately left for later: event logging, metrics, replay, and other debugging or infrastructure capabilities. Those might become useful once the game is a more solid product.</p>
+<p>For now, I&rsquo;m happy with something much smaller. I started by designing a generic EventBus, but implementing the actual game showed me that I needed a much smaller, explicitly typed boundary between my domain systems.</p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/"><small>← Part 4</small>Cleaning up my idea backlog</a><a class="is-next" href="/sagas/tessavar-devlog/scrollable-battlefield/"><small>Part 6 →</small>Scrollable battlefield</a>
+  </nav>
+  <section class="ddd4d-related">
+    <h2>Related notes</h2>
+    <ul class="ddd4d-latest"><li class="ddd4d-note-row">
+  <time datetime="2025-12-16">Dec 16</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-is-technology-independent/">Why Event Storming is technology-independent</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-11">Dec 11</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-uses-past-tense/">Why Event Storming uses past tense</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-04">Dec 4</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/history-of-event-storming/">History of Event Storming</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-02">Dec 2</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/command-syntax/">Command syntax</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-reference" href="/diataxis/reference/">Reference</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-11-27">Nov 27</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/event-syntax/">Event syntax</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-reference" href="/diataxis/reference/">Reference</a>
+
+</li>
+</ul>
+  </section>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Sep 22, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

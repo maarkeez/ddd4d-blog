@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="print">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Turning enemy drops into tactical decisions: loot on battlefield tiles, individual inventories, and equipment built on the existing effect system.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Add loot mechanic :: DDD4D">
+    <meta name="twitter:description" content="Turning enemy drops into tactical decisions: loot on battlefield tiles, individual inventories, and equipment built on the existing effect system.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/add-loot-mechanic/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Add loot mechanic :: DDD4D">
+    <meta property="og:description" content="Turning enemy drops into tactical decisions: loot on battlefield tiles, individual inventories, and equipment built on the existing effect system.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-10-15T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-15T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Domain-Model">
+    <meta property="article:tag" content="Battlefield">
+    <meta itemprop="name" content="Add loot mechanic :: DDD4D">
+    <meta itemprop="description" content="Turning enemy drops into tactical decisions: loot on battlefield tiles, individual inventories, and equipment built on the existing effect system.">
+    <meta itemprop="datePublished" content="2026-10-15T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-10-15T00:00:00+00:00">
+    <meta itemprop="wordCount" content="1175">
+    <meta itemprop="keywords" content="Tessavar,Domain-Model,Battlefield">
+    <title>Add loot mechanic :: DDD4D</title>
+    <link href="http://localhost:1313/sagas/tessavar-devlog/add-loot-mechanic/index.html" rel="canonical" type="text/html" title="Add loot mechanic :: DDD4D">
+    <link href="/sagas/tessavar-devlog/add-loot-mechanic/index.md" rel="alternate" type="text/markdown" title="Add loot mechanic :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-print.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/add-loot-mechanic\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support print" data-origin="/sagas/tessavar-devlog/add-loot-mechanic/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#a-complete-loop-on-top-of-the-effect-system">A complete loop on top of the effect system</a></li>
+    <li><a href="#separating-the-responsibilities">Separating the responsibilities</a></li>
+    <li><a href="#resolving-the-loot-drop">Resolving the loot drop</a></li>
+    <li><a href="#making-loot-part-of-the-battlefield">Making loot part of the battlefield</a></li>
+    <li><a href="#individual-inventories-and-meaningful-choices">Individual inventories and meaningful choices</a></li>
+    <li><a href="#extending-the-existing-effect-system">Extending the existing effect system</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Add loot mechanic</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/add-loot-mechanic/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/add-loot-mechanic/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/improved-game-feel/index.html" title="Improved game feel (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/map-builder/index.html" title="Map builder (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/battlefield/index.html">Battlefield</a></li>
+    <li><a class="term-link" href="/tags/domain-model/index.html">Domain-Model</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 11</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-10-15">15 October 2026</time>
+</div>
+
+<h1 id="add-loot-mechanic">Add loot mechanic</h1>
+
+<p>What if defeating an enemy wasn&rsquo;t the end of the reward, but the beginning of another tactical decision?</p>
+<p>I wanted loot to be more than an item automatically added to the player&rsquo;s collection. In this game, the battlefield is a 2D grid, and positioning is already an important part of combat. By placing dropped items directly on battlefield tiles, I could turn rewards into something the player must actively pursue.</p>
+<blockquote>
+<p>That simple decision connects combat, movement, inventory management, equipment, and character progression into one mechanic.</p>
+</blockquote>
+<h2 id="a-complete-loop-on-top-of-the-effect-system">A complete loop on top of the effect system<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Until now, the game has had an effect system that can apply outcomes such as healing. The challenge was to build a loot system on top of the existing architecture without duplicating functionality or making unnecessary changes to established systems.</p>
+<p>The goal was to implement a complete gameplay loop: enemies drop items, player-controlled units collect them, and those items can be consumed or equipped. I deliberately limited the scope to individual inventories for human-controlled battle units. Shops, purchasing, trading between units, and CPU inventories would come later.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 726 301" width="726" height="301" role="img" aria-labelledby="loot-loop-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="loot-loop-title">The loot loop as notes: enemy defeated, loot drop resolved, item lies on the tile, unit steps onto the tile, item collected; then use a consumable, equip an item, or, in red, a full bag where the player discards one or leaves the new item.</title><g><path d="M15.3 1.9 C43.4 -1.8, 71.3 2.3, 106.1 -1.1 C118.4 0.6, 122.0 6.5, 121.3 18.7 C125.2 36.1, 119.8 61.7, 121.0 105.6 C126.2 117.2, 120.6 122.6, 109.2 123.9 C78.1 126.2, 51.5 121.3, 17.0 125.0 C7.3 123.7, 1.3 115.6, 1.2 107.4 C3.7 76.6, 1.0 40.4, -2.1 17.4 C-1.0 3.8, 3.9 1.2, 14.9 -1.9 C18 0, 18 0, 18 0" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.2 -1.1 C37.2 0.6, 53.3 0.4, 104.6 -1.1 M17.5 -0.1 C47.9 0.5, 80.0 0.5, 105.9 -0.7 M106 0 C117.3 -1.1, 123.8 5.7, 124.4 19.4 M106.6 0.5 C120.0 -0.4, 124.4 5.7, 124.5 19.8 M124.0 19.5 C124.7 46.7, 125.2 72.4, 123.7 107.7 M123.4 18.1 C122.9 42.0, 123.9 64.6, 124.3 106.7 M124 106 C122.9 117.7, 117.2 123.9, 104.9 125.8 M125.0 106.5 C123.1 116.9, 116.0 124.9, 104.1 122.1 M106.1 123.6 C74.7 125.1, 40.5 123.6, 19.8 125.0 M105.2 124.8 C85.0 123.7, 63.1 124.1, 18.8 123.8 M18 124 C7.3 125.5, 1.6 117.6, -1.4 104.9 M19.2 122.6 C6.4 125.7, -0.8 118.9, 1.9 107.0 M-0.4 107.4 C1.7 75.4, 1.4 49.1, 0.4 19.1 M-0.4 105.1 C-0.8 72.8, -0.4 41.1, 0.3 18.5 M0 18 C0.6 7.4, 6.4 -1.3, 19.1 -1.7 M0.7 19.3 C1.2 5.4, 6.7 0.7, 19.3 1.4 M18 0 C18 0, 18 0, 18 0 M18 0 C18 0, 18 0, 18 0" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="55.2" font-size="19" fill="#9c4f00" text-anchor="middle">Enemy</text><text x="62" y="78.3" font-size="19" fill="#9c4f00" text-anchor="middle">defeated</text></g><g><path d="M159.4 2.7 C194.0 2.7, 221.6 0.6, 250.5 1.1 C258.0 -0.8, 269.1 9.0, 266.3 20.3 C263.9 50.2, 263.6 86.6, 263.1 107.0 C269.0 119.5, 260.6 121.9, 251.2 123.4 C229.2 126.4, 212.4 125.8, 163.3 121.8 C150.9 126.1, 145.0 120.5, 140.9 109.1 C141.0 81.6, 138.8 56.7, 142.1 20.8 C143.3 3.0, 146.1 -3.0, 159.9 0.3 C160 0, 160 0, 160 0" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M160.8 1.5 C177.1 -1.1, 196.6 -0.3, 247.7 1.0 M159.8 -0.8 C193.1 -0.8, 225.0 0.5, 248.3 -0.9 M248 0 C261.5 -1.5, 266.0 4.9, 266.7 16.8 M247.9 0.3 C259.0 1.0, 265.0 6.6, 266.9 19.2 M266.2 16.4 C265.1 39.4, 266.2 60.4, 264.4 107.6 M266.2 18.2 C266.2 37.8, 265.6 56.1, 265.2 105.9 M266 106 C266.5 116.4, 258.9 125.7, 247.0 123.7 M266.9 104.8 C267.0 118.2, 259.7 124.1, 247.9 125.7 M246.9 124.3 C214.0 123.6, 178.9 125.1, 161.8 125.4 M248.5 124.8 C224.2 124.5, 198.5 124.1, 160.0 123.9 M160 124 C149.7 123.9, 143.6 116.3, 143.3 104.4 M158.6 122.7 C148.8 125.1, 141.9 118.7, 140.9 105.0 M140.8 104.8 C141.8 80.8, 142.4 53.8, 142.7 19.5 M142.2 105.6 C141.8 81.0, 141.3 56.8, 141.9 17.4 M142 18 C142.9 4.2, 149.3 -0.7, 158.9 -0.1 M143.0 18.7 C143.1 4.5, 147.3 -1.3, 160.0 -0.4 M160 0 C160 0, 160 0, 160 0 M160 0 C160 0, 160 0, 160 0" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="55.2" font-size="19" fill="#9c4f00" text-anchor="middle">Loot drop</text><text x="204" y="78.3" font-size="19" fill="#9c4f00" text-anchor="middle">resolved</text></g><g><path d="M303.4 -3.4 C320.2 0.3, 343.4 -1.2, 388.1 -3.4 C404.4 -2.2, 409.4 4.7, 411.3 15.0 C406.5 46.7, 404.4 76.3, 405.1 108.4 C405.0 115.0, 400.5 121.2, 393.2 122.9 C362.7 122.9, 338.0 126.4, 302.7 125.3 C287.8 121.7, 281.8 118.7, 280.6 104.0 C281.2 69.0, 286.4 37.7, 286.2 17.3 C280.8 9.0, 288.3 -0.4, 304.8 2.4 C302 0, 302 0, 302 0" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M301.7 0.6 C320.6 -1.2, 336.3 0.5, 390.8 -0.4 M302.1 0.3 C336.5 -0.5, 371.7 0.3, 390.7 0.7 M390 0 C402.1 1.6, 408.2 7.7, 409.0 17.7 M389.2 0.1 C402.2 -1.7, 409.7 7.4, 409.3 18.5 M408.5 16.9 C409.1 49.8, 407.1 83.5, 408.6 107.6 M407.2 18.4 C407.9 51.1, 407.4 84.5, 407.9 105.1 M408 106 C406.6 118.7, 400.5 123.9, 389.1 125.3 M408.8 106.7 C406.8 119.6, 403.5 123.3, 391.7 125.1 M391.2 125.0 C370.9 123.8, 352.6 124.6, 303.8 122.2 M390.0 124.8 C363.3 123.4, 335.8 124.1, 301.2 124.0 M302 124 C288.6 122.3, 285.6 118.5, 284.3 107.6 M301.5 122.7 C291.1 124.4, 284.7 118.6, 284.1 107.2 M285.6 105.7 C281.9 82.7, 283.5 62.0, 285.0 16.3 M284.8 106.1 C284.4 71.7, 284.7 37.4, 283.6 18.1 M284 18 C285.3 4.7, 288.5 -0.2, 302.3 1.5 M285.4 18.2 C285.0 7.6, 292.0 0.9, 300.7 1.8 M302 0 C302 0, 302 0, 302 0 M302 0 C302 0, 302 0, 302 0" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="55.2" font-size="19" fill="#9c4f00" text-anchor="middle">Item lies on</text><text x="346" y="78.3" font-size="19" fill="#9c4f00" text-anchor="middle">the tile</text></g><g><path d="M440.6 -2.6 C470.8 1.0, 500.5 0.0, 532.6 -1.1 C544.1 3.2, 549.6 7.2, 549.5 16.6 C552.0 43.2, 548.3 66.0, 547.2 103.1 C547.8 117.3, 547.3 127.3, 535.2 122.4 C513.8 123.2, 492.0 124.1, 442.1 122.1 C431.4 124.1, 425.5 116.9, 427.2 105.6 C428.2 80.7, 427.2 54.0, 423.5 20.6 C425.1 8.3, 430.5 2.2, 443.0 -2.2 C444 0, 444 0, 444 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M442.7 -0.3 C460.5 2.2, 479.6 1.4, 530.3 1.7 M444.5 -0.3 C462.2 -0.2, 481.5 0.0, 531.3 0.5 M532 0 C542.7 1.2, 550.5 6.9, 551.4 18.7 M530.5 -0.1 C545.4 -0.3, 550.3 4.1, 551.6 17.9 M550.7 17.4 C547.9 42.5, 550.2 71.4, 549.3 107.6 M550.0 18.5 C549.3 46.9, 550.8 76.0, 550.6 106.1 M550 106 C550.2 117.3, 545.7 125.7, 531.2 123.2 M550.7 105.0 C550.8 116.8, 543.2 122.6, 531.3 124.5 M531.9 125.7 C510.1 122.4, 491.0 122.4, 445.8 122.6 M531.5 124.8 C502.4 124.1, 471.3 124.0, 444.2 124.2 M444 124 C431.0 124.3, 427.6 117.2, 425.3 107.2 M444.5 122.8 C433.5 123.8, 427.5 118.4, 427.2 105.3 M426.8 106.7 C427.2 88.2, 426.2 66.7, 427.3 16.7 M425.5 106.6 C427.0 79.9, 426.3 53.1, 425.2 18.8 M426 18 C427.6 5.1, 431.4 0.4, 445.8 -0.6 M427.7 17.6 C426.9 6.7, 432.6 -1.1, 445.5 -0.0 M444 0 C444 0, 444 0, 444 0 M444 0 C444 0, 444 0, 444 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="43.6" font-size="19" fill="#0f4c8a" text-anchor="middle">Unit steps</text><text x="488" y="66.8" font-size="19" fill="#0f4c8a" text-anchor="middle">onto the</text><text x="488" y="89.9" font-size="19" fill="#0f4c8a" text-anchor="middle">tile</text></g><g><path d="M584.7 -1.8 C621.3 -1.4, 650.8 -1.8, 677.0 1.1 C683.7 1.8, 689.9 2.9, 694.5 18.1 C694.6 39.7, 689.1 55.7, 689.2 104.5 C690.6 119.6, 687.2 126.6, 677.1 121.9 C647.3 126.4, 617.6 124.7, 588.4 125.6 C575.1 126.5, 569.1 115.1, 566.9 107.3 C565.4 85.7, 565.0 70.2, 567.7 17.1 C569.3 7.5, 572.7 -2.0, 588.0 -0.0 C586 0, 586 0, 586 0" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M587.3 -1.3 C604.0 0.5, 622.9 0.7, 673.3 0.3 M586.8 0.8 C607.4 0.3, 628.2 0.0, 673.7 0.3 M674 0 C686.9 0.8, 692.7 6.1, 693.7 19.7 M675.4 -0.3 C684.4 1.1, 690.9 5.0, 694.0 17.3 M693.0 17.9 C691.9 38.9, 691.1 59.3, 693.6 107.6 M692.8 18.7 C692.6 42.6, 692.5 67.4, 691.5 105.3 M692 106 C690.3 119.6, 687.4 123.8, 673.3 124.8 M692.6 106.8 C690.6 118.1, 686.9 125.9, 675.1 124.0 M672.7 122.9 C649.4 126.2, 629.4 125.5, 587.8 123.0 M674.8 124.8 C639.8 124.8, 606.8 124.0, 585.5 124.3 M586 124 C573.5 122.8, 569.6 119.4, 566.4 106.8 M587.4 122.8 C575.8 123.1, 566.1 118.2, 566.2 107.5 M567.9 107.7 C567.3 72.5, 567.3 39.7, 569.6 17.1 M568.1 105.4 C567.9 88.1, 568.0 68.9, 568.7 17.7 M568 18 C566.3 5.6, 574.2 1.0, 585.6 1.0 M566.5 17.0 C568.8 5.7, 573.3 1.1, 586.2 -1.9 M586 0 C586 0, 586 0, 586 0 M586 0 C586 0, 586 0, 586 0" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="630" y="55.2" font-size="19" fill="#9c4f00" text-anchor="middle">Item</text><text x="630" y="78.3" font-size="19" fill="#9c4f00" text-anchor="middle">collected</text></g><g><path d="M18.7 140.9 C37.5 145.0, 62.6 138.5, 104.6 138.6 C120.1 142.5, 126.9 147.3, 122.8 161.7 C120.3 189.0, 119.9 222.6, 121.3 247.9 C123.4 257.1, 117.2 268.0, 109.1 263.4 C88.3 268.7, 68.4 264.3, 17.8 264.4 C8.7 264.1, 2.8 262.1, -3.4 251.0 C2.4 221.9, 2.6 193.3, 1.8 162.4 C-3.2 148.7, 4.9 142.6, 16.1 144.1 C18 142, 18 142, 18 142" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 143.4 C34.0 142.4, 52.6 143.6, 106.4 140.8 M17.3 142.2 C40.8 142.5, 63.1 141.8, 106.0 142.0 M106 142 C117.5 142.4, 124.9 147.3, 122.4 159.0 M106.7 141.5 C117.6 140.4, 125.6 147.8, 122.3 158.6 M125.2 160.3 C122.3 191.2, 122.1 224.5, 124.2 249.6 M123.9 160.8 C124.3 180.4, 124.3 200.9, 124.1 248.3 M124 248 C123.9 260.3, 119.0 267.6, 105.4 264.7 M124.5 247.1 C124.5 261.4, 116.6 267.2, 104.8 265.4 M107.0 265.6 C82.3 266.8, 57.9 265.4, 19.8 265.4 M106.3 266.8 C86.5 265.7, 67.5 266.0, 18.5 266.4 M18 266 C5.9 266.8, 1.5 260.1, 1.0 248.4 M16.8 264.9 C4.0 264.5, -1.1 260.1, -0.6 247.6 M-0.9 247.0 C1.0 216.4, -1.6 186.4, -1.7 159.5 M0.7 247.9 C-1.1 220.7, -0.2 191.4, 0.3 160.4 M0 160 C-1.3 148.1, 7.0 143.6, 19.0 140.9 M-1.2 158.4 C0.7 146.7, 8.0 141.1, 16.9 142.4 M18 142 C18 142, 18 142, 18 142 M18 142 C18 142, 18 142, 18 142" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="197.2" font-size="19" fill="#0f4c8a" text-anchor="middle">Use a</text><text x="62" y="220.3" font-size="19" fill="#0f4c8a" text-anchor="middle">consumable</text></g><g><path d="M162.8 141.7 C188.1 142.7, 212.9 143.5, 249.1 140.9 C259.7 141.1, 267.2 149.8, 267.8 163.3 C265.9 185.5, 263.7 212.3, 263.3 249.3 C266.2 259.4, 257.1 267.3, 251.1 263.0 C221.8 265.2, 194.1 265.0, 157.2 267.9 C145.6 266.5, 139.6 260.3, 143.2 245.8 C142.6 226.9, 143.4 209.6, 139.1 159.0 C141.1 147.9, 147.1 145.2, 161.1 139.5 C160 142, 160 142, 160 142" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.2 142.5 C177.5 140.7, 195.9 142.9, 249.5 143.0 M159.6 141.5 C184.2 142.8, 208.1 141.6, 248.4 141.8 M248 142 C261.7 142.0, 267.1 146.5, 264.7 160.0 M248.0 141.3 C260.7 141.8, 266.2 148.7, 264.6 158.0 M267.5 160.8 C266.3 184.0, 266.7 208.8, 264.9 249.5 M266.7 159.2 C265.8 193.8, 265.9 227.5, 266.8 247.5 M266 248 C267.5 259.0, 260.6 265.8, 247.5 266.2 M266.4 249.0 C264.3 258.6, 260.4 266.4, 248.6 264.8 M247.7 266.3 C221.5 265.3, 192.7 266.8, 161.8 265.8 M247.8 266.8 C225.6 266.4, 204.7 266.0, 159.7 266.5 M160 266 C148.4 265.2, 143.5 258.7, 142.0 247.9 M159.7 264.9 C146.4 268.0, 141.6 259.9, 142.5 249.8 M140.3 248.0 C141.1 221.8, 143.0 194.6, 140.6 159.9 M141.5 248.4 C141.5 227.1, 141.5 207.2, 142.0 159.3 M142 160 C141.0 148.5, 146.3 140.6, 158.9 142.5 M141.2 161.4 C142.5 149.9, 148.6 143.3, 161.8 140.5 M160 142 C160 142, 160 142, 160 142 M160 142 C160 142, 160 142, 160 142" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="197.2" font-size="19" fill="#0f4c8a" text-anchor="middle">Equip an</text><text x="204" y="220.3" font-size="19" fill="#0f4c8a" text-anchor="middle">item</text></g><g transform="rotate(2 346 204)"><path d="M300.0 142.5 C338.7 143.3, 370.0 144.7, 386.7 143.2 C399.4 139.7, 407.5 145.5, 406.0 158.0 C408.4 182.0, 404.5 208.8, 405.4 250.7 C409.0 261.7, 403.9 266.6, 393.1 269.3 C372.9 265.5, 354.9 262.6, 303.5 264.7 C289.2 268.9, 283.2 258.5, 282.9 247.5 C286.6 221.0, 281.2 190.6, 283.2 162.3 C285.4 147.1, 289.3 141.0, 299.2 141.6 C302 142, 302 142, 302 142" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300.2 141.5 C321.0 140.6, 335.6 143.7, 389.0 141.5 M301.9 142.6 C327.5 143.1, 354.8 143.1, 390.8 141.6 M390 142 C402.3 141.6, 409.4 149.2, 407.0 161.0 M389.3 141.2 C403.9 143.2, 406.8 149.5, 407.0 161.5 M409.7 161.3 C406.7 180.3, 407.7 196.7, 409.2 249.5 M407.7 159.3 C407.5 189.5, 407.8 219.0, 407.7 248.5 M408 248 C407.6 261.2, 402.3 267.6, 389.6 267.8 M408.3 247.3 C408.3 259.9, 400.0 265.6, 388.2 264.3 M388.5 267.0 C360.8 265.5, 331.1 266.3, 303.8 266.3 M389.3 266.7 C364.8 267.2, 340.2 266.0, 302.7 266.6 M302 266 C290.8 267.2, 285.5 261.0, 283.1 247.5 M302.7 265.0 C288.7 267.3, 284.4 259.7, 285.7 247.9 M285.1 249.0 C286.4 223.7, 285.7 202.8, 282.9 160.3 M284.1 247.1 C284.1 217.7, 283.1 187.7, 283.6 160.0 M284 160 C283.4 149.0, 289.1 141.1, 302.3 140.5 M283.5 160.8 C284.4 148.9, 289.2 141.3, 302.5 142.8 M302 142 C302 142, 302 142, 302 142 M302 142 C302 142, 302 142, 302 142" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="185.6" font-size="19" fill="#a51d1d" text-anchor="middle">Bag full:</text><text x="346" y="208.8" font-size="19" fill="#a51d1d" text-anchor="middle">discard one</text><text x="346" y="231.9" font-size="19" fill="#a51d1d" text-anchor="middle">or leave it</text></g></svg>
+</figure>
+<h2 id="separating-the-responsibilities">Separating the responsibilities<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>I introduced four new domains: <code>LootableItem</code>, <code>LootTable</code>, <code>LootDrop</code>, and <code>Inventory</code>. Each has a specific responsibility:</p>
+<ul>
+<li><code>LootableItem</code> defines the items, including their identifiers, names, images, types, and effects.</li>
+<li><code>LootTable</code> defines weighted item entries.</li>
+<li><code>LootDrop</code> determines which tables are associated with each battle unit and resolves the drop.</li>
+<li><code>Inventory</code> manages the items a unit carries and equips.</li>
+</ul>
+<p>This separation allows each part to evolve independently. It also keeps loot configuration in game data rather than hardcoding item definitions and drop probabilities into the implementation.</p>
+<p>Consider a simple example. I can reuse an existing <code>heal</code> effect to create a new <code>heal potion</code>. I can then add that item to a <code>tier I</code> loot table and decide which enemies can drop that table. The effect, item, loot table, and enemy assignment are separate pieces that can be recombined without rebuilding the system.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -18 585 222" width="585" height="222" role="img" aria-labelledby="composable-loot-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="composable-loot-title">Four orange bars, Effect, LootableItem, LootTable and LootDrop, each over a grey example: the heal effect, the heal potion, the tier I table with weighted entries including nothing, and which enemies drop tier I.</title><g><path d="M11.6 1.2 C35.6 -0.9, 65.9 1.1, 111.7 -3.4 C122.0 3.1, 121.7 3.9, 125.0 11.1 C127.3 16.4, 121.7 22.8, 121.5 31.8 C125.8 39.4, 120.0 45.9, 115.5 48.8 C82.7 48.9, 45.9 50.2, 10.4 48.2 C4.7 44.5, 0.9 38.9, -3.4 35.7 C0.3 28.6, 2.2 25.6, 1.4 10.3 C-3.1 2.1, 3.3 1.6, 11.7 1.8 C11.5 0, 11.5 0, 11.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.3 -1.4 C31.0 2.2, 51.6 -0.9, 112.6 1.7 M11.7 -0.0 C44.4 -0.2, 75.6 -0.7, 111.9 -0.6 M112.5 0 C119.1 -0.9, 125.6 4.3, 123.3 9.8 M111.1 -1.0 C119.1 -1.5, 125.5 2.0, 123.4 12.4 M122.4 13.3 C124.7 19.7, 122.7 26.3, 123.9 36.0 M124.5 10.9 C124.5 18.0, 125.0 24.3, 124.4 34.2 M124 34.5 C125.2 42.1, 120.1 45.8, 112.2 45.7 M124.2 35.6 C122.1 43.4, 119.9 44.9, 112.5 47.8 M113.3 47.7 C76.0 44.0, 40.9 44.1, 13.3 46.7 M113.0 46.7 C80.3 46.1, 47.9 46.1, 11.4 46.7 M11.5 46 C5.1 45.6, 1.5 41.8, 1.7 33.6 M13.1 45.1 C2.9 46.7, 1.2 41.7, -1.3 36.6 M0.3 32.8 C0.2 30.4, 0.5 23.4, -0.8 12.2 M0.7 34.1 C0.7 28.7, 0.5 22.4, -0.7 12.3 M0 11.5 C-0.3 5.3, 3.8 -0.3, 13.3 0.0 M-0.1 11.8 C0.3 3.8, 5.8 1.5, 10.7 -1.1 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Effect</text></g><g><path d="M155.6 2.0 C187.1 3.4, 218.0 -0.8, 256.1 -1.1 C261.6 1.8, 268.8 6.4, 263.2 12.6 C264.0 20.9, 263.4 28.5, 263.5 33.2 C268.6 41.7, 259.9 45.2, 257.5 48.3 C235.1 48.9, 209.3 47.6, 156.6 45.0 C148.3 46.9, 144.5 43.9, 143.2 37.3 C138.9 23.1, 141.4 21.0, 138.7 13.6 C141.2 1.3, 145.5 -2.6, 156.7 -2.9 C153.5 0, 153.5 0, 153.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M153.2 1.3 C174.5 0.3, 194.8 -1.7, 255.7 0.2 M154.1 -0.7 C188.0 0.1, 222.9 0.9, 254.2 -0.9 M254.5 0 C263.3 -1.3, 264.2 3.5, 265.6 10.8 M256.0 -1.2 C262.3 -0.1, 266.1 2.9, 265.7 11.8 M264.6 10.1 C265.0 17.0, 267.2 23.3, 264.5 36.0 M265.5 11.1 C265.1 16.8, 265.6 21.9, 265.3 35.2 M266 34.5 C265.3 40.8, 261.7 47.6, 254.3 47.3 M266.0 33.9 C266.0 40.6, 263.7 44.1, 256.3 47.3 M254.0 44.8 C215.0 47.9, 178.7 47.3, 155.2 47.1 M254.5 46.7 C219.0 46.9, 182.5 46.1, 152.6 46.8 M153.5 46 C147.5 47.6, 143.4 40.5, 142.7 33.2 M152.5 45.1 C145.3 46.0, 143.9 41.6, 141.9 34.6 M141.4 33.8 C140.6 25.2, 141.9 17.5, 141.5 12.7 M141.4 34.6 C141.3 26.5, 142.0 17.3, 142.7 11.2 M142 11.5 C142.0 2.1, 146.6 0.3, 153.1 1.6 M142.2 11.2 C142.2 2.8, 146.5 -0.5, 155.5 1.2 M153.5 0 C153.5 0, 153.5 0, 153.5 0 M153.5 0 C153.5 0, 153.5 0, 153.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="27.0" font-size="16" fill="#a8460a" text-anchor="middle">LootableItem</text></g><g><path d="M292.8 2.7 C331.8 1.0, 376.9 -2.7, 393.7 1.2 C401.2 0.4, 409.0 2.1, 408.2 14.2 C408.3 20.8, 405.9 25.1, 405.6 34.6 C404.6 44.0, 406.7 44.5, 399.5 47.8 C367.3 45.6, 332.3 48.5, 296.1 48.5 C285.2 49.3, 281.4 42.0, 282.9 32.2 C285.0 29.0, 281.4 25.5, 282.8 10.2 C285.5 0.5, 287.7 -0.0, 294.8 -0.7 C295.5 0, 295.5 0, 295.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M294.2 0.3 C314.4 0.3, 334.5 -0.8, 395.2 -1.2 M296.4 0.4 C331.7 0.5, 368.3 0.7, 396.6 0.7 M396.5 0 C403.9 -1.7, 406.4 2.6, 408.0 11.8 M397.3 -1.4 C405.4 1.3, 406.7 3.7, 408.1 11.1 M406.9 10.6 C408.9 17.9, 408.1 20.4, 408.8 36.0 M408.3 11.2 C407.8 20.2, 408.6 30.5, 408.0 34.5 M408 34.5 C408.9 43.0, 403.3 45.8, 396.4 45.2 M407.9 35.8 C409.9 41.9, 403.4 47.5, 396.0 46.7 M394.8 45.5 C377.7 46.4, 356.9 45.0, 297.2 47.5 M396.0 46.7 C357.6 45.8, 318.9 46.1, 295.6 46.9 M295.5 46 C286.4 46.0, 285.4 42.7, 283.8 32.7 M295.4 45.2 C287.6 45.4, 282.5 41.4, 285.0 32.7 M282.6 34.8 C284.5 28.2, 283.2 17.1, 283.9 13.1 M284.0 35.2 C283.7 28.8, 283.4 21.3, 284.4 11.9 M284 11.5 C284.4 2.6, 289.4 0.9, 296.5 -0.5 M284.6 10.6 C284.1 1.9, 287.1 1.7, 296.2 -0.7 M295.5 0 C295.5 0, 295.5 0, 295.5 0 M295.5 0 C295.5 0, 295.5 0, 295.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">LootTable</text></g><g><path d="M436.9 -3.3 C463.1 -1.5, 488.6 -4.5, 538.2 -3.4 C547.6 -1.0, 549.3 4.6, 553.2 9.0 C551.7 14.0, 547.7 21.6, 547.6 36.0 C547.4 39.5, 546.6 43.8, 541.5 47.3 C512.8 45.7, 495.7 45.9, 435.5 45.3 C428.8 44.9, 425.0 40.2, 422.7 33.8 C424.4 23.6, 428.1 14.0, 427.0 13.5 C422.9 6.5, 429.9 2.6, 439.8 1.5 C437.5 0, 437.5 0, 437.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M438.8 -0.6 C457.9 -1.5, 477.8 -1.6, 538.2 1.0 M436.9 -0.2 C477.1 -1.0, 515.6 -1.2, 539.0 0.5 M538.5 0 C544.6 1.5, 548.7 5.4, 550.3 12.7 M538.6 -1.6 C544.5 -1.4, 551.4 4.6, 550.5 10.5 M549.1 11.1 C549.2 19.8, 548.9 26.6, 549.5 36.0 M549.3 11.4 C550.1 19.1, 549.2 28.1, 550.7 33.7 M550 34.5 C549.0 41.7, 545.0 47.6, 538.5 46.7 M549.8 34.1 C549.7 43.2, 547.1 46.7, 539.8 46.1 M539.1 46.3 C516.7 46.7, 494.8 48.2, 439.2 44.3 M539.3 46.7 C516.5 46.5, 493.8 46.1, 436.9 45.2 M437.5 46 C428.8 44.4, 427.4 41.4, 424.8 35.9 M438.3 45.2 C430.0 44.8, 425.3 41.2, 424.0 34.9 M427.4 35.7 C424.9 27.6, 424.5 20.4, 426.2 9.9 M426.6 33.9 C425.7 26.6, 426.2 16.2, 426.0 10.8 M426 11.5 C426.7 3.0, 428.7 1.5, 436.4 1.1 M426.9 10.0 C426.0 5.0, 431.8 -0.3, 436.9 1.6 M437.5 0 C437.5 0, 437.5 0, 437.5 0 M437.5 0 C437.5 0, 437.5 0, 437.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">LootDrop</text></g><g><path d="M19.4 59.5 C48.8 61.4, 77.3 65.7, 108.1 60.9 C117.1 59.6, 121.6 71.2, 123.4 79.0 C119.6 112.9, 120.6 147.7, 121.7 170.9 C122.2 179.7, 116.4 183.1, 108.9 186.8 C74.7 189.0, 45.8 186.6, 20.2 188.8 C6.6 187.3, 0.7 183.1, 1.2 169.0 C1.2 144.3, -1.3 114.7, 3.1 78.5 C-0.8 69.9, 6.2 60.4, 16.4 58.8 C18 62, 18 62, 18 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 60.5 C37.3 60.4, 54.4 61.3, 106.8 61.5 M17.7 61.1 C36.4 61.4, 53.9 62.4, 106.9 62.3 M106 62 C118.6 63.1, 122.9 68.8, 124.6 78.6 M105.4 60.2 C117.5 62.0, 124.0 69.6, 124.9 78.4 M123.4 80.1 C125.6 102.9, 125.9 126.7, 125.7 169.4 M124.1 80.0 C123.1 105.9, 124.1 133.2, 123.5 168.2 M124 168 C124.6 178.2, 116.4 185.7, 106.1 184.7 M123.7 169.4 C125.7 178.2, 116.6 186.0, 105.0 185.6 M105.3 187.0 C84.4 185.2, 60.9 186.0, 19.7 184.7 M106.3 186.7 C84.1 187.2, 60.6 186.0, 18.4 185.3 M18 186 C5.4 186.5, 1.4 181.5, 1.4 169.0 M19.8 185.3 C6.5 184.1, 0.1 178.9, -0.8 166.5 M0.6 166.6 C1.7 142.7, 2.3 121.7, 0.5 78.8 M-0.6 167.9 C-0.2 141.8, -0.7 117.8, -0.3 80.0 M0 80 C1.1 67.6, 5.7 60.4, 18.3 61.1 M1.3 81.5 C-0.2 68.2, 6.6 63.9, 16.1 61.7 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="128.8" font-size="19" fill="#495057" text-anchor="middle">heal</text></g><g><path d="M156.7 60.2 C174.9 65.8, 199.2 63.9, 245.7 63.2 C256.7 65.1, 268.6 66.9, 268.5 80.6 C265.2 109.4, 264.4 144.2, 263.8 165.5 C265.0 182.0, 263.1 189.3, 250.9 186.3 C225.8 189.3, 206.6 184.2, 159.7 185.6 C150.3 182.8, 144.3 181.3, 140.9 170.7 C141.4 131.7, 139.5 95.8, 140.4 81.8 C143.5 69.1, 148.4 63.0, 161.4 61.0 C160 62, 160 62, 160 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.2 63.1 C177.3 63.9, 194.1 62.2, 246.3 63.7 M160.0 62.3 C179.8 61.6, 200.6 62.2, 247.5 62.1 M248 62 C259.2 62.7, 265.1 68.0, 266.9 79.6 M246.7 63.6 C260.6 63.4, 264.5 66.3, 267.2 81.9 M265.6 80.6 C264.4 113.2, 265.3 149.8, 266.4 169.4 M265.2 80.1 C266.4 101.7, 267.6 124.7, 266.2 167.4 M266 168 C264.6 180.5, 261.7 187.5, 248.2 186.2 M265.6 167.7 C265.5 179.6, 260.4 185.2, 248.7 185.0 M249.7 187.7 C223.7 185.4, 199.4 185.5, 161.7 185.1 M247.8 186.7 C223.2 186.1, 196.1 186.0, 159.6 185.4 M160 186 C147.9 184.9, 143.4 180.1, 142.5 168.6 M159.1 185.4 C148.9 187.6, 142.8 178.7, 142.3 168.7 M141.7 167.6 C141.8 148.2, 143.4 126.3, 142.8 79.2 M142.0 168.4 C142.4 132.4, 141.0 98.4, 141.3 80.7 M142 80 C143.4 68.1, 148.5 61.0, 161.7 62.6 M143.6 80.9 C141.7 67.3, 147.2 61.9, 161.0 64.0 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="128.8" font-size="19" fill="#495057" text-anchor="middle">heal potion</text></g><g><path d="M300.7 61.0 C325.5 63.5, 349.5 62.2, 390.2 58.6 C403.1 63.7, 408.9 69.4, 406.7 82.1 C407.7 105.9, 405.2 133.9, 405.8 166.9 C407.8 177.5, 403.1 188.6, 392.9 185.8 C359.2 185.7, 332.2 184.8, 299.1 189.1 C287.1 185.2, 281.2 179.5, 280.7 165.5 C285.4 143.4, 284.1 112.0, 284.6 78.3 C281.0 68.3, 290.6 58.8, 299.6 63.1 C302 62, 302 62, 302 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300.2 62.2 C320.8 62.2, 337.4 61.5, 389.4 62.2 M302.3 61.6 C323.2 61.9, 345.5 62.0, 389.8 61.8 M390 62 C403.4 62.2, 407.3 67.2, 409.2 80.5 M391.7 63.4 C403.8 60.7, 409.3 67.2, 409.6 81.2 M407.9 81.0 C408.4 109.6, 406.3 137.7, 407.1 169.4 M408.0 80.3 C408.0 97.4, 407.6 116.1, 407.1 168.4 M408 168 C408.3 179.2, 403.3 185.7, 390.3 187.8 M407.5 169.6 C409.4 180.9, 400.0 184.4, 388.4 184.4 M390.4 184.8 C362.9 187.6, 337.8 187.0, 303.7 185.5 M389.3 186.7 C360.5 185.2, 333.4 184.4, 302.6 185.5 M302 186 C290.3 186.9, 285.3 178.8, 283.5 168.2 M302.1 185.4 C291.2 187.0, 285.6 178.6, 285.5 166.7 M282.9 168.6 C285.5 132.5, 284.5 99.4, 285.1 79.6 M284.6 167.1 C283.2 140.7, 284.4 114.1, 284.8 79.6 M284 80 C285.7 68.6, 291.3 61.6, 301.6 60.6 M282.4 80.4 C283.6 66.3, 292.0 59.9, 301.7 62.1 M302 62 C302 62, 302 62, 302 62 M302 62 C302 62, 302 62, 302 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="84.6" font-size="18" fill="#495057" text-anchor="middle">tier I:</text><text x="346" y="106.5" font-size="18" fill="#495057" text-anchor="middle">weighted</text><text x="346" y="128.5" font-size="18" fill="#495057" text-anchor="middle">entries,</text><text x="346" y="150.5" font-size="18" fill="#495057" text-anchor="middle">nothing</text><text x="346" y="172.4" font-size="18" fill="#495057" text-anchor="middle">included</text></g><g><path d="M444.8 61.7 C476.1 61.1, 506.5 60.4, 534.6 60.9 C542.8 62.3, 549.1 65.1, 551.7 76.9 C553.3 102.4, 549.1 123.6, 547.9 168.3 C550.7 179.8, 543.0 187.9, 534.9 185.3 C510.3 186.0, 493.0 189.3, 445.3 185.9 C430.8 187.6, 424.8 177.6, 427.2 167.2 C425.6 148.4, 424.9 128.3, 428.7 81.7 C425.3 67.5, 432.8 61.4, 444.5 65.3 C444 62, 444 62, 444 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M444.8 61.3 C460.7 62.1, 480.7 62.4, 532.5 60.8 M444.7 62.7 C468.3 62.4, 492.3 61.9, 532.2 61.6 M532 62 C544.0 61.8, 549.6 66.4, 551.5 81.5 M533.0 63.3 C542.8 62.1, 549.8 68.0, 552.0 80.6 M550.1 81.5 C548.8 102.3, 550.9 125.7, 551.3 169.4 M550.8 80.4 C551.3 110.8, 551.0 142.8, 549.8 167.6 M550 168 C548.3 181.4, 544.9 187.5, 532.4 185.7 M549.4 167.9 C549.2 178.1, 543.8 187.8, 532.2 188.0 M531.1 185.5 C502.2 187.7, 476.3 186.4, 445.7 185.9 M532.6 186.7 C499.7 185.9, 468.9 186.2, 443.8 185.6 M444 186 C432.7 185.3, 427.3 181.0, 424.5 167.7 M445.0 185.5 C433.6 186.3, 424.2 178.4, 424.5 169.0 M427.7 169.5 C425.6 137.9, 425.6 104.0, 427.4 80.0 M425.3 167.6 C425.8 148.9, 426.1 129.8, 426.4 80.3 M426 80 C424.5 69.0, 430.6 62.2, 445.0 62.2 M424.7 79.8 C425.5 69.5, 432.6 62.1, 442.4 60.3 M444 62 C444 62, 444 62, 444 62 M444 62 C444 62, 444 62, 444 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="105.6" font-size="19" fill="#495057" text-anchor="middle">Which</text><text x="488" y="128.8" font-size="19" fill="#495057" text-anchor="middle">enemies</text><text x="488" y="151.9" font-size="19" fill="#495057" text-anchor="middle">drop tier I</text></g></svg>
+</figure>
+<p>The additional domains and APIs introduce some architectural complexity, but they also provide a flexible foundation for future iteration.</p>
+<h2 id="resolving-the-loot-drop">Resolving the loot drop<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>A defeated enemy does not automatically produce an item. Its loot configuration references one or more loot tables, whose weighted entries are merged into a single pool. The system then selects one outcome according to the relative weights. I also added an explicit <code>nothing</code> entry, making an empty drop a valid result. At most one item can drop from a defeated unit.</p>
+<p>For example, if the merged pool contains an item with weight 20 and a <code>nothing</code> entry with weight 80, the item has a 20% chance of being selected, assuming those are the only entries.</p>
+<p>Loot tables can be reused across enemies, while the assignment of tables to units remains configurable. The tables themselves are hidden from players: they experience the resulting drops rather than inspecting the underlying probabilities.</p>
+<h2 id="making-loot-part-of-the-battlefield">Making loot part of the battlefield<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>When a battle unit is defeated, the loot system resolves its drop and announces the result. If an item drops, it appears on the tile where the unit was defeated.</p>
+<p>I integrated this behavior with the existing battlefield rather than introducing a separate pickup subsystem. Tile occupancy updates trigger collection when a unit steps onto a tile containing loot. Only units with inventories can collect items in this version.</p>
+<p>The battle scene timeline also includes the drop and pickup events, allowing the presentation to follow the battle&rsquo;s progression. When multiple items occupy the same tile, the screen displays a box asset instead of attempting to show several item images at once.</p>
+<p>The result is a direct connection between combat and movement: collecting a reward requires a unit to reach its location. That can introduce risk and create another decision about where to move.</p>
+<h2 id="individual-inventories-and-meaningful-choices">Individual inventories and meaningful choices<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>I considered using a shared party inventory, but chose individual inventories instead. A defeated unit can therefore have consequences beyond losing its combat capabilities: the unit also loses its ability to collect and manage its own items.</p>
+<p>Each inventory has a maximum capacity, and equipped items count towards that limit. When an inventory is full, the player chooses an item to discard to make room for a new drop, or leaves the new item behind. This makes inventory capacity a strategic constraint rather than an invisible storage problem.</p>
+<p>Items fall into two categories. Consumables apply their effects when used and are then removed. Equippable items remain in the inventory system while equipped, occupying one of five zones: head, body, arms, legs, or weapon.</p>
+<p>I also decided that inventory operations would not consume a turn action. Players can manage their equipment and use items without sacrificing a tactical action to do so.</p>
+<h2 id="extending-the-existing-effect-system">Extending the existing effect system<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Equipment introduced an important difference in effect behavior. A healing potion applies its effect when consumed, but an equipment bonus must remain active for as long as the item is equipped.</p>
+<p>Rather than building a separate effect mechanism, I extended the existing <code>Effect</code> domain with a <code>while equipped</code> application type and allowed an item to be identified as the source of an effect. I also added outcomes for increasing maximum health and maximum mana, alongside an increase-mana outcome for consumables.</p>
+<p>These changes required the battle unit domain to account for equipped effects when calculating maximum stats. Equipping, unequipping, and swapping items must apply or remove the appropriate effects. When removing equipment lowers a unit&rsquo;s maximum health or mana, its current values must remain within the new limits.</p>
+<p>This illustrates why persistent effects need explicit lifecycle rules: adding a bonus is only half the problem. The system must also handle its removal correctly.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Reuse existing capabilities.</strong> Building on the effect system avoids duplicating established functionality.</li>
+<li><strong>Complete a focused gameplay loop first.</strong> Drops, collection, inventory management, consumption and equipment provide a foundation before shops or trading are introduced.</li>
+<li><strong>Make configuration composable.</strong> Reusable effects, items, loot tables and enemy assignments make balancing and iteration more flexible.</li>
+<li><strong>Define effect lifecycles explicitly.</strong> Persistent equipment bonuses must be applied and removed consistently, especially when maximum stats change.</li>
+<li><strong>Let inventory rules support the gameplay.</strong> Individual ownership, limited capacity and free inventory actions create strategic decisions without adding turn costs to routine management.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>With the initial loot loop in place, the next challenge is to build on it without losing its flexibility. Shops, purchasing, and CPU inventories remain possible extensions. For now, the priority is to continue developing the combat experience around the systems already in place.</p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/improved-game-feel/"><small>← Part 10</small>Improved game feel</a><a class="is-next" href="/sagas/tessavar-devlog/map-builder/"><small>Part 12 →</small>Map builder</a>
+  </nav>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Oct 15, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

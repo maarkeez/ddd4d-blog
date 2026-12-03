@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Topics :: DDD4D</title>
+    <link>http://localhost:1313/topics/index.html</link>
+    <description>The subjects this blog covers. Each one groups its notes by Diátaxis type.</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 18 Dec 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/topics/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>topic :: Domain-Driven Design</title>
+      <link>http://localhost:1313/topics/domain-driven-design/index.html</link>
+      <pubDate>Tue, 16 Dec 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/topics/domain-driven-design/index.html</guid>
+      <description>Bounded contexts, aggregates and the shared language of a model.</description>
+    </item>
+    <item>
+      <title>topic :: Event Storming</title>
+      <link>http://localhost:1313/topics/event-storming/index.html</link>
+      <pubDate>Tue, 16 Dec 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/topics/event-storming/index.html</guid>
+      <description>Workshops with sticky notes that map a business before anyone writes code.</description>
+    </item>
+    <item>
+      <title>topic :: User Story Mapping</title>
+      <link>http://localhost:1313/topics/user-story-mapping/index.html</link>
+      <pubDate>Thu, 18 Dec 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/topics/user-story-mapping/index.html</guid>
+      <description>Maps of what users do, sliced into releases, so the backlog never becomes a flat list.</description>
+    </item>
+  </channel>
+</rss>

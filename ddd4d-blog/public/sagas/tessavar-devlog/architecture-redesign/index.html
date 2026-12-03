@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Untangling the cycles: a generated dependency report, one pattern for every two-way dependency, and tests that refuse to let the graph drift back.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Architecture redesign :: DDD4D">
+    <meta name="twitter:description" content="Untangling the cycles: a generated dependency report, one pattern for every two-way dependency, and tests that refuse to let the graph drift back.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/architecture-redesign/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Architecture redesign :: DDD4D">
+    <meta property="og:description" content="Untangling the cycles: a generated dependency report, one pattern for every two-way dependency, and tests that refuse to let the graph drift back.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-10-30T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-30T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Domain-Event">
+    <meta property="article:tag" content="Clean-Architecture">
+    <meta itemprop="name" content="Architecture redesign :: DDD4D">
+    <meta itemprop="description" content="Untangling the cycles: a generated dependency report, one pattern for every two-way dependency, and tests that refuse to let the graph drift back.">
+    <meta itemprop="datePublished" content="2026-10-30T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-10-30T00:00:00+00:00">
+    <meta itemprop="wordCount" content="928">
+    <meta itemprop="keywords" content="Tessavar,Domain-Event,Clean-Architecture">
+    <title>Architecture redesign :: DDD4D</title>
+    <link href="/sagas/tessavar-devlog/architecture-redesign/index.md" rel="alternate" type="text/markdown" title="Architecture redesign :: DDD4D">
+    <link href="/sagas/tessavar-devlog/architecture-redesign/index.print.html" rel="alternate" type="text/html" title="Architecture redesign :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-html.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/architecture-redesign\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/sagas/tessavar-devlog/architecture-redesign/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#wires-that-were-too-cheap">Wires that were too cheap</a></li>
+    <li><a href="#making-it-visible">Making it visible</a></li>
+    <li><a href="#one-pattern-for-every-pair">One pattern for every pair</a>
+      <ul>
+        <li><a href="#where-the-request-is-published">Where the request is published</a></li>
+      </ul>
+    </li>
+    <li><a href="#loot-twice">Loot, twice</a></li>
+    <li><a href="#guarding-it">Guarding it</a></li>
+    <li><a href="#tradeoffs">Tradeoffs</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Architecture redesign</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/architecture-redesign/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/architecture-redesign/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/game-economy/index.html" title="Game economy (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/storybook/index.html" title="Storybook (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/clean-architecture/index.html">Clean-Architecture</a></li>
+    <li><a class="term-link" href="/tags/domain-event/index.html">Domain-Event</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 15</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-10-30">30 October 2026</time>
+</div>
+
+<h1 id="architecture-redesign">Architecture redesign</h1>
+
+<blockquote>
+<p>Does the battlefield know about battle units, or do battle units know about the battlefield?</p>
+</blockquote>
+<p>The answer was: both. And the battlefield knew about npcs, which knew about the party, which knew about npcs. The battle knew about the CPU brain, which knew about the battle.</p>
+<p>Every subdomain looked tidy on its own. The knots only showed up in the whole picture.</p>
+<p><strong>Architecture you can&rsquo;t see drifts: make it visible, fix it, then make a test refuse to let it drift back.</strong></p>
+<h2 id="wires-that-were-too-cheap">Wires that were too cheap<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The game is split into subdomains: <code>battle</code>, <code>battleUnit</code>, <code>battlefield</code>, <code>npc</code>, <code>party</code>, <code>inventory</code>, <code>lootDrop</code>, the CPU battle brain and the CPU wander brain, among others. They talk through the <a href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">type-safe event bus</a>: one publishes an event, another listens.</p>
+<p>That makes reaching into another subdomain cheap. Too cheap.</p>
+<p>Each feature added more wires. <a href="/sagas/tessavar-devlog/add-loot-mechanic/index.html">Loot</a> put items on the battlefield, <a href="/sagas/tessavar-devlog/open-world/index.html">the open world</a> brought npcs and a party, <a href="/sagas/tessavar-devlog/game-economy/index.html">the economy</a> made the inventory trade with npcs. Every slice was small, and fine.</p>
+<p>The goal was to make the game easier to change again: touching one subdomain shouldn&rsquo;t drag the others along. I kept the scope tight:</p>
+<ul>
+<li><strong>No behaviour change.</strong> Same game, same order of events.</li>
+<li><strong>Production code only.</strong> Not the tests.</li>
+<li><strong>Not a full layering.</strong> Cycles first.</li>
+</ul>
+<h2 id="making-it-visible">Making it visible<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>I added a <code>dependencyReport</code> task. It reads the <code>import</code> lines of the production code and draws an interactive graph of the subdomains, their cycles in red, and their fan-in and fan-out. It was redder than I expected:</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">9 subdomains reaching each other in one cycle
+</span></span><span class="line"><span class="cl">7 pairs importing each other directly</span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p>The pre-commit hook regenerates the report on every commit, so it can&rsquo;t fall out of date.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 869 221" width="869" height="221" role="img" aria-labelledby="one-cycle-at-a-time-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="one-cycle-at-a-time-title">Four orange bars. Make it visible: two red notes, 9 subdomains in one cycle and 7 pairs importing each other. One cycle at a time: battle and battleUnit untangled with Request events, then six more pairs, one commit each. Loot, twice: dropped items move to lootDrop. Guard it: a green note, a cycle test and an allowlist that only shrinks.</title><g><path d="M9.3 1.6 C82.1 -1.6, 154.7 1.8, 254.5 -0.9 C262.5 0.6, 264.0 4.3, 263.3 12.2 C268.0 14.6, 262.7 25.2, 263.0 34.1 C268.2 41.3, 264.8 44.6, 257.7 45.9 C178.9 48.5, 104.3 44.5, 10.7 46.9 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.0 -0.9 C61.4 1.2, 108.8 1.0, 253.3 -0.9 M11.1 -0.1 C95.7 1.5, 181.8 1.6, 254.5 -0.5 M254.5 0 C261.4 -1.1, 265.8 3.6, 266.4 12.9 M255.1 0.5 C264.1 -0.4, 266.4 3.6, 266.5 13.3 M266.0 13.0 C266.4 20.1, 266.9 25.9, 265.7 36.2 M265.4 11.6 C265.3 18.1, 266.4 23.2, 266.3 35.2 M266 34.5 C264.9 41.9, 261.4 45.9, 253.4 47.8 M267.0 35.0 C265.1 41.1, 260.1 46.9, 252.6 44.1 M254.6 45.7 C166.5 47.6, 76.0 46.4, 13.0 46.8 M253.8 46.7 C195.9 45.4, 136.5 45.7, 12.2 45.9 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="133" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Make it visible</text></g><g transform="rotate(-2 62 124)"><path d="M17.4 64.7 C52.0 64.7, 79.6 62.6, 108.5 63.1 C116.0 61.2, 127.1 71.0, 124.3 82.3 C121.9 112.2, 121.6 148.6, 121.1 169.0 C127.0 181.5, 118.6 183.9, 109.2 185.4 C87.2 188.4, 70.4 187.8, 21.3 183.8 C8.9 188.1, 3.0 182.5, -1.1 171.1 C-1.0 143.6, -3.2 118.7, 0.1 82.8 C1.3 65.0, 4.1 59.0, 17.9 62.3 C18 62, 18 62, 18 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 63.5 C35.1 60.9, 54.6 61.7, 105.7 63.0 M17.8 61.2 C51.1 61.2, 83.0 62.5, 106.3 61.1 M106 62 C119.5 60.5, 124.0 66.9, 124.7 78.8 M105.9 62.3 C117.0 63.0, 123.0 68.6, 124.9 81.2 M124.2 78.4 C123.1 101.4, 124.2 122.4, 122.4 169.6 M124.2 80.2 C124.2 99.8, 123.6 118.1, 123.2 167.9 M124 168 C124.5 178.4, 116.9 187.7, 105.0 185.7 M124.9 166.8 C125.0 180.2, 117.7 186.1, 105.9 187.7 M104.9 186.3 C72.0 185.6, 36.9 187.1, 19.8 187.4 M106.5 186.8 C82.2 186.5, 56.5 186.1, 18.0 185.9 M18 186 C7.7 185.9, 1.6 178.3, 1.3 166.4 M16.6 184.7 C6.8 187.1, -0.1 180.7, -1.1 167.0 M-1.2 166.8 C-0.2 142.8, 0.4 115.8, 0.7 81.5 M0.2 167.6 C-0.2 143.0, -0.7 118.8, -0.1 79.4 M0 80 C0.9 66.2, 7.3 61.3, 16.9 61.9 M1.0 80.7 C1.1 66.5, 5.3 60.7, 18.0 61.6 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="105.6" font-size="19" fill="#a51d1d" text-anchor="middle">9</text><text x="62" y="128.8" font-size="19" fill="#a51d1d" text-anchor="middle">subdomains</text><text x="62" y="151.9" font-size="19" fill="#a51d1d" text-anchor="middle">in one cycle</text></g><g transform="rotate(2 204 124)"><path d="M161.4 58.6 C178.2 62.3, 201.4 60.8, 246.1 58.6 C262.4 59.8, 267.4 66.7, 269.3 77.0 C264.5 108.7, 262.4 138.3, 263.1 170.4 C263.0 177.0, 258.5 183.2, 251.2 184.9 C220.7 184.9, 196.0 188.4, 160.7 187.3 C145.8 183.7, 139.8 180.7, 138.6 166.0 C139.2 131.0, 144.4 99.7, 144.2 79.3 C138.8 71.0, 146.3 61.6, 162.8 64.4 C160 62, 160 62, 160 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.7 62.6 C178.6 60.8, 194.3 62.5, 248.8 61.6 M160.1 62.3 C194.5 61.5, 229.7 62.3, 248.7 62.7 M248 62 C260.1 63.6, 266.2 69.7, 267.0 79.7 M247.2 62.1 C260.2 60.3, 267.7 69.4, 267.3 80.5 M266.5 78.9 C267.1 111.8, 265.1 145.5, 266.6 169.6 M265.2 80.4 C265.9 113.1, 265.4 146.5, 265.9 167.1 M266 168 C264.6 180.7, 258.5 185.9, 247.1 187.3 M266.8 168.7 C264.8 181.6, 261.5 185.3, 249.7 187.1 M249.2 187.0 C228.9 185.8, 210.6 186.6, 161.8 184.2 M248.0 186.8 C221.3 185.4, 193.8 186.1, 159.2 186.0 M160 186 C146.6 184.3, 143.6 180.5, 142.3 169.6 M159.5 184.7 C149.1 186.4, 142.7 180.6, 142.1 169.2 M143.6 167.7 C139.9 144.7, 141.5 124.0, 143.0 78.3 M142.8 168.1 C142.4 133.7, 142.7 99.4, 141.6 80.1 M142 80 C143.3 66.7, 146.5 61.8, 160.3 63.5 M143.4 80.2 C143.0 69.6, 150.0 62.9, 158.7 63.8 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="105.6" font-size="19" fill="#a51d1d" text-anchor="middle">7 pairs</text><text x="204" y="128.8" font-size="19" fill="#a51d1d" text-anchor="middle">import each</text><text x="204" y="151.9" font-size="19" fill="#a51d1d" text-anchor="middle">other</text></g><g><path d="M292.7 -2.1 C369.0 2.2, 444.9 1.4, 539.0 -0.9 C546.2 3.2, 549.6 5.0, 549.5 10.1 C551.2 19.0, 547.4 24.0, 547.2 31.6 C547.8 41.5, 549.4 49.3, 541.7 44.4 C487.2 44.2, 433.0 44.9, 294.0 44.4 C287.3 46.1, 283.5 41.1, 285.2 34.1 C285.5 28.6, 284.5 21.3, 281.5 14.1 C283.1 6.1, 286.3 2.2, 294.5 -2.2 C295.5 0, 295.5 0, 295.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M294.4 -0.3 C343.2 3.0, 393.0 2.3, 537.1 1.4 M295.9 -0.3 C346.9 0.6, 399.2 0.8, 537.9 0.4 M538.5 0 C544.9 1.2, 550.5 4.7, 551.4 12.2 M537.0 -0.1 C547.5 -0.3, 550.3 2.0, 551.6 11.4 M550.7 10.9 C548.5 16.7, 550.7 26.2, 549.3 36.1 M550.0 12.0 C549.4 19.2, 550.9 27.0, 550.6 34.6 M550 34.5 C550.2 41.5, 547.9 47.7, 537.7 45.2 M550.7 33.5 C550.8 40.9, 545.3 44.6, 537.8 46.5 M538.4 47.4 C480.3 44.6, 424.3 44.6, 297.0 44.9 M538.1 46.7 C455.2 46.1, 370.5 46.0, 295.7 46.1 M295.5 46 C286.9 46.3, 285.6 41.3, 283.3 35.7 M296.0 44.8 C289.3 45.8, 285.5 42.6, 285.2 33.8 M284.8 35.2 C284.8 30.8, 283.8 23.4, 285.3 10.2 M283.5 35.1 C284.8 27.9, 284.1 20.6, 283.2 12.3 M284 11.5 C285.6 3.0, 287.2 0.4, 297.3 -0.6 M285.7 11.1 C284.9 4.5, 288.5 -1.1, 297.0 -0.0 M295.5 0 C295.5 0, 295.5 0, 295.5 0 M295.5 0 C295.5 0, 295.5 0, 295.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="417" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">One cycle at a time</text></g><g><path d="M300.7 60.2 C337.3 60.6, 366.8 60.2, 393.0 63.1 C399.7 63.8, 405.9 64.9, 410.5 80.1 C410.6 101.7, 405.1 117.7, 405.2 166.5 C406.6 181.6, 403.2 188.6, 393.1 183.9 C363.3 188.4, 333.6 186.7, 304.4 187.6 C291.1 188.5, 285.1 177.1, 282.9 169.3 C281.4 147.7, 281.0 132.2, 283.7 79.1 C285.3 69.5, 288.7 60.0, 304.0 62.0 C302 62, 302 62, 302 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M303.3 60.7 C320.0 62.5, 338.9 62.7, 389.3 62.3 M302.8 62.8 C323.4 62.3, 344.2 62.0, 389.7 62.3 M390 62 C402.9 62.8, 408.7 68.1, 409.7 81.7 M391.4 61.7 C400.4 63.1, 406.9 67.0, 410.0 79.3 M409.0 79.9 C407.9 100.9, 407.1 121.3, 409.6 169.6 M408.8 80.7 C408.6 104.6, 408.5 129.4, 407.5 167.3 M408 168 C406.3 181.6, 403.4 185.8, 389.3 186.8 M408.6 168.8 C406.6 180.1, 402.9 187.9, 391.1 186.0 M388.7 184.9 C365.4 188.2, 345.4 187.5, 303.8 185.0 M390.8 186.8 C355.8 186.8, 322.8 186.0, 301.5 186.3 M302 186 C289.5 184.8, 285.6 181.4, 282.4 168.8 M303.4 184.8 C291.8 185.1, 282.1 180.2, 282.2 169.5 M283.9 169.7 C283.3 134.5, 283.3 101.7, 285.6 79.1 M284.1 167.4 C283.9 150.1, 284.0 130.9, 284.7 79.7 M284 80 C282.3 67.6, 290.2 63.0, 301.6 63.0 M282.5 79.0 C284.8 67.7, 289.3 63.1, 302.2 60.1 M302 62 C302 62, 302 62, 302 62 M302 62 C302 62, 302 62, 302 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="94.0" font-size="19" fill="#0f4c8a" text-anchor="middle">battle and</text><text x="346" y="117.2" font-size="19" fill="#0f4c8a" text-anchor="middle">battleUnit:</text><text x="346" y="140.3" font-size="19" fill="#0f4c8a" text-anchor="middle">request</text><text x="346" y="163.5" font-size="19" fill="#0f4c8a" text-anchor="middle">events</text></g><g><path d="M444.7 60.9 C463.5 65.0, 488.6 58.5, 530.6 58.6 C546.1 62.5, 552.9 67.3, 548.8 81.7 C546.3 109.0, 545.9 142.6, 547.3 167.9 C549.4 177.1, 543.2 188.0, 535.1 183.4 C514.3 188.7, 494.4 184.3, 443.8 184.4 C434.7 184.1, 428.8 182.1, 422.6 171.0 C428.4 141.9, 428.6 113.3, 427.8 82.4 C422.8 68.7, 430.9 62.6, 442.1 64.1 C444 62, 444 62, 444 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M444.3 63.4 C460.0 62.4, 478.6 63.6, 532.4 60.8 M443.3 62.2 C466.8 62.5, 489.1 61.8, 532.0 62.0 M532 62 C543.5 62.4, 550.9 67.3, 548.4 79.0 M532.7 61.5 C543.6 60.4, 551.6 67.8, 548.3 78.6 M551.2 80.3 C548.3 111.2, 548.1 144.5, 550.2 169.6 M549.9 80.8 C550.3 100.4, 550.3 120.9, 550.1 168.3 M550 168 C549.9 180.3, 545.0 187.6, 531.4 184.7 M550.5 167.1 C550.5 181.4, 542.6 187.2, 530.8 185.4 M533.0 185.6 C508.3 186.8, 483.9 185.4, 445.8 185.4 M532.3 186.8 C512.5 185.7, 493.5 186.0, 444.5 186.4 M444 186 C431.9 186.8, 427.5 180.1, 427.0 168.4 M442.8 184.9 C430.0 184.5, 424.9 180.1, 425.4 167.6 M425.1 167.0 C427.0 136.4, 424.4 106.4, 424.3 79.5 M426.7 167.9 C424.9 140.7, 425.8 111.4, 426.3 80.4 M426 80 C424.7 68.1, 433.0 63.6, 445.0 60.9 M424.8 78.4 C426.7 66.7, 434.0 61.1, 442.9 62.4 M444 62 C444 62, 444 62, 444 62 M444 62 C444 62, 444 62, 444 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="94.0" font-size="19" fill="#0f4c8a" text-anchor="middle">Six more</text><text x="488" y="117.2" font-size="19" fill="#0f4c8a" text-anchor="middle">pairs, one</text><text x="488" y="140.3" font-size="19" fill="#0f4c8a" text-anchor="middle">commit</text><text x="488" y="163.5" font-size="19" fill="#0f4c8a" text-anchor="middle">each</text></g><g><path d="M582.3 -0.3 C611.7 0.6, 640.5 1.4, 681.6 -1.1 C687.9 -0.9, 693.2 5.7, 693.8 14.8 C691.6 16.5, 689.4 22.9, 689.3 35.8 C692.2 41.6, 685.3 47.3, 683.6 43.0 C650.2 45.3, 618.3 45.1, 576.7 47.9 C569.4 46.5, 565.6 42.5, 569.2 32.3 C567.6 28.2, 568.3 25.7, 565.1 10.5 C567.1 3.7, 570.9 3.2, 580.6 -2.5 C579.5 0, 579.5 0, 579.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M578.7 0.5 C599.6 -1.4, 620.6 0.8, 682.0 1.0 M579.1 -0.5 C607.3 0.9, 634.8 -0.4, 680.9 -0.2 M680.5 0 C689.9 -0.0, 693.1 2.3, 690.7 11.5 M680.5 -0.7 C688.9 -0.2, 692.2 4.5, 690.6 9.5 M693.5 12.3 C692.6 16.8, 693.0 23.0, 690.9 36.0 M692.7 10.7 C691.4 20.3, 691.6 29.1, 692.8 34.0 M692 34.5 C693.5 41.1, 688.8 45.8, 680.0 46.2 M692.4 35.5 C690.3 40.8, 688.5 46.4, 681.1 44.8 M680.2 46.3 C650.1 45.2, 617.2 46.7, 581.3 45.8 M680.3 46.8 C654.9 46.5, 630.7 46.1, 579.2 46.5 M579.5 46 C572.2 45.2, 569.5 40.9, 568.0 34.4 M579.2 44.9 C570.2 48.0, 567.6 42.1, 568.5 36.3 M566.3 34.5 C567.5 28.0, 569.4 20.4, 566.6 11.4 M567.5 34.9 C567.9 28.6, 567.8 23.6, 568.0 10.8 M568 11.5 C567.0 4.3, 570.1 -1.4, 578.4 0.5 M567.2 12.9 C568.5 5.7, 572.5 1.3, 581.3 -1.5 M579.5 0 C579.5 0, 579.5 0, 579.5 0 M579.5 0 C579.5 0, 579.5 0, 579.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="630" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Loot, twice</text></g><g><path d="M584.0 62.5 C622.7 63.3, 654.0 64.7, 670.7 63.2 C683.4 59.7, 691.5 65.5, 690.0 78.0 C692.4 102.0, 688.5 128.8, 689.4 170.7 C693.0 181.7, 687.9 186.6, 677.1 189.3 C656.9 185.5, 638.9 182.6, 587.5 184.7 C573.2 188.9, 567.2 178.5, 566.9 167.5 C570.6 141.0, 565.2 110.6, 567.2 82.3 C569.4 67.1, 573.3 61.0, 583.2 61.6 C586 62, 586 62, 586 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M584.2 61.5 C605.0 60.6, 619.6 63.7, 673.0 61.5 M585.9 62.6 C611.5 63.1, 638.8 63.1, 674.8 61.6 M674 62 C686.3 61.6, 693.4 69.2, 691.0 81.0 M673.3 61.2 C687.9 63.2, 690.8 69.5, 691.0 81.5 M693.7 81.3 C690.7 100.3, 691.7 116.7, 693.2 169.5 M691.7 79.3 C691.5 109.5, 691.8 139.0, 691.7 168.5 M692 168 C691.6 181.2, 686.3 187.6, 673.6 187.8 M692.3 167.3 C692.3 179.9, 684.0 185.6, 672.2 184.3 M672.5 187.0 C644.8 185.5, 615.1 186.3, 587.8 186.3 M673.3 186.7 C648.8 187.2, 624.2 186.0, 586.7 186.6 M586 186 C574.8 187.2, 569.5 181.0, 567.1 167.5 M586.7 185.0 C572.7 187.3, 568.4 179.7, 569.7 167.9 M569.1 169.0 C570.4 143.7, 569.7 122.8, 566.9 80.3 M568.1 167.1 C568.1 137.7, 567.1 107.7, 567.6 80.0 M568 80 C567.4 69.0, 573.1 61.1, 586.3 60.5 M567.5 80.8 C568.4 68.9, 573.2 61.3, 586.5 62.8 M586 62 C586 62, 586 62, 586 62 M586 62 C586 62, 586 62, 586 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="630" y="94.0" font-size="19" fill="#0f4c8a" text-anchor="middle">Dropped</text><text x="630" y="117.2" font-size="19" fill="#0f4c8a" text-anchor="middle">items move</text><text x="630" y="140.3" font-size="19" fill="#0f4c8a" text-anchor="middle">to</text><text x="630" y="163.5" font-size="19" fill="#0f4c8a" text-anchor="middle">lootDrop</text></g><g><path d="M721.6 1.2 C745.6 -0.9, 775.9 1.1, 821.7 -3.4 C832.0 3.1, 831.7 3.9, 835.0 11.1 C837.3 16.4, 831.7 22.8, 831.5 31.8 C835.8 39.4, 830.0 45.9, 825.5 48.8 C792.7 48.9, 755.9 50.2, 720.4 48.2 C714.7 44.5, 710.9 38.9, 706.6 35.7 C710.3 28.6, 712.2 25.6, 711.4 10.3 C706.9 2.1, 713.3 1.6, 721.7 1.8 C721.5 0, 721.5 0, 721.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M722.3 -1.4 C741.0 2.2, 761.6 -0.9, 822.6 1.7 M721.7 -0.0 C754.4 -0.2, 785.6 -0.7, 821.9 -0.6 M822.5 0 C829.1 -0.9, 835.6 4.3, 833.3 9.8 M821.1 -1.0 C829.1 -1.5, 835.5 2.0, 833.4 12.4 M832.4 13.3 C834.7 19.7, 832.7 26.3, 833.9 36.0 M834.5 10.9 C834.5 18.0, 835.0 24.3, 834.4 34.2 M834 34.5 C835.2 42.1, 830.1 45.8, 822.2 45.7 M834.2 35.6 C832.1 43.4, 829.9 44.9, 822.5 47.8 M823.3 47.7 C786.0 44.0, 750.9 44.1, 723.3 46.7 M823.0 46.7 C790.3 46.1, 757.9 46.1, 721.4 46.7 M721.5 46 C715.1 45.6, 711.5 41.8, 711.7 33.6 M723.1 45.1 C712.9 46.7, 711.2 41.7, 708.7 36.6 M710.3 32.8 C710.2 30.4, 710.5 23.4, 709.2 12.2 M710.7 34.1 C710.7 28.7, 710.5 22.4, 709.3 12.3 M710 11.5 C709.7 5.3, 713.8 -0.3, 723.3 0.0 M709.9 11.8 C710.3 3.8, 715.8 1.5, 720.7 -1.1 M721.5 0 C721.5 0, 721.5 0, 721.5 0 M721.5 0 C721.5 0, 721.5 0, 721.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="772" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Guard it</text></g><g><path d="M730.1 64.0 C757.4 65.4, 784.1 61.2, 817.6 60.9 C827.4 63.8, 836.8 70.5, 831.2 81.1 C831.7 112.6, 831.2 143.4, 831.5 166.7 C836.6 179.6, 825.7 185.2, 819.0 188.3 C799.5 189.0, 776.5 187.7, 731.1 185.0 C718.5 186.9, 712.5 181.7, 711.2 170.8 C706.0 133.4, 708.5 107.9, 706.7 82.1 C709.2 65.5, 715.6 59.4, 731.2 59.1 C728 62, 728 62, 728 62" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M727.7 63.3 C746.4 62.4, 764.1 60.3, 817.2 62.2 M728.6 61.3 C758.1 62.1, 788.5 62.9, 815.7 61.1 M816 62 C829.2 60.7, 832.2 67.6, 833.6 79.3 M817.5 60.8 C828.1 61.9, 834.1 67.1, 833.7 80.3 M832.6 78.6 C833.2 103.4, 835.3 127.7, 832.5 169.5 M833.5 79.6 C832.6 101.0, 833.2 121.9, 833.3 168.7 M834 168 C833.3 178.6, 827.5 187.6, 815.8 187.3 M834.0 167.4 C834.0 178.4, 829.5 184.1, 817.8 187.3 M815.5 184.8 C781.4 187.9, 750.0 187.2, 729.7 187.1 M816.0 186.7 C785.1 186.8, 753.2 186.0, 727.1 186.8 M728 186 C717.7 187.6, 711.4 178.3, 710.7 166.7 M727.0 185.1 C715.4 186.0, 711.9 179.4, 709.9 168.1 M709.4 167.3 C708.6 133.5, 709.9 100.5, 709.5 81.2 M709.4 168.1 C709.5 136.6, 710.2 104.0, 710.7 79.7 M710 80 C710.0 66.3, 716.8 62.3, 727.6 63.6 M710.2 79.7 C710.2 67.0, 716.6 61.5, 730.0 63.2 M728 62 C728 62, 728 62, 728 62 M728 62 C728 62, 728 62, 728 62" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="772" y="94.0" font-size="19" fill="#1d6b2e" text-anchor="middle">Cycle test,</text><text x="772" y="117.2" font-size="19" fill="#1d6b2e" text-anchor="middle">allowlist</text><text x="772" y="140.3" font-size="19" fill="#1d6b2e" text-anchor="middle">that only</text><text x="772" y="163.5" font-size="19" fill="#1d6b2e" text-anchor="middle">shrinks</text></g></svg>
+</figure>
+<h2 id="one-pattern-for-every-pair">One pattern for every pair<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Every two-way dependency needed a direction. One subdomain is upstream, and it must not know about the other.</p>
+<p>The upstream subdomain declares a <code>Request…</code> event of its own. The downstream one publishes it. The upstream subdomain listens to its own request, and the data it needs travels inside the event, instead of being queried.</p>
+<p>The first pair was <code>battle</code> ⇄ <code>battleUnit</code>. The battle asked battle units whether they were all defeated, and listened to them being deployed, defeated or vanishing. Now <code>battle</code> declares three requests:</p>
+<table>
+  <thead>
+      <tr>
+          <th>When</th>
+          <th><code>battleUnit</code> publishes</th>
+          <th><code>battle</code></th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>A battle unit is deployed</td>
+          <td><code>RequestJoinBattle(battleUnitId, playerId)</code></td>
+          <td>Adds it to the battle.</td>
+      </tr>
+      <tr>
+          <td>A battle unit is defeated, or vanishes</td>
+          <td><code>RequestLeaveBattle(battleUnitId)</code></td>
+          <td>Removes it from the battle.</td>
+      </tr>
+      <tr>
+          <td>&hellip;and all their battle units are defeated</td>
+          <td><code>RequestDefeatPlayer(playerId)</code></td>
+          <td>Defeats the player.</td>
+      </tr>
+  </tbody>
+</table>
+<p>The battle also records the player of each battle unit, so it decides on its own when the battle is over.</p>
+<p>Then came the other six pairs, one plan and one commit each, all in a single day.</p>
+<h3 id="where-the-request-is-published">Where the request is published<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>My first idea was a listener on the downstream fact publishing the request. I dropped it. <strong>The bus is FIFO</strong>, so that request lands behind every event already waiting. After a summon, a push or a defeat inside a CPU cast, the CPU would decide on a stale battlefield:</p>
+<blockquote>
+<p>Is that tile free?</p>
+</blockquote>
+<p>It would say yes, too early.</p>
+<p>So the aggregate records the request right after its fact: <code>BattleUnit</code> records <code>RequestOccupyTile</code> right after <code>BattleUnitDeployed</code>, and both are published together.</p>
+<h2 id="loot-twice">Loot, twice<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Once the pairs were gone, the report still showed one indirect cycle: <code>battleUnit</code> → <code>battlefield</code> → <code>lootDrop</code> → <code>battleUnit</code>.</p>
+<p>I broke it, then looked again. The battlefield only knew about loot because its tiles held the dropped items. So I moved them to <code>lootDrop</code>: a tile now only holds its terrain and its occupant. Then I inverted the direction I had just chosen: <code>lootDrop</code> now listens to battle units being defeated and moving.</p>
+<h2 id="guarding-it">Guarding it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Two architecture tests keep the graph clean. <code>SubdomainDependencyArchitectureTest</code> fails on any cycle, even an indirect one. <code>EventListenerArchitectureTest</code> keeps listeners free of business logic: they only call command use cases.</p>
+<p>Then I froze what each core subdomain depends on into an allowlist, which also fails on an allowed dependency no longer used. <strong>The list can only shrink.</strong></p>
+<h2 id="tradeoffs">Tradeoffs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>More events to follow.</strong> A fact and its request travel together, so reading a flow means following more hops.</li>
+<li><strong>The event order shifted once.</strong> After inverting <code>lootDrop</code>, a battle unit&rsquo;s move finds its loot before the battlefield&rsquo;s occupancy events. I accepted it.</li>
+</ul>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Make it visible first.</strong> A generated report showed a cycle of 9 subdomains that felt fine from inside the code.</li>
+<li><strong>Order is part of the behaviour.</strong> With a FIFO bus, where a request is published decides what the CPU sees.</li>
+<li><strong>Guard it with a test.</strong> A test that fails on any cycle, and an allowlist that only shrinks, keep the graph clean as features keep landing.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The subdomains were untangled. The views weren&rsquo;t. Next, I built a Storybook: every view of the game shown in isolation, in each of its states. And with it, a new architecture rule: a view may not import the domain.</p>
+<p>The same idea, applied to the UI: you can&rsquo;t keep clean what you can&rsquo;t see, and you can&rsquo;t keep it clean without a test that says no.</p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/game-economy/"><small>← Part 14</small>Game economy</a><a class="is-next" href="/sagas/tessavar-devlog/storybook/"><small>Part 16 →</small>Storybook</a>
+  </nav>
+  <section class="ddd4d-related">
+    <h2>Related notes</h2>
+    <ul class="ddd4d-latest"><li class="ddd4d-note-row">
+  <time datetime="2025-12-16">Dec 16</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-is-technology-independent/">Why Event Storming is technology-independent</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-11">Dec 11</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-uses-past-tense/">Why Event Storming uses past tense</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-04">Dec 4</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/history-of-event-storming/">History of Event Storming</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-02">Dec 2</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/command-syntax/">Command syntax</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-reference" href="/diataxis/reference/">Reference</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-11-27">Nov 27</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/event-syntax/">Event syntax</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-reference" href="/diataxis/reference/">Reference</a>
+
+</li>
+</ul>
+  </section>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Oct 30, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-row" href="/index.html">
+          <span class="logo-title default-animation">DDD Blog</span>
+        </a>
+        <search><form action="/search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/notes/index.html"><a class="padding default-animation" href="/notes/index.html">All notes<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-56ddd28e5c6776f76f8fbdd8face0232" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/sagas/index.html"><a class="padding default-animation" href="/sagas/index.html">Sagas<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-8bffe2d2b67c34bc2a83a459c95f0975" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/sagas/tessavar-devlog/index.html"><a class="padding default-animation" href="/sagas/tessavar-devlog/index.html">Tessavar devlog<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-4820e506059f219e91c4856bc5b332b1" class="collapsible-menu">
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-i-started-my-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-i-started-my-game/index.html">How I started my game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html"><a class="padding" href="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html">Building the CPU brain early<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html"><a class="padding" href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html">Improving the workflow to add new effects and abilities<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html"><a class="padding" href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html">Cleaning up my idea backlog<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">How to build a type-safe EventBus for KorGE<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/scrollable-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/scrollable-battlefield/index.html">Scrollable battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html">Wang auto-tiling battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html"><a class="padding" href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html">The cost of adding a “simple” feature<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html"><a class="padding" href="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html">Explore UI design with AI<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improved-game-feel/index.html"><a class="padding" href="/sagas/tessavar-devlog/improved-game-feel/index.html">Improved game feel<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/add-loot-mechanic/index.html"><a class="padding" href="/sagas/tessavar-devlog/add-loot-mechanic/index.html">Add loot mechanic<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/map-builder/index.html"><a class="padding" href="/sagas/tessavar-devlog/map-builder/index.html">Map builder<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/open-world/index.html"><a class="padding" href="/sagas/tessavar-devlog/open-world/index.html">Open world<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/game-economy/index.html"><a class="padding" href="/sagas/tessavar-devlog/game-economy/index.html">Game economy<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="active " data-nav-id="/sagas/tessavar-devlog/architecture-redesign/index.html"><a class="padding" href="/sagas/tessavar-devlog/architecture-redesign/index.html">Architecture redesign<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/storybook/index.html"><a class="padding" href="/sagas/tessavar-devlog/storybook/index.html">Storybook<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html">How to snapshot a game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html"><a class="padding" href="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html">Quests<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html"><a class="padding" href="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html">One place for the thumb<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/speaking-the-same-language/index.html"><a class="padding" href="/sagas/tessavar-devlog/speaking-the-same-language/index.html">Speaking the same language<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html"><a class="padding" href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html">Is anyone actually playing?<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html"><a class="padding" href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html">Worlds anyone can build<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/effect-combos/index.html"><a class="padding" href="/sagas/tessavar-devlog/effect-combos/index.html">Effect combos<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html"><a class="padding" href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html">From dark navy to parchment<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html"><a class="padding" href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html">Cooking bat wings at a campfire<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/topics/index.html"><a class="padding" href="/topics/index.html"><i class="fa-fw fas fa-compass"></i> Topics<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/tags/index.html"><a class="padding" href="/tags/index.html"><i class="fa-fw fas fa-tags"></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-auto" value="auto" selected>Auto</option>
+                    <option id="R-select-variant-parchment-light" value="parchment-light">Parchment Light</option>
+                    <option id="R-select-variant-parchment-dark" value="parchment-dark">Parchment Dark</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
+      </div>
+    </aside>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

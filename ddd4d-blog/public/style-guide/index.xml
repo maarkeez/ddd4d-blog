@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Style guide :: DDD4D</title>
+    <link>http://localhost:1313/style-guide/index.html</link>
+    <description>Every Markdown feature the site supports, kept as a reference while writing. This page is hidden from the menu.&#xA;Sample markdown ⬇️&#xA;Headers # h1 Heading 8-) ## h2 Heading ### h3 Heading #### h4 Heading ##### h5 Heading ###### h6 Heading Alternatively, for H1 and H2, an underline-ish style: Alt-H1 ====== Alt-H2 ------ h1 Heading 8-) h2 Heading h3 Heading h4 Heading h5 Heading h6 Heading Alternatively, for H1 and H2, an underline-ish style:</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <atom:link href="http://localhost:1313/style-guide/index.xml" rel="self" type="application/rss+xml" />
+  </channel>
+</rss>

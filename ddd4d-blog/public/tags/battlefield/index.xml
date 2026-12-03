@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Battlefield :: Tag :: DDD4D</title>
+    <link>http://localhost:1313/tags/battlefield/index.html</link>
+    <description></description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 19 Oct 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/battlefield/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Scrollable battlefield</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/scrollable-battlefield/index.html</link>
+      <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/scrollable-battlefield/index.html</guid>
+      <description>How a 10x10 map that did not fit the screen became a fixed viewport over a draggable grid, in two small iterations.</description>
+    </item>
+    <item>
+      <title>Wang auto-tiling battlefield</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html</link>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html</guid>
+      <description>How smoothing the borders between terrains with Wang tiles turned into questions of validity, occupancy and who owns a transition.</description>
+    </item>
+    <item>
+      <title>The cost of adding a “simple” feature</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html</link>
+      <pubDate>Mon, 05 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html</guid>
+      <description>How terrain that heals or damages a unit reached the battlefield, the effect system, the Wang transitions, the tests and the CPU brain.</description>
+    </item>
+    <item>
+      <title>Improved game feel</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/improved-game-feel/index.html</link>
+      <pubDate>Sun, 11 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/improved-game-feel/index.html</guid>
+      <description>How I made combat smoother and easier to follow without changing the combat mechanics, through animations, camera focus, contrast and simpler action counters.</description>
+    </item>
+    <item>
+      <title>Add loot mechanic</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/add-loot-mechanic/index.html</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/add-loot-mechanic/index.html</guid>
+      <description>Turning enemy drops into tactical decisions: loot on battlefield tiles, individual inventories, and equipment built on the existing effect system.</description>
+    </item>
+    <item>
+      <title>Map builder</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/map-builder/index.html</link>
+      <pubDate>Sat, 17 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/map-builder/index.html</guid>
+      <description>Shortening the feedback loop with a visual map builder that reuses the battlefield, stays fast on 128 x 128 maps, and imports files on every platform.</description>
+    </item>
+    <item>
+      <title>Open world</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/open-world/index.html</link>
+      <pubDate>Mon, 19 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/open-world/index.html</guid>
+      <description>From tactical battles to a living world: extending the battle architecture with exploration, wandering enemies, dynamic engagement and NPCs, without a rewrite.</description>
+    </item>
+  </channel>
+</rss>

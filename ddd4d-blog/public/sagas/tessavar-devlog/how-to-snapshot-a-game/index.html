@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Saving a game without replaying events or one giant state object: each subdomain snapshots itself, and a golden fixture pins the format.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to snapshot a game :: DDD4D">
+    <meta name="twitter:description" content="Saving a game without replaying events or one giant state object: each subdomain snapshots itself, and a golden fixture pins the format.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="How to snapshot a game :: DDD4D">
+    <meta property="og:description" content="Saving a game without replaying events or one giant state object: each subdomain snapshots itself, and a golden fixture pins the format.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-10-31T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-31T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Aggregate">
+    <meta property="article:tag" content="Event-Sourcing">
+    <meta property="article:tag" content="Clean-Architecture">
+    <meta itemprop="name" content="How to snapshot a game :: DDD4D">
+    <meta itemprop="description" content="Saving a game without replaying events or one giant state object: each subdomain snapshots itself, and a golden fixture pins the format.">
+    <meta itemprop="datePublished" content="2026-10-31T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-10-31T00:00:00+00:00">
+    <meta itemprop="wordCount" content="936">
+    <meta itemprop="keywords" content="Tessavar,Aggregate,Event-Sourcing,Clean-Architecture">
+    <title>How to snapshot a game :: DDD4D</title>
+    <link href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.md" rel="alternate" type="text/markdown" title="How to snapshot a game :: DDD4D">
+    <link href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.print.html" rel="alternate" type="text/html" title="How to snapshot a game :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-html.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/how-to-snapshot-a-game\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#progress-worth-keeping">Progress worth keeping</a></li>
+    <li><a href="#deciding-what-a-save-is">Deciding what a save is</a>
+      <ul>
+        <li><a href="#replay-the-events">Replay the events?</a></li>
+        <li><a href="#one-game-state-aggregate">One game-state aggregate?</a></li>
+        <li><a href="#each-subdomain-snapshots-itself">Each subdomain snapshots itself</a></li>
+      </ul>
+    </li>
+    <li><a href="#a-contract-pinned-by-a-test">A contract, pinned by a test</a></li>
+    <li><a href="#the-first-version-had-a-smell">The first version had a smell</a></li>
+    <li><a href="#tradeoffs">Tradeoffs</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">How to snapshot a game</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/storybook/index.html" title="Storybook (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html" title="Quests (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/aggregate/index.html">Aggregate</a></li>
+    <li><a class="term-link" href="/tags/clean-architecture/index.html">Clean-Architecture</a></li>
+    <li><a class="term-link" href="/tags/event-sourcing/index.html">Event-Sourcing</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 17</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-10-31">31 October 2026</time>
+</div>
+
+<h1 id="how-to-snapshot-a-game">How to snapshot a game</h1>
+
+<p>I walk the knight&rsquo;s party across the map. I recruit the elder, buy a health potion, win two battles. Then I close the window.</p>
+<p>All of it, gone. Play new game starts again from the deployment in the resources.</p>
+<blockquote>
+<p>Where does a game actually live?</p>
+</blockquote>
+<p>In memory, spread across a dozen subdomains. To save it, I had to decide who writes it down.</p>
+<p><strong>Whoever owns the state owns its snapshot. And a save is a contract with the future.</strong></p>
+<h2 id="progress-worth-keeping">Progress worth keeping<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p><a href="/sagas/tessavar-devlog/open-world/index.html">The open world</a> and <a href="/sagas/tessavar-devlog/game-economy/index.html">the economy</a> gave the player progress worth keeping: recruits, items, gold, defeated enemies waiting to respawn.</p>
+<p>And <a href="/sagas/tessavar-devlog/architecture-redesign/index.html">the architecture redesign</a> had just untangled the subdomains. Each one owned its own state, and nothing else. That turned out to matter.</p>
+<p>I kept the scope tight:</p>
+<ul>
+<li><strong>Only while exploring.</strong> A new Start button opens a pause screen, and only shows while exploring. So the battle and the CPU battle brain hold no state to save.</li>
+<li><strong>Manual, 3 slots.</strong> No autosave after each battle: I didn&rsquo;t want it. Three fixed slots, each showing the date, the leader and the party size.</li>
+<li><strong>No migrations.</strong> A save of another version is &ldquo;Incompatible&rdquo;: it can be deleted, not loaded.</li>
+</ul>
+<h2 id="deciding-what-a-save-is">Deciding what a save is<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 727 221" width="727" height="221" role="img" aria-labelledby="three-ways-to-save-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="three-ways-to-save-title">Two grey ideas with red notes: replaying events, where any balance tweak breaks every save, and one object, a GameState class tied to every subdomain. Then the orange approach, each subdomain snapshots itself: 7 subdomains write their own JSON, and save puts them under their keys. Last, pin it: a version, pinned by a golden fixture.</title><g><path d="M8.8 1.9 C40.7 -1.8, 72.4 2.3, 112.6 -1.1 C120.5 0.6, 122.0 4.3, 121.3 12.2 C126.0 14.6, 120.7 25.2, 121.0 34.1 C126.2 41.3, 122.8 44.6, 115.7 45.9 C80.6 48.2, 50.0 43.4, 10.5 47.0 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.7 -1.1 C33.3 0.7, 52.0 0.4, 111.1 -1.1 M11.0 -0.1 C46.0 0.6, 82.6 0.6, 112.4 -0.7 M112.5 0 C119.4 -1.1, 123.8 3.6, 124.4 12.9 M113.1 0.5 C122.1 -0.4, 124.4 3.6, 124.5 13.3 M124.0 13.0 C124.4 20.1, 124.9 25.9, 123.7 36.2 M123.4 11.6 C123.3 18.1, 124.4 23.2, 124.3 35.2 M124 34.5 C122.9 41.9, 119.4 45.9, 111.4 47.8 M125.0 35.0 C123.1 41.1, 118.1 46.9, 110.6 44.1 M112.6 45.6 C76.5 47.1, 37.5 45.7, 13.3 47.0 M111.7 46.8 C88.4 45.7, 63.3 46.0, 12.3 45.8 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="26.8" font-size="15" fill="#495057" text-anchor="middle">Replay events?</text></g><g transform="rotate(-2 62 124)"><path d="M17.4 64.7 C52.0 64.7, 79.6 62.6, 108.5 63.1 C116.0 61.2, 127.1 71.0, 124.3 82.3 C121.9 112.2, 121.6 148.6, 121.1 169.0 C127.0 181.5, 118.6 183.9, 109.2 185.4 C87.2 188.4, 70.4 187.8, 21.3 183.8 C8.9 188.1, 3.0 182.5, -1.1 171.1 C-1.0 143.6, -3.2 118.7, 0.1 82.8 C1.3 65.0, 4.1 59.0, 17.9 62.3 C18 62, 18 62, 18 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 63.5 C35.1 60.9, 54.6 61.7, 105.7 63.0 M17.8 61.2 C51.1 61.2, 83.0 62.5, 106.3 61.1 M106 62 C119.5 60.5, 124.0 66.9, 124.7 78.8 M105.9 62.3 C117.0 63.0, 123.0 68.6, 124.9 81.2 M124.2 78.4 C123.1 101.4, 124.2 122.4, 122.4 169.6 M124.2 80.2 C124.2 99.8, 123.6 118.1, 123.2 167.9 M124 168 C124.5 178.4, 116.9 187.7, 105.0 185.7 M124.9 166.8 C125.0 180.2, 117.7 186.1, 105.9 187.7 M104.9 186.3 C72.0 185.6, 36.9 187.1, 19.8 187.4 M106.5 186.8 C82.2 186.5, 56.5 186.1, 18.0 185.9 M18 186 C7.7 185.9, 1.6 178.3, 1.3 166.4 M16.6 184.7 C6.8 187.1, -0.1 180.7, -1.1 167.0 M-1.2 166.8 C-0.2 142.8, 0.4 115.8, 0.7 81.5 M0.2 167.6 C-0.2 143.0, -0.7 118.8, -0.1 79.4 M0 80 C0.9 66.2, 7.3 61.3, 16.9 61.9 M1.0 80.7 C1.1 66.5, 5.3 60.7, 18.0 61.6 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="94.0" font-size="19" fill="#a51d1d" text-anchor="middle">Any balance</text><text x="62" y="117.2" font-size="19" fill="#a51d1d" text-anchor="middle">tweak</text><text x="62" y="140.3" font-size="19" fill="#a51d1d" text-anchor="middle">breaks</text><text x="62" y="163.5" font-size="19" fill="#a51d1d" text-anchor="middle">every save</text></g><g><path d="M154.9 -3.4 C174.7 0.1, 200.9 -1.4, 252.6 -3.4 C264.6 -2.2, 267.4 2.5, 269.3 8.5 C265.0 19.0, 262.9 27.5, 263.1 36.9 C263.0 39.2, 260.7 43.2, 257.7 44.9 C223.2 45.0, 194.4 48.5, 154.2 47.3 C143.6 43.7, 139.8 42.9, 138.6 32.5 C139.3 22.7, 144.6 16.8, 144.2 10.8 C138.8 6.9, 144.1 -0.4, 156.3 2.4 C153.5 0, 153.5 0, 153.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M153.2 0.6 C174.7 -1.2, 193.0 0.5, 255.3 -0.4 M153.6 0.3 C193.1 -0.5, 233.4 0.3, 255.2 0.7 M254.5 0 C262.3 1.6, 266.2 5.5, 267.0 11.2 M253.7 0.1 C262.3 -1.7, 267.7 5.2, 267.3 12.0 M266.5 10.4 C266.6 19.4, 264.7 29.2, 266.6 36.1 M265.2 11.9 C266.4 20.3, 266.0 29.4, 265.9 33.6 M266 34.5 C264.6 42.8, 260.7 45.9, 253.6 47.3 M266.8 35.2 C264.8 43.7, 263.7 45.3, 256.2 47.1 M255.7 47.0 C232.6 45.9, 211.5 46.7, 155.3 44.2 M254.5 46.8 C223.8 45.4, 192.2 46.0, 152.7 46.0 M153.5 46 C144.4 44.3, 143.6 42.7, 142.3 36.1 M153.0 44.7 C146.9 46.4, 142.7 42.7, 142.1 35.7 M143.6 34.2 C140.4 27.8, 142.1 23.8, 143.0 9.8 M142.8 34.6 C142.4 25.5, 142.7 16.6, 141.6 11.6 M142 11.5 C143.3 2.5, 144.4 -0.2, 153.8 1.5 M143.4 11.7 C143.0 5.5, 147.9 0.9, 152.2 1.8 M153.5 0 C153.5 0, 153.5 0, 153.5 0 M153.5 0 C153.5 0, 153.5 0, 153.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="27.8" font-size="19" fill="#495057" text-anchor="middle">One object?</text></g><g transform="rotate(2 204 124)"><path d="M156.6 59.4 C186.8 63.0, 216.5 62.0, 248.6 60.9 C260.1 65.2, 265.6 69.2, 265.5 78.6 C268.0 105.2, 264.3 128.0, 263.2 165.1 C263.8 179.3, 263.3 189.3, 251.2 184.4 C229.8 185.2, 208.0 186.1, 158.1 184.1 C147.4 186.1, 141.5 178.9, 143.2 167.6 C144.2 142.7, 143.2 116.0, 139.5 82.6 C141.1 70.3, 146.5 64.2, 159.0 59.8 C160 62, 160 62, 160 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.7 61.7 C176.5 64.2, 195.6 63.4, 246.3 63.7 M160.5 61.7 C178.2 61.8, 197.5 62.0, 247.3 62.5 M248 62 C258.7 63.2, 266.5 68.9, 267.4 80.7 M246.5 61.9 C261.4 61.7, 266.3 66.1, 267.6 79.9 M266.7 79.4 C263.9 104.5, 266.2 133.4, 265.3 169.6 M266.0 80.5 C265.3 108.9, 266.8 138.0, 266.6 168.1 M266 168 C266.2 179.3, 261.7 187.7, 247.2 185.2 M266.7 167.0 C266.8 178.8, 259.2 184.6, 247.3 186.5 M247.9 187.7 C226.1 184.4, 207.0 184.4, 161.8 184.6 M247.5 186.8 C218.4 186.1, 187.3 186.0, 160.2 186.2 M160 186 C147.0 186.3, 143.6 179.2, 141.3 169.2 M160.5 184.8 C149.5 185.8, 143.5 180.4, 143.2 167.3 M142.8 168.7 C143.2 150.2, 142.2 128.7, 143.3 78.7 M141.5 168.6 C143.0 141.9, 142.3 115.1, 141.2 80.8 M142 80 C143.6 67.1, 147.4 62.4, 161.8 61.4 M143.7 79.6 C142.9 68.7, 148.6 60.9, 161.5 62.0 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="94.0" font-size="19" fill="#a51d1d" text-anchor="middle">One class</text><text x="204" y="117.2" font-size="19" fill="#a51d1d" text-anchor="middle">tied to</text><text x="204" y="140.3" font-size="19" fill="#a51d1d" text-anchor="middle">every</text><text x="204" y="163.5" font-size="19" fill="#a51d1d" text-anchor="middle">subdomain</text></g><g><path d="M294.4 -1.5 C388.0 -0.7, 475.7 -1.0, 541.0 1.0 C543.9 1.8, 547.9 0.7, 552.5 11.6 C552.7 18.9, 547.2 20.6, 547.2 33.0 C548.6 43.8, 547.4 48.6, 541.6 43.9 C462.9 49.1, 384.9 47.7, 297.5 47.4 C288.9 48.5, 285.1 39.3, 282.9 35.8 C282.0 27.8, 281.7 25.9, 283.7 10.6 C285.3 5.3, 286.5 -2.0, 297.5 -0.0 C295.5 0, 295.5 0, 295.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M296.6 -1.0 C344.5 0.2, 394.1 0.3, 538.0 0.2 M296.1 0.7 C353.2 -0.6, 410.4 -0.8, 538.2 0.2 M538.5 0 C547.1 0.8, 550.7 3.9, 551.7 13.2 M539.9 -0.3 C544.5 1.1, 548.9 2.8, 552.0 10.8 M551.0 11.4 C550.4 17.6, 549.6 23.3, 551.6 36.1 M550.8 12.2 C550.1 18.0, 550.0 24.7, 549.5 33.8 M550 34.5 C548.3 43.8, 547.5 45.8, 537.8 46.8 M550.6 35.3 C548.6 42.2, 547.1 47.9, 539.6 46.0 M537.4 45.1 C474.0 48.9, 413.3 48.4, 297.0 45.2 M539.1 46.6 C445.4 46.8, 353.3 46.1, 295.0 46.2 M295.5 46 C287.3 44.8, 285.6 43.6, 282.4 35.3 M296.9 44.8 C289.6 45.1, 282.1 42.4, 282.2 36.0 M283.9 36.2 C283.2 25.6, 283.2 17.5, 285.6 10.6 M284.1 33.9 C283.4 30.2, 283.6 24.7, 284.7 11.2 M284 11.5 C282.3 3.4, 288.0 1.0, 295.1 1.0 M282.5 10.5 C284.8 3.5, 287.1 1.1, 295.7 -1.9 M295.5 0 C295.5 0, 295.5 0, 295.5 0 M295.5 0 C295.5 0, 295.5 0, 295.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="417" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Each snapshots itself</text></g><g><path d="M302.7 60.9 C321.5 65.0, 346.6 58.5, 388.6 58.6 C404.1 62.5, 410.9 67.3, 406.8 81.7 C404.3 109.0, 403.9 142.6, 405.3 167.9 C407.4 177.1, 401.2 188.0, 393.1 183.4 C372.3 188.7, 352.4 184.3, 301.8 184.4 C292.7 184.1, 286.8 182.1, 280.6 171.0 C286.4 141.9, 286.6 113.3, 285.8 82.4 C280.8 68.7, 288.9 62.6, 300.1 64.1 C302 62, 302 62, 302 62" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M302.3 63.4 C318.0 62.4, 336.6 63.6, 390.4 60.8 M301.3 62.2 C324.8 62.5, 347.1 61.8, 390.0 62.0 M390 62 C401.5 62.4, 408.9 67.3, 406.4 79.0 M390.7 61.5 C401.6 60.4, 409.6 67.8, 406.3 78.6 M409.2 80.3 C406.3 111.2, 406.1 144.5, 408.2 169.6 M407.9 80.8 C408.3 100.4, 408.3 120.9, 408.1 168.3 M408 168 C407.9 180.3, 403.0 187.6, 389.4 184.7 M408.5 167.1 C408.5 181.4, 400.6 187.2, 388.8 185.4 M391.0 185.6 C366.3 186.8, 341.9 185.4, 303.8 185.4 M390.3 186.8 C370.5 185.7, 351.5 186.0, 302.5 186.4 M302 186 C289.9 186.8, 285.5 180.1, 285.0 168.4 M300.8 184.9 C288.0 184.5, 282.9 180.1, 283.4 167.6 M283.1 167.0 C285.0 136.4, 282.4 106.4, 282.3 79.5 M284.7 167.9 C282.9 140.7, 283.8 111.4, 284.3 80.4 M284 80 C282.7 68.1, 291.0 63.6, 303.0 60.9 M282.8 78.4 C284.7 66.7, 292.0 61.1, 300.9 62.4 M302 62 C302 62, 302 62, 302 62 M302 62 C302 62, 302 62, 302 62" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="94.0" font-size="19" fill="#1d6b2e" text-anchor="middle">7</text><text x="346" y="117.2" font-size="19" fill="#1d6b2e" text-anchor="middle">subdomains,</text><text x="346" y="140.3" font-size="19" fill="#1d6b2e" text-anchor="middle">their own</text><text x="346" y="163.5" font-size="19" fill="#1d6b2e" text-anchor="middle">JSON</text></g><g><path d="M446.8 61.7 C472.1 62.7, 496.9 63.5, 533.1 60.9 C543.7 61.1, 551.2 69.8, 551.8 83.3 C549.9 105.5, 547.7 132.3, 547.3 169.3 C550.2 179.4, 541.1 187.3, 535.1 183.0 C505.8 185.2, 478.1 185.0, 441.2 187.9 C429.6 186.5, 423.6 180.3, 427.2 165.8 C426.6 146.9, 427.4 129.6, 423.1 79.0 C425.1 67.9, 431.1 65.2, 445.1 59.5 C444 62, 444 62, 444 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M443.2 62.5 C461.5 60.7, 479.9 62.9, 533.5 63.0 M443.6 61.5 C468.2 62.8, 492.1 61.6, 532.4 61.8 M532 62 C545.7 62.0, 551.1 66.5, 548.7 80.0 M532.0 61.3 C544.7 61.8, 550.2 68.7, 548.6 78.0 M551.5 80.8 C550.3 104.0, 550.7 128.8, 548.9 169.5 M550.7 79.2 C549.8 113.8, 549.9 147.5, 550.8 167.5 M550 168 C551.5 179.0, 544.6 185.8, 531.5 186.2 M550.4 169.0 C548.3 178.6, 544.4 186.4, 532.6 184.8 M531.7 186.3 C505.5 185.3, 476.7 186.8, 445.8 185.8 M531.8 186.8 C509.6 186.4, 488.7 186.0, 443.7 186.5 M444 186 C432.4 185.2, 427.5 178.7, 426.0 167.9 M443.7 184.9 C430.4 188.0, 425.6 179.9, 426.5 169.8 M424.3 168.0 C425.1 141.8, 427.0 114.6, 424.6 79.9 M425.5 168.4 C425.5 147.1, 425.5 127.2, 426.0 79.3 M426 80 C425.0 68.5, 430.3 60.6, 442.9 62.5 M425.2 81.4 C426.5 69.9, 432.6 63.3, 445.8 60.5 M444 62 C444 62, 444 62, 444 62 M444 62 C444 62, 444 62, 444 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="105.6" font-size="19" fill="#0f4c8a" text-anchor="middle">save puts</text><text x="488" y="128.8" font-size="19" fill="#0f4c8a" text-anchor="middle">them under</text><text x="488" y="151.9" font-size="19" fill="#0f4c8a" text-anchor="middle">their keys</text></g><g><path d="M577.5 0.5 C621.1 1.5, 657.4 2.9, 677.2 1.2 C685.5 -2.3, 691.5 1.4, 690.0 9.5 C693.1 16.5, 689.2 26.2, 689.4 37.2 C693.0 43.9, 690.0 46.6, 683.6 49.3 C660.6 45.4, 639.7 42.5, 581.0 44.7 C571.0 48.9, 567.2 40.7, 566.9 34.0 C570.9 29.5, 565.5 21.1, 567.2 13.8 C569.4 2.9, 571.1 -1.0, 576.7 -0.4 C579.5 0, 579.5 0, 579.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M577.7 -0.5 C601.1 -1.4, 618.3 1.7, 679.5 -0.5 M579.4 0.6 C608.9 1.2, 640.1 1.2, 681.3 -0.4 M680.5 0 C688.5 -0.4, 693.4 5.1, 691.0 12.5 M679.8 -0.8 C690.1 1.2, 690.8 5.3, 691.0 13.0 M693.7 12.8 C690.8 17.7, 691.8 20.0, 693.2 36.0 M691.7 10.8 C691.8 19.1, 692.1 26.7, 691.7 35.0 M692 34.5 C691.6 43.4, 688.4 47.6, 680.1 47.8 M692.3 33.8 C692.3 42.1, 686.2 45.6, 678.7 44.3 M679.0 47.0 C647.0 45.5, 613.1 46.3, 581.3 46.3 M679.8 46.7 C651.6 47.2, 623.3 46.1, 580.2 46.6 M579.5 46 C572.6 47.2, 569.5 43.2, 567.1 34.0 M580.2 45.0 C570.6 47.3, 568.4 41.9, 569.7 34.4 M569.1 35.5 C569.9 27.4, 569.2 23.7, 566.9 11.8 M568.1 33.6 C568.3 26.3, 567.3 18.4, 567.6 11.5 M568 11.5 C567.4 4.8, 570.9 -0.9, 579.8 -1.5 M567.5 12.3 C568.4 4.8, 571.1 -0.7, 580.0 0.8 M579.5 0 C579.5 0, 579.5 0, 579.5 0 M579.5 0 C579.5 0, 579.5 0, 579.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="630" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Pin it</text></g><g><path d="M586.1 63.2 C606.9 61.0, 633.8 63.0, 673.2 58.6 C687.8 65.1, 689.7 68.0, 693.0 79.6 C696.0 98.5, 690.3 118.5, 689.5 165.3 C693.8 177.2, 685.8 185.9, 677.0 188.8 C648.4 188.7, 615.7 190.0, 584.9 188.2 C574.8 184.5, 568.9 176.7, 564.6 169.2 C568.8 146.0, 570.7 126.9, 569.4 78.8 C564.9 66.3, 573.5 63.6, 586.2 63.8 C586 62, 586 62, 586 62" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M586.8 60.6 C602.9 64.1, 620.9 61.0, 674.1 63.7 M586.2 62.0 C614.7 61.8, 641.7 61.3, 673.4 61.4 M674 62 C685.0 61.1, 693.6 68.4, 691.3 78.3 M672.6 61.0 C684.9 60.5, 693.5 66.2, 691.4 80.9 M690.4 81.8 C692.7 110.7, 690.7 139.8, 691.9 169.5 M692.5 79.4 C692.7 105.3, 693.2 130.4, 692.4 167.7 M692 168 C693.2 179.9, 685.9 185.8, 673.7 185.7 M692.2 169.1 C690.1 181.2, 685.8 184.9, 674.0 187.8 M674.8 187.7 C642.1 184.1, 611.6 184.2, 587.8 186.7 M674.5 186.7 C645.9 186.1, 617.7 186.0, 585.9 186.7 M586 186 C575.2 185.6, 569.5 179.6, 569.7 167.1 M587.6 185.1 C573.1 186.7, 569.2 179.6, 566.7 170.1 M568.3 166.3 C568.5 149.2, 568.8 127.5, 567.2 80.7 M568.7 167.6 C568.7 146.0, 568.6 123.4, 567.3 80.8 M568 80 C567.7 69.4, 573.9 61.7, 587.8 62.0 M567.9 80.3 C568.3 68.0, 576.0 63.5, 585.2 60.9 M586 62 C586 62, 586 62, 586 62 M586 62 C586 62, 586 62, 586 62" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="630" y="105.6" font-size="19" fill="#1d6b2e" text-anchor="middle">A version,</text><text x="630" y="128.8" font-size="19" fill="#1d6b2e" text-anchor="middle">pinned by a</text><text x="630" y="151.9" font-size="19" fill="#1d6b2e" text-anchor="middle">fixture</text></g></svg>
+</figure>
+<h3 id="replay-the-events">Replay the events?<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The game already runs on <a href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">an event bus</a>. Every deployment, move, cast and purchase is an event. The tempting idea: record them, and replay them on load.</p>
+<p>I dropped it. A replay only works if the rules are exactly the same. Change one ability&rsquo;s damage in a TOML file, and every replayed battle goes differently. Every save breaks on any balance tweak. And the file grows with playtime.</p>
+<p><strong>Events describe how you got here. A save only needs where you are.</strong></p>
+<h3 id="one-game-state-aggregate">One game-state aggregate?<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The opposite idea: one big <code>GameState</code> object that knows every subdomain, and serialises itself.</p>
+<p>I dropped that too. One class tied to every subdomain, right after I spent a whole part cutting those ties.</p>
+<h3 id="each-subdomain-snapshots-itself">Each subdomain snapshots itself<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>So the final approach: a small <code>Snapshottable</code> port in <code>shared.domain</code>.</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span><span class="lnt">2
+</span><span class="lnt">3
+</span><span class="lnt">4
+</span><span class="lnt">5
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-kotlin" data-lang="kotlin"><span class="line"><span class="cl"><span class="k">interface</span> <span class="nc">Snapshottable</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="k">val</span> <span class="py">key</span><span class="p">:</span> <span class="n">String</span>
+</span></span><span class="line"><span class="cl">    <span class="k">fun</span> <span class="nf">snapshot</span><span class="p">():</span> <span class="n">String</span>
+</span></span><span class="line"><span class="cl">    <span class="k">fun</span> <span class="nf">restore</span><span class="p">(</span><span class="n">snapshot</span><span class="p">:</span> <span class="n">String</span><span class="p">)</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p>Each of the 7 subdomains holding runtime state implements it, and writes its own JSON. The <code>save</code> subdomain just puts them under their keys:</p>
+<div class="highlight actionbar-wrapper" dir="auto"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code><span class="lnt">1
+</span></code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">battleUnit · battlefield · npc · lootDrop · inventory · party · cpuWanderBrain</span></span></code></pre></td></tr></table>
+</div>
+</div>
+<p><code>save</code> never knows what&rsquo;s inside. It depends on no other subdomain.</p>
+<p>Only runtime state is saved. Terrains, abilities, units and the map are read from TOML again. On load, the scene runs the first 10 setup steps, terrains to buildings, then restores the snapshots in order, silently, with no creation events. Replaying those would create empty inventories and new wander brains.</p>
+<p>Then one <code>GameRestored</code> event, and every presenter redraws the whole state.</p>
+<h2 id="a-contract-pinned-by-a-test">A contract, pinned by a test<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Every save holds a <code>SAVE_VERSION</code>. And a golden fixture guards it: <code>SaveFixtureTest</code> plays a game with nothing random, and checks it is still saved exactly as <code>v&lt;SAVE_VERSION&gt;.json</code>. Loading it must put the knight back on its tile, with its health potion and 40 gold. And the older <code>v0.json</code> must be refused.</p>
+<p>It paid off quickly. When the abilities cap moved onto the battle unit, its snapshot changed shape, the fixture failed, and <code>SAVE_VERSION</code> became 2. CI caught it, not a player&rsquo;s save.</p>
+<h2 id="the-first-version-had-a-smell">The first version had a smell<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>It worked. But each <code>Snapshottable</code> was doing too much. It read its repository, checked that every id still existed in the other subdomains, wiped the aggregates and recreated them. That&rsquo;s business logic, sitting in an adapter.</p>
+<p>So in a second phase, each saved subdomain got a <code>Search…Snapshot</code> query and a <code>Restore…</code> command. The <code>Snapshottable</code> only maps them to JSON. Two architecture tests lock <code>save</code> in both directions: it depends only on <code>shared</code>, and only <code>screen</code> imports it. A third one lets only the use cases call a repository.</p>
+<p>One more idea came up there: let each repository register itself for saving through the event bus. I dropped it. The bus is FIFO and its handlers return <code>Unit</code>, so it can&rsquo;t hand back a snapshot. And the restore order would be whatever order they subscribed in.</p>
+<p>The saved JSON didn&rsquo;t change. The fixture proved it.</p>
+<h2 id="tradeoffs">Tradeoffs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>No migrations.</strong> Any change to a snapshot&rsquo;s shape makes every older save incompatible. Fine now. Not after a release.</li>
+<li><strong>Random rolls aren&rsquo;t saved.</strong> Reloading rolls anew, so retrying a fight until it goes your way works.</li>
+</ul>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Whoever owns it, snapshots it.</strong> Each subdomain writes its own JSON, so <code>save</code> never knows the shapes and depends on nothing.</li>
+<li><strong>A save is a contract.</strong> Version it, and pin it with a golden fixture, so a shape change fails CI instead of a player&rsquo;s save.</li>
+<li><strong>Adapters map, use cases decide.</strong> Checking ids and wiping aggregates is business logic, even inside a save adapter.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Right now, a save survives only until the next shape change. That&rsquo;s fine while I&rsquo;m the only player. It won&rsquo;t be once anyone else plays. Next is keeping saves alive: migrations, so an older version is upgraded instead of refused.</p>
+<p>A contract you can never change isn&rsquo;t a contract. It&rsquo;s a trap.</p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/storybook/"><small>← Part 16</small>Storybook</a><a class="is-next" href="/sagas/tessavar-devlog/quests-rules-then-one-then-many/"><small>Part 18 →</small>Quests</a>
+  </nav>
+  <section class="ddd4d-related">
+    <h2>Related notes</h2>
+    <ul class="ddd4d-latest"><li class="ddd4d-note-row">
+  <time datetime="2025-12-04">Dec 4</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/history-of-event-storming/">History of Event Storming</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-16">Dec 16</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-is-technology-independent/">Why Event Storming is technology-independent</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-11">Dec 11</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-uses-past-tense/">Why Event Storming uses past tense</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-09">Dec 9</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/relationship-between-event-storming-ddd-and-cqrs/">Relationship between Event Storming, DDD and CQRS</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-11-13">Nov 13</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/how-to-facilitate-an-event-storming-session/">How to facilitate an Event Storming session</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-how-to" href="/diataxis/how-to/">How-to guide</a>
+
+</li>
+</ul>
+  </section>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Oct 31, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-row" href="/index.html">
+          <span class="logo-title default-animation">DDD Blog</span>
+        </a>
+        <search><form action="/search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/notes/index.html"><a class="padding default-animation" href="/notes/index.html">All notes<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-56ddd28e5c6776f76f8fbdd8face0232" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/sagas/index.html"><a class="padding default-animation" href="/sagas/index.html">Sagas<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-8bffe2d2b67c34bc2a83a459c95f0975" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/sagas/tessavar-devlog/index.html"><a class="padding default-animation" href="/sagas/tessavar-devlog/index.html">Tessavar devlog<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-4820e506059f219e91c4856bc5b332b1" class="collapsible-menu">
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-i-started-my-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-i-started-my-game/index.html">How I started my game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html"><a class="padding" href="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html">Building the CPU brain early<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html"><a class="padding" href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html">Improving the workflow to add new effects and abilities<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html"><a class="padding" href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html">Cleaning up my idea backlog<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">How to build a type-safe EventBus for KorGE<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/scrollable-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/scrollable-battlefield/index.html">Scrollable battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html">Wang auto-tiling battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html"><a class="padding" href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html">The cost of adding a “simple” feature<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html"><a class="padding" href="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html">Explore UI design with AI<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improved-game-feel/index.html"><a class="padding" href="/sagas/tessavar-devlog/improved-game-feel/index.html">Improved game feel<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/add-loot-mechanic/index.html"><a class="padding" href="/sagas/tessavar-devlog/add-loot-mechanic/index.html">Add loot mechanic<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/map-builder/index.html"><a class="padding" href="/sagas/tessavar-devlog/map-builder/index.html">Map builder<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/open-world/index.html"><a class="padding" href="/sagas/tessavar-devlog/open-world/index.html">Open world<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/game-economy/index.html"><a class="padding" href="/sagas/tessavar-devlog/game-economy/index.html">Game economy<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/architecture-redesign/index.html"><a class="padding" href="/sagas/tessavar-devlog/architecture-redesign/index.html">Architecture redesign<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/storybook/index.html"><a class="padding" href="/sagas/tessavar-devlog/storybook/index.html">Storybook<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="active " data-nav-id="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html">How to snapshot a game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html"><a class="padding" href="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html">Quests<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html"><a class="padding" href="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html">One place for the thumb<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/speaking-the-same-language/index.html"><a class="padding" href="/sagas/tessavar-devlog/speaking-the-same-language/index.html">Speaking the same language<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html"><a class="padding" href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html">Is anyone actually playing?<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html"><a class="padding" href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html">Worlds anyone can build<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/effect-combos/index.html"><a class="padding" href="/sagas/tessavar-devlog/effect-combos/index.html">Effect combos<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html"><a class="padding" href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html">From dark navy to parchment<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html"><a class="padding" href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html">Cooking bat wings at a campfire<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/topics/index.html"><a class="padding" href="/topics/index.html"><i class="fa-fw fas fa-compass"></i> Topics<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/tags/index.html"><a class="padding" href="/tags/index.html"><i class="fa-fw fas fa-tags"></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-auto" value="auto" selected>Auto</option>
+                    <option id="R-select-variant-parchment-light" value="parchment-light">Parchment Light</option>
+                    <option id="R-select-variant-parchment-dark" value="parchment-dark">Parchment Dark</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
+      </div>
+    </aside>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

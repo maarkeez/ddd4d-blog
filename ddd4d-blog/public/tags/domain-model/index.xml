@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Domain-Model :: Tag :: DDD4D</title>
+    <link>http://localhost:1313/tags/domain-model/index.html</link>
+    <description></description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/domain-model/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Improving the workflow to add new effects and abilities</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html</link>
+      <pubDate>Tue, 15 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html</guid>
+      <description>How a painful venom ability made me question the domain model underneath it, and how naming effect application made Summon Unit easy to add.</description>
+    </item>
+    <item>
+      <title>Wang auto-tiling battlefield</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html</link>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html</guid>
+      <description>How smoothing the borders between terrains with Wang tiles turned into questions of validity, occupancy and who owns a transition.</description>
+    </item>
+    <item>
+      <title>Add loot mechanic</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/add-loot-mechanic/index.html</link>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/add-loot-mechanic/index.html</guid>
+      <description>Turning enemy drops into tactical decisions: loot on battlefield tiles, individual inventories, and equipment built on the existing effect system.</description>
+    </item>
+    <item>
+      <title>Game economy</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/game-economy/index.html</link>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/game-economy/index.html</guid>
+      <description>Gold, one slice at a time: a price, a merchant, buying and selling, and something worth buying, each shipped on its own.</description>
+    </item>
+    <item>
+      <title>Quests</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html</link>
+      <pubDate>Tue, 03 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html</guid>
+      <description>Rules, then one, then many: quests built in three slices, from a system with no view to a journal of side quests.</description>
+    </item>
+    <item>
+      <title>Effect combos</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/effect-combos/index.html</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/effect-combos/index.html</guid>
+      <description>Effects you can chain and read: two small outcomes that make effects interact, and the icons, counts and turns left that let the player see why.</description>
+    </item>
+    <item>
+      <title>Cooking bat wings at a campfire</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html</guid>
+      <description>Turning loot into dinner: a recipe subdomain the inventory never hears of, one generic request to change an inventory, and three ways in judged on video.</description>
+    </item>
+  </channel>
+</rss>

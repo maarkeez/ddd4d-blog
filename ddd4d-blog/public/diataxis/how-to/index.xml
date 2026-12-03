@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>How-to guide :: diataxis :: DDD4D</title>
+    <link>http://localhost:1313/diataxis/how-to/index.html</link>
+    <description>Steps to reach a specific goal when you already know the basics.</description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 18 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/diataxis/how-to/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to resolve common problems in an Event Storming session</title>
+      <link>http://localhost:1313/notes/how-to-resolve-common-problems-in-an-event-storming-session/index.html</link>
+      <pubDate>Tue, 18 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/notes/how-to-resolve-common-problems-in-an-event-storming-session/index.html</guid>
+      <description>Get an Event Storming workshop back on track when time runs short, the board grows too large, or the room stops agreeing.</description>
+    </item>
+    <item>
+      <title>How to facilitate an Event Storming session</title>
+      <link>http://localhost:1313/notes/how-to-facilitate-an-event-storming-session/index.html</link>
+      <pubDate>Thu, 13 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/notes/how-to-facilitate-an-event-storming-session/index.html</guid>
+      <description>Prepare and run an Event Storming workshop, from an empty wall to a timeline, its open questions and candidate boundaries.</description>
+    </item>
+  </channel>
+</rss>

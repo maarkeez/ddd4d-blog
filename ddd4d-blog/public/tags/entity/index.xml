@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Entity :: Tag :: DDD4D</title>
+    <link>http://localhost:1313/tags/entity/index.html</link>
+    <description></description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 27 Nov 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/entity/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Event syntax</title>
+      <link>http://localhost:1313/notes/event-syntax/index.html</link>
+      <pubDate>Thu, 27 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/notes/event-syntax/index.html</guid>
+      <description>How to name an event in Event Storming: the format, examples from the book tracking domain, and names to avoid.</description>
+    </item>
+    <item>
+      <title>Color legend</title>
+      <link>http://localhost:1313/notes/color-legend/index.html</link>
+      <pubDate>Tue, 25 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/notes/color-legend/index.html</guid>
+      <description>Which sticky note color stands for which Event Storming element, and where each note goes on the board.</description>
+    </item>
+    <item>
+      <title>Actor definitions</title>
+      <link>http://localhost:1313/notes/actor-definitions/index.html</link>
+      <pubDate>Thu, 20 Nov 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/notes/actor-definitions/index.html</guid>
+      <description>What an actor is in Event Storming, how to draw one, and how it differs from an entity with the same name.</description>
+    </item>
+  </channel>
+</rss>

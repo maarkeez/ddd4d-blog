@@ -1,0 +1,3 @@
+# All notes
+
+{{< note-list >}}

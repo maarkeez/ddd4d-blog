@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="How a todo list of 30 to 40 mixed ideas started pulling me off course, and how separate queues, the current milestone and temporal notes keep me focused.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Cleaning up my idea backlog :: DDD4D">
+    <meta name="twitter:description" content="How a todo list of 30 to 40 mixed ideas started pulling me off course, and how separate queues, the current milestone and temporal notes keep me focused.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Cleaning up my idea backlog :: DDD4D">
+    <meta property="og:description" content="How a todo list of 30 to 40 mixed ideas started pulling me off course, and how separate queues, the current milestone and temporal notes keep me focused.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-09-17T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-09-17T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Prototype">
+    <meta property="article:tag" content="User-Story-Map">
+    <meta property="article:tag" content="Documentation">
+    <meta itemprop="name" content="Cleaning up my idea backlog :: DDD4D">
+    <meta itemprop="description" content="How a todo list of 30 to 40 mixed ideas started pulling me off course, and how separate queues, the current milestone and temporal notes keep me focused.">
+    <meta itemprop="datePublished" content="2026-09-17T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-09-17T00:00:00+00:00">
+    <meta itemprop="wordCount" content="1258">
+    <meta itemprop="keywords" content="Tessavar,Prototype,User-Story-Map,Documentation">
+    <title>Cleaning up my idea backlog :: DDD4D</title>
+    <link href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.md" rel="alternate" type="text/markdown" title="Cleaning up my idea backlog :: DDD4D">
+    <link href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.print.html" rel="alternate" type="text/html" title="Cleaning up my idea backlog :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-html.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/cleaning-up-my-idea-backlog\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#where-the-todo-list-came-from">Where the todo list came from</a></li>
+    <li><a href="#when-the-todo-list-became-a-distraction">When the todo list became a distraction</a></li>
+    <li><a href="#separating-the-queues">Separating the queues</a></li>
+    <li><a href="#not-every-idea-belongs-in-the-backlog">Not every idea belongs in the backlog</a></li>
+    <li><a href="#cleaning-up-continuously">Cleaning up continuously</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Cleaning up my idea backlog</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html" title="Improving the workflow to add new effects and abilities (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html" title="How to build a type-safe EventBus for KorGE (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/documentation/index.html">Documentation</a></li>
+    <li><a class="term-link" href="/tags/prototype/index.html">Prototype</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+    <li><a class="term-link" href="/tags/user-story-map/index.html">User-Story-Map</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 4</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-09-17">17 September 2026</time>
+</div>
+
+<h1 id="cleaning-up-my-idea-backlog">Cleaning up my idea backlog</h1>
+
+<p>One of the easiest ways to lose focus as a solo developer is to have too many ideas.</p>
+<p>Ideas are useful, but during development they can also become distractions. A new mechanic, an architectural improvement, a quality-of-life feature or an interesting technical experiment can all feel worth exploring when they appear. The problem is that not all of them are relevant to what I need to build right now.</p>
+<p>At one point, my todo list had around 30 to 40 items, covering everything from bugs and maintenance work to speculative mechanics. I was using it to avoid forgetting ideas, but I was also using it as an unofficial backlog. That made it surprisingly easy to spend time on things that were not actually priorities. I needed to clean up not just the list, but the way I thought about it.</p>
+<h2 id="where-the-todo-list-came-from">Where the todo list came from<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Before writing code, I started the project with a <a href="/sagas/tessavar-devlog/how-i-started-my-game/index.html">user story map</a> around the main journey I wanted for the core loop. For the first milestone, the goal is relatively simple: build a working and interesting tactical battle. The player should be able to deploy units, move them around a 2D grid, think about positioning and paths, choose abilities to use against enemies or their own units, finish the turn, and ultimately win or lose the battle. The story map helped me establish that as the immediate goal.</p>
+<p>I then created an <a href="/notes/your-first-event-storming-session/index.html">Event Storming</a> diagram to understand the domain and the size of the prototype. This was particularly useful because the game is more backend-heavy than it might first appear. I needed to think about battlefield tiles, turns, abilities, units and the CPU&rsquo;s decision-making, as well as how the boundaries between these concepts should work in an event-driven architecture.</p>
+<p>From there, I started writing specifications for the individual use cases and implementing them. The todo list appeared during this implementation work.</p>
+<h2 id="when-the-todo-list-became-a-distraction">When the todo list became a distraction<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>While coding, I kept a temporary todo list in the same way I might keep notes while pair programming: write something down so I don&rsquo;t forget it, but don&rsquo;t stop what I&rsquo;m doing to investigate it. The problem was that I wasn&rsquo;t always following the second part.</p>
+<p>I would write down things like:</p>
+<ul>
+<li>A unit can walk through a void instead of going around it.</li>
+<li>Keep the selected unit after confirming an ability.</li>
+<li>Add architecture tests.</li>
+<li>Write more how-to guides.</li>
+<li>Build cross-platform tests.</li>
+<li>Investigate automated ability-balance testing.</li>
+<li>Maybe build tooling to automate Event Storming from YAML.</li>
+</ul>
+<p>These are very different kinds of things. Some are bugs. Some are quality-of-life improvements. Some are maintenance, some are documentation, and others are potentially large future projects.</p>
+<p>Previously, I would sometimes start evaluating these ideas before finishing the task I was working on. That was the real problem. The todo list was supposed to protect my focus, but it was becoming a source of distraction.</p>
+<h2 id="separating-the-queues">Separating the queues<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>I now organize the items into different topics, and each queue can have its own priorities:</p>
+<ul>
+<li>Top prototype priorities</li>
+<li>Player quality-of-life improvements</li>
+<li>Bugs</li>
+<li>Maintenance</li>
+<li>Community work</li>
+<li>Other areas</li>
+</ul>
+<p>This creates a useful decision point when I finish something. If there is no higher-priority prototype work, I can ask what the project needs next: more prototyping, code consolidation, user-experience improvements, or something else.</p>
+<p>It also makes it easier to recognize when an idea doesn&rsquo;t belong in the current milestone. A looting system or a quest campaign might be interesting mechanics for a future version of the game, but they don&rsquo;t help me answer the more immediate question:</p>
+<blockquote>
+<p>Is the core tactical battle actually working and fun?</p>
+</blockquote>
+<p>The user story map gives me a reference for that decision, while Event Storming gives me a better understanding of what the current prototype actually contains.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -16 584 219" width="584" height="219" role="img" aria-labelledby="milestone-filter-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="milestone-filter-title">An orange bar asks: is the core tactical battle working and fun? Under it, four red notes for ideas that do not belong in the current milestone: a looting system and a quest campaign for a future version, automated ability-balance testing that is too expensive now, and Event Storming from YAML, which was a rabbit hole.</title><g><path d="M10.4 0.8 C164.9 -0.8, 319.2 0.8, 538.5 -0.4 C546.5 0.6, 548.0 4.3, 547.3 12.2 C552.0 14.6, 546.7 25.2, 547.0 34.1 C552.2 41.3, 548.8 44.6, 541.7 45.9 C375.4 47.8, 212.8 45.9, 11.1 46.4 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.8 -0.5 C117.6 1.2, 222.4 1.1, 537.9 -0.5 M11.3 -0.1 C195.3 1.7, 380.1 1.8, 538.5 -0.3 M538.5 0 C545.4 -1.1, 549.8 3.6, 550.4 12.9 M539.1 0.5 C548.1 -0.4, 550.4 3.6, 550.5 13.3 M550.0 13.0 C550.4 20.1, 550.9 25.9, 549.7 36.2 M549.4 11.6 C549.3 18.1, 550.4 23.2, 550.3 35.2 M550 34.5 C548.9 41.9, 545.4 45.9, 537.4 47.8 M551.0 35.0 C549.1 41.1, 544.1 46.9, 536.6 44.1 M538.6 45.8 C346.4 47.4, 153.2 46.9, 12.2 46.4 M538.2 46.3 C411.0 45.4, 283.1 45.5, 11.8 45.9 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="275" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Is the core tactical battle working and fun?</text></g><g transform="rotate(-2 62 124)"><path d="M17.4 64.7 C52.0 64.7, 79.6 62.6, 108.5 63.1 C116.0 61.2, 127.1 71.0, 124.3 82.3 C121.9 112.2, 121.6 148.6, 121.1 169.0 C127.0 181.5, 118.6 183.9, 109.2 185.4 C87.2 188.4, 70.4 187.8, 21.3 183.8 C8.9 188.1, 3.0 182.5, -1.1 171.1 C-1.0 143.6, -3.2 118.7, 0.1 82.8 C1.3 65.0, 4.1 59.0, 17.9 62.3 C18 62, 18 62, 18 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 63.5 C35.1 60.9, 54.6 61.7, 105.7 63.0 M17.8 61.2 C51.1 61.2, 83.0 62.5, 106.3 61.1 M106 62 C119.5 60.5, 124.0 66.9, 124.7 78.8 M105.9 62.3 C117.0 63.0, 123.0 68.6, 124.9 81.2 M124.2 78.4 C123.1 101.4, 124.2 122.4, 122.4 169.6 M124.2 80.2 C124.2 99.8, 123.6 118.1, 123.2 167.9 M124 168 C124.5 178.4, 116.9 187.7, 105.0 185.7 M124.9 166.8 C125.0 180.2, 117.7 186.1, 105.9 187.7 M104.9 186.3 C72.0 185.6, 36.9 187.1, 19.8 187.4 M106.5 186.8 C82.2 186.5, 56.5 186.1, 18.0 185.9 M18 186 C7.7 185.9, 1.6 178.3, 1.3 166.4 M16.6 184.7 C6.8 187.1, -0.1 180.7, -1.1 167.0 M-1.2 166.8 C-0.2 142.8, 0.4 115.8, 0.7 81.5 M0.2 167.6 C-0.2 143.0, -0.7 118.8, -0.1 79.4 M0 80 C0.9 66.2, 7.3 61.3, 16.9 61.9 M1.0 80.7 C1.1 66.5, 5.3 60.7, 18.0 61.6 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="94.0" font-size="19" fill="#a51d1d" text-anchor="middle">Looting</text><text x="62" y="117.2" font-size="19" fill="#a51d1d" text-anchor="middle">system: a</text><text x="62" y="140.3" font-size="19" fill="#a51d1d" text-anchor="middle">future</text><text x="62" y="163.5" font-size="19" fill="#a51d1d" text-anchor="middle">version</text></g><g transform="rotate(1 204 124)"><path d="M161.4 58.6 C178.2 62.3, 201.4 60.8, 246.1 58.6 C262.4 59.8, 267.4 66.7, 269.3 77.0 C264.5 108.7, 262.4 138.3, 263.1 170.4 C263.0 177.0, 258.5 183.2, 251.2 184.9 C220.7 184.9, 196.0 188.4, 160.7 187.3 C145.8 183.7, 139.8 180.7, 138.6 166.0 C139.2 131.0, 144.4 99.7, 144.2 79.3 C138.8 71.0, 146.3 61.6, 162.8 64.4 C160 62, 160 62, 160 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.7 62.6 C178.6 60.8, 194.3 62.5, 248.8 61.6 M160.1 62.3 C194.5 61.5, 229.7 62.3, 248.7 62.7 M248 62 C260.1 63.6, 266.2 69.7, 267.0 79.7 M247.2 62.1 C260.2 60.3, 267.7 69.4, 267.3 80.5 M266.5 78.9 C267.1 111.8, 265.1 145.5, 266.6 169.6 M265.2 80.4 C265.9 113.1, 265.4 146.5, 265.9 167.1 M266 168 C264.6 180.7, 258.5 185.9, 247.1 187.3 M266.8 168.7 C264.8 181.6, 261.5 185.3, 249.7 187.1 M249.2 187.0 C228.9 185.8, 210.6 186.6, 161.8 184.2 M248.0 186.8 C221.3 185.4, 193.8 186.1, 159.2 186.0 M160 186 C146.6 184.3, 143.6 180.5, 142.3 169.6 M159.5 184.7 C149.1 186.4, 142.7 180.6, 142.1 169.2 M143.6 167.7 C139.9 144.7, 141.5 124.0, 143.0 78.3 M142.8 168.1 C142.4 133.7, 142.7 99.4, 141.6 80.1 M142 80 C143.3 66.7, 146.5 61.8, 160.3 63.5 M143.4 80.2 C143.0 69.6, 150.0 62.9, 158.7 63.8 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="94.0" font-size="19" fill="#a51d1d" text-anchor="middle">Quest</text><text x="204" y="117.2" font-size="19" fill="#a51d1d" text-anchor="middle">campaign: a</text><text x="204" y="140.3" font-size="19" fill="#a51d1d" text-anchor="middle">future</text><text x="204" y="163.5" font-size="19" fill="#a51d1d" text-anchor="middle">version</text></g><g transform="rotate(-1 346 124)"><path d="M298.6 59.4 C328.8 63.0, 358.5 62.0, 390.6 60.9 C402.1 65.2, 407.6 69.2, 407.5 78.6 C410.0 105.2, 406.3 128.0, 405.2 165.1 C405.8 179.3, 405.3 189.3, 393.2 184.4 C371.8 185.2, 350.0 186.1, 300.1 184.1 C289.4 186.1, 283.5 178.9, 285.2 167.6 C286.2 142.7, 285.2 116.0, 281.5 82.6 C283.1 70.3, 288.5 64.2, 301.0 59.8 C302 62, 302 62, 302 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300.7 61.7 C318.5 64.2, 337.6 63.4, 388.3 63.7 M302.5 61.7 C320.2 61.8, 339.5 62.0, 389.3 62.5 M390 62 C400.7 63.2, 408.5 68.9, 409.4 80.7 M388.5 61.9 C403.4 61.7, 408.3 66.1, 409.6 79.9 M408.7 79.4 C405.9 104.5, 408.2 133.4, 407.3 169.6 M408.0 80.5 C407.3 108.9, 408.8 138.0, 408.6 168.1 M408 168 C408.2 179.3, 403.7 187.7, 389.2 185.2 M408.7 167.0 C408.8 178.8, 401.2 184.6, 389.3 186.5 M389.9 187.7 C368.1 184.4, 349.0 184.4, 303.8 184.6 M389.5 186.8 C360.4 186.1, 329.3 186.0, 302.2 186.2 M302 186 C289.0 186.3, 285.6 179.2, 283.3 169.2 M302.5 184.8 C291.5 185.8, 285.5 180.4, 285.2 167.3 M284.8 168.7 C285.2 150.2, 284.2 128.7, 285.3 78.7 M283.5 168.6 C285.0 141.9, 284.3 115.1, 283.2 80.8 M284 80 C285.6 67.1, 289.4 62.4, 303.8 61.4 M285.7 79.6 C284.9 68.7, 290.6 60.9, 303.5 62.0 M302 62 C302 62, 302 62, 302 62 M302 62 C302 62, 302 62, 302 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="109.5" font-size="15" fill="#a51d1d" text-anchor="middle">Ability-balance</text><text x="346" y="127.8" font-size="15" fill="#a51d1d" text-anchor="middle">testing: too</text><text x="346" y="146.1" font-size="15" fill="#a51d1d" text-anchor="middle">expensive now</text></g><g transform="rotate(2 488 124)"><path d="M442.7 60.2 C479.3 60.6, 508.8 60.2, 535.0 63.1 C541.7 63.8, 547.9 64.9, 552.5 80.1 C552.6 101.7, 547.1 117.7, 547.2 166.5 C548.6 181.6, 545.2 188.6, 535.1 183.9 C505.3 188.4, 475.6 186.7, 446.4 187.6 C433.1 188.5, 427.1 177.1, 424.9 169.3 C423.4 147.7, 423.0 132.2, 425.7 79.1 C427.3 69.5, 430.7 60.0, 446.0 62.0 C444 62, 444 62, 444 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M445.3 60.7 C462.0 62.5, 480.9 62.7, 531.3 62.3 M444.8 62.8 C465.4 62.3, 486.2 62.0, 531.7 62.3 M532 62 C544.9 62.8, 550.7 68.1, 551.7 81.7 M533.4 61.7 C542.4 63.1, 548.9 67.0, 552.0 79.3 M551.0 79.9 C549.9 100.9, 549.1 121.3, 551.6 169.6 M550.8 80.7 C550.6 104.6, 550.5 129.4, 549.5 167.3 M550 168 C548.3 181.6, 545.4 185.8, 531.3 186.8 M550.6 168.8 C548.6 180.1, 544.9 187.9, 533.1 186.0 M530.7 184.9 C507.4 188.2, 487.4 187.5, 445.8 185.0 M532.8 186.8 C497.8 186.8, 464.8 186.0, 443.5 186.3 M444 186 C431.5 184.8, 427.6 181.4, 424.4 168.8 M445.4 184.8 C433.8 185.1, 424.1 180.2, 424.2 169.5 M425.9 169.7 C425.3 134.5, 425.3 101.7, 427.6 79.1 M426.1 167.4 C425.9 150.1, 426.0 130.9, 426.7 79.7 M426 80 C424.3 67.6, 432.2 63.0, 443.6 63.0 M424.5 79.0 C426.8 67.7, 431.3 63.1, 444.2 60.1 M444 62 C444 62, 444 62, 444 62 M444 62 C444 62, 444 62, 444 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="84.6" font-size="18" fill="#a51d1d" text-anchor="middle">Event</text><text x="488" y="106.5" font-size="18" fill="#a51d1d" text-anchor="middle">Storming</text><text x="488" y="128.5" font-size="18" fill="#a51d1d" text-anchor="middle">from YAML:</text><text x="488" y="150.5" font-size="18" fill="#a51d1d" text-anchor="middle">a rabbit</text><text x="488" y="172.4" font-size="18" fill="#a51d1d" text-anchor="middle">hole</text></g></svg>
+</figure>
+<h2 id="not-every-idea-belongs-in-the-backlog">Not every idea belongs in the backlog<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Another important distinction I&rsquo;ve made is between temporary thoughts and durable knowledge. I use a Zettelkasten approach in Obsidian. A quick idea that isn&rsquo;t thought through yet stays a <strong>temporal note</strong>. If I research it, understand it and can explain it properly, I turn it into a more permanent note. For project knowledge, those notes sometimes follow the Diátaxis framework: a tutorial, a how-to guide, an explanation or a reference.</p>
+<p>This means a todo item can evolve as I work. Discovering that I need an architecture test might start as a todo item. While implementing it, I might discover a broader principle worth documenting, which becomes a Diátaxis document. That might lead to a change in the Event Storming model, and eventually a change in the specification.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 726 160" width="726" height="160" role="img" aria-labelledby="how-an-idea-evolves-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="how-an-idea-evolves-title">Five blue notes read left to right: a todo item to add an architecture test, a broader principle found while implementing it, a Diátaxis document, a change to the Event Storming model, and a change to the specification.</title><g><path d="M18.7 -1.1 C37.5 3.0, 62.6 -3.5, 104.6 -3.4 C120.1 0.5, 126.9 5.3, 122.8 19.7 C120.3 47.0, 119.9 80.6, 121.3 105.9 C123.4 115.1, 117.2 126.0, 109.1 121.4 C88.3 126.7, 68.4 122.3, 17.8 122.4 C8.7 122.1, 2.8 120.1, -3.4 109.0 C2.4 79.9, 2.6 51.3, 1.8 20.4 C-3.2 6.7, 4.9 0.6, 16.1 2.1 C18 0, 18 0, 18 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.3 1.4 C34.0 0.4, 52.6 1.6, 106.4 -1.2 M17.3 0.2 C40.8 0.5, 63.1 -0.2, 106.0 0.0 M106 0 C117.5 0.4, 124.9 5.3, 122.4 17.0 M106.7 -0.5 C117.6 -1.6, 125.6 5.8, 122.3 16.6 M125.2 18.3 C122.3 49.2, 122.1 82.5, 124.2 107.6 M123.9 18.8 C124.3 38.4, 124.3 58.9, 124.1 106.3 M124 106 C123.9 118.3, 119.0 125.6, 105.4 122.7 M124.5 105.1 C124.5 119.4, 116.6 125.2, 104.8 123.4 M107.0 123.6 C82.3 124.8, 57.9 123.4, 19.8 123.4 M106.3 124.8 C86.5 123.7, 67.5 124.0, 18.5 124.4 M18 124 C5.9 124.8, 1.5 118.1, 1.0 106.4 M16.8 122.9 C4.0 122.5, -1.1 118.1, -0.6 105.6 M-0.9 105.0 C1.0 74.4, -1.6 44.4, -1.7 17.5 M0.7 105.9 C-1.1 78.7, -0.2 49.4, 0.3 18.4 M0 18 C-1.3 6.1, 7.0 1.6, 19.0 -1.1 M-1.2 16.4 C0.7 4.7, 8.0 -0.9, 16.9 0.4 M18 0 C18 0, 18 0, 18 0 M18 0 C18 0, 18 0, 18 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="33.6" font-size="18" fill="#0f4c8a" text-anchor="middle">Todo item:</text><text x="62" y="55.5" font-size="18" fill="#0f4c8a" text-anchor="middle">add an</text><text x="62" y="77.5" font-size="18" fill="#0f4c8a" text-anchor="middle">architecture</text><text x="62" y="99.4" font-size="18" fill="#0f4c8a" text-anchor="middle">test</text></g><g><path d="M162.8 -0.3 C188.1 0.7, 212.9 1.5, 249.1 -1.1 C259.7 -0.9, 267.2 7.8, 267.8 21.3 C265.9 43.5, 263.7 70.3, 263.3 107.3 C266.2 117.4, 257.1 125.3, 251.1 121.0 C221.8 123.2, 194.1 123.0, 157.2 125.9 C145.6 124.5, 139.6 118.3, 143.2 103.8 C142.6 84.9, 143.4 67.6, 139.1 17.0 C141.1 5.9, 147.1 3.2, 161.1 -2.5 C160 0, 160 0, 160 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.2 0.5 C177.5 -1.3, 195.9 0.9, 249.5 1.0 M159.6 -0.5 C184.2 0.8, 208.1 -0.4, 248.4 -0.2 M248 0 C261.7 -0.0, 267.1 4.5, 264.7 18.0 M248.0 -0.7 C260.7 -0.2, 266.2 6.7, 264.6 16.0 M267.5 18.8 C266.3 42.0, 266.7 66.8, 264.9 107.5 M266.7 17.2 C265.8 51.8, 265.9 85.5, 266.8 105.5 M266 106 C267.5 117.0, 260.6 123.8, 247.5 124.2 M266.4 107.0 C264.3 116.6, 260.4 124.4, 248.6 122.8 M247.7 124.3 C221.5 123.3, 192.7 124.8, 161.8 123.8 M247.8 124.8 C225.6 124.4, 204.7 124.0, 159.7 124.5 M160 124 C148.4 123.2, 143.5 116.7, 142.0 105.9 M159.7 122.9 C146.4 126.0, 141.6 117.9, 142.5 107.8 M140.3 106.0 C141.1 79.8, 143.0 52.6, 140.6 17.9 M141.5 106.4 C141.5 85.1, 141.5 65.2, 142.0 17.3 M142 18 C141.0 6.5, 146.3 -1.4, 158.9 0.5 M141.2 19.4 C142.5 7.9, 148.6 1.3, 161.8 -1.5 M160 0 C160 0, 160 0, 160 0 M160 0 C160 0, 160 0, 160 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="33.6" font-size="18" fill="#0f4c8a" text-anchor="middle">A broader</text><text x="204" y="55.5" font-size="18" fill="#0f4c8a" text-anchor="middle">principle</text><text x="204" y="77.5" font-size="18" fill="#0f4c8a" text-anchor="middle">found while</text><text x="204" y="99.4" font-size="18" fill="#0f4c8a" text-anchor="middle">implementing</text></g><g><path d="M300.0 0.5 C338.7 1.3, 370.0 2.7, 386.7 1.2 C399.4 -2.3, 407.5 3.5, 406.0 16.0 C408.4 40.0, 404.5 66.8, 405.4 108.7 C409.0 119.7, 403.9 124.6, 393.1 127.3 C372.9 123.5, 354.9 120.6, 303.5 122.7 C289.2 126.9, 283.2 116.5, 282.9 105.5 C286.6 79.0, 281.2 48.6, 283.2 20.3 C285.4 5.1, 289.3 -1.0, 299.2 -0.4 C302 0, 302 0, 302 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300.2 -0.5 C321.0 -1.4, 335.6 1.7, 389.0 -0.5 M301.9 0.6 C327.5 1.1, 354.8 1.1, 390.8 -0.4 M390 0 C402.3 -0.4, 409.4 7.2, 407.0 19.0 M389.3 -0.8 C403.9 1.2, 406.8 7.5, 407.0 19.5 M409.7 19.3 C406.7 38.3, 407.7 54.7, 409.2 107.5 M407.7 17.3 C407.5 47.5, 407.8 77.0, 407.7 106.5 M408 106 C407.6 119.2, 402.3 125.6, 389.6 125.8 M408.3 105.3 C408.3 117.9, 400.0 123.6, 388.2 122.3 M388.5 125.0 C360.8 123.5, 331.1 124.3, 303.8 124.3 M389.3 124.7 C364.8 125.2, 340.2 124.0, 302.7 124.6 M302 124 C290.8 125.2, 285.5 119.0, 283.1 105.5 M302.7 123.0 C288.7 125.3, 284.4 117.7, 285.7 105.9 M285.1 107.0 C286.4 81.7, 285.7 60.8, 282.9 18.3 M284.1 105.1 C284.1 75.7, 283.1 45.7, 283.6 18.0 M284 18 C283.4 7.0, 289.1 -0.9, 302.3 -1.5 M283.5 18.8 C284.4 6.9, 289.2 -0.7, 302.5 0.8 M302 0 C302 0, 302 0, 302 0 M302 0 C302 0, 302 0, 302 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="55.2" font-size="19" fill="#0f4c8a" text-anchor="middle">Diátaxis</text><text x="346" y="78.3" font-size="19" fill="#0f4c8a" text-anchor="middle">document</text></g><g><path d="M444.1 1.2 C464.9 -1.0, 491.8 1.0, 531.2 -3.4 C545.8 3.1, 547.7 6.0, 551.0 17.6 C554.0 36.5, 548.3 56.5, 547.5 103.3 C551.8 115.2, 543.8 123.9, 535.0 126.8 C506.4 126.7, 473.7 128.0, 442.9 126.2 C432.8 122.5, 426.9 114.7, 422.6 107.2 C426.8 84.0, 428.7 64.9, 427.4 16.8 C422.9 4.3, 431.5 1.6, 444.2 1.8 C444 0, 444 0, 444 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M444.8 -1.4 C460.9 2.1, 478.9 -1.0, 532.1 1.7 M444.2 -0.0 C472.7 -0.2, 499.7 -0.7, 531.4 -0.6 M532 0 C543.0 -0.9, 551.6 6.4, 549.3 16.3 M530.6 -1.0 C542.9 -1.5, 551.5 4.2, 549.4 18.9 M548.4 19.8 C550.7 48.7, 548.7 77.8, 549.9 107.5 M550.5 17.4 C550.7 43.3, 551.2 68.4, 550.4 105.7 M550 106 C551.2 117.9, 543.9 123.8, 531.7 123.7 M550.2 107.1 C548.1 119.2, 543.8 122.9, 532.0 125.8 M532.8 125.7 C500.1 122.1, 469.6 122.2, 445.8 124.7 M532.5 124.7 C503.9 124.1, 475.7 124.0, 443.9 124.7 M444 124 C433.2 123.6, 427.5 117.6, 427.7 105.1 M445.6 123.1 C431.1 124.7, 427.2 117.6, 424.7 108.1 M426.3 104.3 C426.5 87.2, 426.8 65.5, 425.2 18.7 M426.7 105.6 C426.7 84.0, 426.6 61.4, 425.3 18.8 M426 18 C425.7 7.4, 431.9 -0.3, 445.8 0.0 M425.9 18.3 C426.3 6.0, 434.0 1.5, 443.2 -1.1 M444 0 C444 0, 444 0, 444 0 M444 0 C444 0, 444 0, 444 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="32.0" font-size="19" fill="#0f4c8a" text-anchor="middle">Event</text><text x="488" y="55.2" font-size="19" fill="#0f4c8a" text-anchor="middle">Storming</text><text x="488" y="78.3" font-size="19" fill="#0f4c8a" text-anchor="middle">model</text><text x="488" y="101.5" font-size="19" fill="#0f4c8a" text-anchor="middle">changes</text></g><g><path d="M588.1 2.0 C615.4 3.4, 642.1 -0.8, 675.6 -1.1 C685.4 1.8, 694.8 8.5, 689.2 19.1 C689.7 50.6, 689.2 81.4, 689.5 104.7 C694.6 117.6, 683.7 123.2, 677.0 126.3 C657.5 127.0, 634.5 125.7, 589.1 123.0 C576.5 124.9, 570.5 119.7, 569.2 108.8 C564.0 71.4, 566.5 45.9, 564.7 20.1 C567.2 3.5, 573.6 -2.6, 589.2 -2.9 C586 0, 586 0, 586 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M585.7 1.3 C604.4 0.4, 622.1 -1.7, 675.2 0.2 M586.6 -0.7 C616.1 0.1, 646.5 0.9, 673.7 -0.9 M674 0 C687.2 -1.3, 690.2 5.6, 691.6 17.3 M675.5 -1.2 C686.1 -0.1, 692.1 5.1, 691.7 18.3 M690.6 16.6 C691.2 41.4, 693.3 65.7, 690.5 107.5 M691.5 17.6 C690.6 39.0, 691.2 59.9, 691.3 106.7 M692 106 C691.3 116.6, 685.5 125.6, 673.8 125.3 M692.0 105.4 C692.0 116.4, 687.5 122.1, 675.8 125.3 M673.5 122.8 C639.4 125.9, 608.0 125.2, 587.7 125.1 M674.0 124.7 C643.1 124.8, 611.2 124.0, 585.1 124.8 M586 124 C575.7 125.6, 569.4 116.3, 568.7 104.7 M585.0 123.1 C573.4 124.0, 569.9 117.4, 567.9 106.1 M567.4 105.3 C566.6 71.5, 567.9 38.5, 567.5 19.2 M567.4 106.1 C567.5 74.6, 568.2 42.0, 568.7 17.7 M568 18 C568.0 4.3, 574.8 0.3, 585.6 1.6 M568.2 17.7 C568.2 5.0, 574.6 -0.5, 588.0 1.2 M586 0 C586 0, 586 0, 586 0 M586 0 C586 0, 586 0, 586 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="630" y="55.9" font-size="17" fill="#0f4c8a" text-anchor="middle">Specification</text><text x="630" y="76.6" font-size="17" fill="#0f4c8a" text-anchor="middle">changes</text></g></svg>
+</figure>
+<p>The todo list is therefore not the final destination for every idea.</p>
+<h2 id="cleaning-up-continuously">Cleaning up continuously<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>My current process is simple. When I finish an item, I mark it as completed, and at the end of the week I remove the completed items. More importantly, I now also look at what remains whenever I finish a task, and remove things that are no longer relevant. I judge relevance mainly on the current milestone, the vision of the game, and the amount of time I expect to be able to invest as a solo developer.</p>
+<p>This has also helped me recognize a particular kind of dangerous idea: <strong>good ideas that are too expensive right now</strong>.</p>
+<p>For example, I considered building a system to automatically measure how balanced a new unit ability is against the existing ones. That&rsquo;s an interesting problem, but building the infrastructure to support it could take more time than simply building the game.</p>
+<p>I had a similar experience trying to automate Event Storming with YAML. While researching the idea, I started thinking about the much larger problem of building an application that could replace a tool like Miro. Eventually I recognized that I had entered a rabbit hole, and I discarded the idea for this project.</p>
+<p>The idea wasn&rsquo;t necessarily bad. It simply wasn&rsquo;t the project I was trying to build.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li>A todo list should protect focus, not compete for it.</li>
+<li>The current milestone is a filter for ideas. Interesting doesn&rsquo;t necessarily mean relevant now.</li>
+<li>User story mapping defines what needs to exist for the next milestone.</li>
+<li>Event Storming helps me understand the size, boundaries and complexity of what I&rsquo;m actually building.</li>
+<li>Temporal notes let me capture ideas without investigating them straight away. Zettelkasten and Diátaxis give the useful ones a path to becoming durable knowledge.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The goal now is to keep the prototype moving without letting the growing complexity of the project pull me in every possible direction. As the core battle becomes more complete, the interesting question will be what comes next: more prototyping, consolidating the code, improving the player experience, or addressing technical debt and bugs. The important part is that I don&rsquo;t have to decide that every time an idea occurs to me. I can write it down, keep working, and decide later.</p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/"><small>← Part 3</small>Improving the workflow to add new effects and abilities</a><a class="is-next" href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/"><small>Part 5 →</small>How to build a type-safe EventBus for KorGE</a>
+  </nav>
+  <section class="ddd4d-related">
+    <h2>Related notes</h2>
+    <ul class="ddd4d-latest"><li class="ddd4d-note-row">
+  <time datetime="2025-12-18">Dec 18</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/your-first-user-story-mapping-session/">Your first User Story Mapping session</a><small>User Story Mapping</small>
+  </span>
+  
+  <a class="dx dx-tutorial" href="/diataxis/tutorial/">Tutorial</a>
+
+</li>
+</ul>
+  </section>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Sep 17, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-row" href="/index.html">
+          <span class="logo-title default-animation">DDD Blog</span>
+        </a>
+        <search><form action="/search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/notes/index.html"><a class="padding default-animation" href="/notes/index.html">All notes<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-56ddd28e5c6776f76f8fbdd8face0232" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/sagas/index.html"><a class="padding default-animation" href="/sagas/index.html">Sagas<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-8bffe2d2b67c34bc2a83a459c95f0975" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/sagas/tessavar-devlog/index.html"><a class="padding default-animation" href="/sagas/tessavar-devlog/index.html">Tessavar devlog<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-4820e506059f219e91c4856bc5b332b1" class="collapsible-menu">
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-i-started-my-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-i-started-my-game/index.html">How I started my game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html"><a class="padding" href="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html">Building the CPU brain early<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html"><a class="padding" href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html">Improving the workflow to add new effects and abilities<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="active " data-nav-id="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html"><a class="padding" href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html">Cleaning up my idea backlog<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">How to build a type-safe EventBus for KorGE<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/scrollable-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/scrollable-battlefield/index.html">Scrollable battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html">Wang auto-tiling battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html"><a class="padding" href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html">The cost of adding a “simple” feature<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html"><a class="padding" href="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html">Explore UI design with AI<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improved-game-feel/index.html"><a class="padding" href="/sagas/tessavar-devlog/improved-game-feel/index.html">Improved game feel<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/add-loot-mechanic/index.html"><a class="padding" href="/sagas/tessavar-devlog/add-loot-mechanic/index.html">Add loot mechanic<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/map-builder/index.html"><a class="padding" href="/sagas/tessavar-devlog/map-builder/index.html">Map builder<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/open-world/index.html"><a class="padding" href="/sagas/tessavar-devlog/open-world/index.html">Open world<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/game-economy/index.html"><a class="padding" href="/sagas/tessavar-devlog/game-economy/index.html">Game economy<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/architecture-redesign/index.html"><a class="padding" href="/sagas/tessavar-devlog/architecture-redesign/index.html">Architecture redesign<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/storybook/index.html"><a class="padding" href="/sagas/tessavar-devlog/storybook/index.html">Storybook<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html">How to snapshot a game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html"><a class="padding" href="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html">Quests<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html"><a class="padding" href="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html">One place for the thumb<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/speaking-the-same-language/index.html"><a class="padding" href="/sagas/tessavar-devlog/speaking-the-same-language/index.html">Speaking the same language<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html"><a class="padding" href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html">Is anyone actually playing?<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html"><a class="padding" href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html">Worlds anyone can build<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/effect-combos/index.html"><a class="padding" href="/sagas/tessavar-devlog/effect-combos/index.html">Effect combos<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html"><a class="padding" href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html">From dark navy to parchment<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html"><a class="padding" href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html">Cooking bat wings at a campfire<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/topics/index.html"><a class="padding" href="/topics/index.html"><i class="fa-fw fas fa-compass"></i> Topics<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/tags/index.html"><a class="padding" href="/tags/index.html"><i class="fa-fw fas fa-tags"></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-auto" value="auto" selected>Auto</option>
+                    <option id="R-select-variant-parchment-light" value="parchment-light">Parchment Light</option>
+                    <option id="R-select-variant-parchment-dark" value="parchment-dark">Parchment Dark</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
+      </div>
+    </aside>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

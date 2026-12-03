@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="print">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Giving the HUD a look of its own: three themes compared on screenshots, contrast and text size held by tests, and the small problems the dark panels had been hiding.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="From dark navy to parchment :: DDD4D">
+    <meta name="twitter:description" content="Giving the HUD a look of its own: three themes compared on screenshots, contrast and text size held by tests, and the small problems the dark panels had been hiding.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="From dark navy to parchment :: DDD4D">
+    <meta property="og:description" content="Giving the HUD a look of its own: three themes compared on screenshots, contrast and text size held by tests, and the small problems the dark panels had been hiding.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-11-30T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-30T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Ui-Design">
+    <meta property="article:tag" content="Prototype">
+    <meta itemprop="name" content="From dark navy to parchment :: DDD4D">
+    <meta itemprop="description" content="Giving the HUD a look of its own: three themes compared on screenshots, contrast and text size held by tests, and the small problems the dark panels had been hiding.">
+    <meta itemprop="datePublished" content="2026-11-30T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-11-30T00:00:00+00:00">
+    <meta itemprop="wordCount" content="999">
+    <meta itemprop="keywords" content="Tessavar,Ui-Design,Prototype">
+    <title>From dark navy to parchment :: DDD4D</title>
+    <link href="http://localhost:1313/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html" rel="canonical" type="text/html" title="From dark navy to parchment :: DDD4D">
+    <link href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.md" rel="alternate" type="text/markdown" title="From dark navy to parchment :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-print.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/from-dark-navy-to-parchment\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support print" data-origin="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#a-look-nobody-designed">A look nobody designed</a></li>
+    <li><a href="#three-directions-on-a-branch">Three directions on a branch</a></li>
+    <li><a href="#readable-on-paper">Readable on paper</a></li>
+    <li><a href="#what-the-parchment-exposed">What the parchment exposed</a>
+      <ul>
+        <li><a href="#low-labels">Low labels</a></li>
+        <li><a href="#clipped-shadows">Clipped shadows</a></li>
+        <li><a href="#two-reds">Two reds</a></li>
+      </ul>
+    </li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">From dark navy to parchment</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/effect-combos/index.html" title="Effect combos (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html" title="Cooking bat wings at a campfire (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/prototype/index.html">Prototype</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+    <li><a class="term-link" href="/tags/ui-design/index.html">Ui-Design</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 24</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-11-30">30 November 2026</time>
+</div>
+
+<h1 id="from-dark-navy-to-parchment">From dark navy to parchment</h1>
+
+<p>Open the game on a phone, and look past the battlefield.</p>
+<p>The pixel art looked like a game. The HUD around it looked like a settings screen. Dark navy panels. A dark grey background. White text in KorGE&rsquo;s default sans-serif. And on a phone, some of it was simply too small: the stack count on an effect badge was 9 px.</p>
+<blockquote>
+<p>Would anyone pick this up in a store and think it&rsquo;s a fantasy game?</p>
+</blockquote>
+<p><strong>The HUD is the first thing a player sees, and mine was saying &ldquo;prototype&rdquo;.</strong></p>
+<h2 id="a-look-nobody-designed">A look nobody designed<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The HUD grew one view at a time, like everything else. <a href="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html">Exploring UI design with AI</a> gave me the first panels, the <a href="/sagas/tessavar-devlog/storybook/index.html">Storybook</a> let me check each one alone, and <a href="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html">one place for the thumb</a> put their buttons in one row.</p>
+<p>But the look itself was never designed. It was whatever came first:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 633 313" width="633" height="313" role="img" aria-labelledby="the-old-look-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="the-old-look-title">The old HUD, row by row with swatches. Panel: #171725 with a #363650 stroke. Name: white, default font, 18 px. HP and MP: #6C6C88, default font, 10 px. Finish turn: #0088FF with a white label. Background: #2b2b2b.</title><g><path d="M8.8 1.9 C42.5 -1.8, 75.9 2.3, 118.6 -1.1 C126.5 0.6, 128.0 4.3, 127.3 12.2 C132.0 14.6, 126.7 25.2, 127.0 34.1 C132.2 41.3, 128.8 44.6, 121.7 45.9 C84.8 48.3, 52.3 43.5, 10.5 47.0 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.7 -1.1 C34.5 0.7, 54.4 0.5, 117.1 -1.1 M11.0 -0.1 C48.1 0.7, 86.8 0.7, 118.4 -0.7 M118.5 0 C125.4 -1.1, 129.8 3.6, 130.4 12.9 M119.1 0.5 C128.1 -0.4, 130.4 3.6, 130.5 13.3 M130.0 13.0 C130.4 20.1, 130.9 25.9, 129.7 36.2 M129.4 11.6 C129.3 18.1, 130.4 23.2, 130.3 35.2 M130 34.5 C128.9 41.9, 125.4 45.9, 117.4 47.8 M131.0 35.0 C129.1 41.1, 124.1 46.9, 116.6 44.1 M118.6 45.6 C80.3 47.2, 39.1 45.8, 13.3 47.0 M117.7 46.8 C92.9 45.7, 66.4 46.0, 12.3 45.8 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="65" y="27.8" font-size="19" fill="#495057" text-anchor="middle">Panel</text></g><path d="M142.5 0.3 L313.0 -1.6 L312.6 45.6 L145.8 44.9" fill="#171725" stroke="none" stroke-width="0" stroke-linecap="round"/><path d="M143.2 -0.4 C177.0 -0.8, 213.0 0.5, 313.5 0.1 M143.5 0.8 C190.8 -0.1, 237.2 0.5, 314.2 0.8 M313.1 0.2 C314.6 13.2, 314.9 29.9, 314.9 46.3 M314.2 -0.7 C314.3 10.1, 314.3 18.0, 314.6 46.4 M313.2 45.3 C271.2 46.9, 230.6 48.5, 143.4 45.5 M313.4 46.1 C278.2 47.8, 242.3 46.8, 144.4 45.7 M142.6 46.4 C143.8 30.7, 144.7 12.4, 144.2 -1.3 M144.8 46.8 C144.5 30.8, 145.2 16.2, 144.1 0.5" fill="none" stroke="#363650" stroke-width="2.2" stroke-linecap="round"/><text x="229" y="26.5" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif"></text><g><path d="M339.0 2.2 C430.6 1.1, 516.3 -0.6, 588.5 0.9 C592.2 -0.8, 601.1 6.8, 598.3 13.8 C595.5 19.1, 595.2 30.9, 595.1 35.5 C601.0 43.6, 594.7 43.9, 589.7 45.4 C534.3 46.6, 483.8 46.1, 342.2 44.2 C334.8 48.1, 331.0 44.7, 326.9 37.6 C327.9 28.2, 325.8 21.4, 328.1 14.3 C329.3 0.9, 330.0 -3.0, 339.4 0.3 C339.5 0, 339.5 0, 339.5 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M340.1 1.3 C388.5 -1.6, 439.4 -1.0, 586.2 0.8 M339.4 -0.7 C431.5 -1.2, 522.5 -0.1, 586.8 -0.7 M586.5 0 C595.7 -1.5, 598.0 2.7, 598.7 10.3 M586.4 0.3 C593.2 1.0, 597.0 4.4, 598.9 12.7 M598.2 9.9 C596.7 17.4, 597.8 22.9, 596.4 36.1 M598.2 11.7 C598.1 16.9, 597.5 20.8, 597.2 34.4 M598 34.5 C598.5 40.6, 593.0 47.7, 585.5 45.7 M598.9 33.3 C599.0 42.4, 593.9 46.1, 586.4 47.7 M585.6 46.3 C490.7 45.4, 393.9 46.6, 341.0 47.2 M586.9 46.7 C518.6 46.1, 449.1 45.8, 339.5 46.0 M339.5 46 C333.6 45.9, 329.6 40.4, 329.3 32.9 M338.1 44.7 C332.6 47.1, 327.9 42.9, 326.9 33.5 M326.8 33.3 C328.1 28.4, 328.7 20.5, 328.7 13.0 M328.2 34.1 C328.0 27.7, 327.4 21.7, 327.9 10.9 M328 11.5 C328.9 2.1, 333.1 -0.7, 338.4 -0.1 M329.0 12.2 C329.1 2.3, 331.1 -1.3, 339.5 -0.4 M339.5 0 C339.5 0, 339.5 0, 339.5 0 M339.5 0 C339.5 0, 339.5 0, 339.5 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="463" y="27.8" font-size="19" fill="#495057" text-anchor="middle">#171725, stroke #363650</text></g><g><path d="M12.9 54.6 C34.1 58.0, 61.7 56.5, 116.6 54.6 C128.6 55.8, 131.4 60.5, 133.3 66.5 C129.0 77.0, 126.9 85.5, 127.1 94.9 C127.0 97.2, 124.7 101.2, 121.7 102.9 C85.3 103.0, 54.6 106.6, 12.2 105.3 C1.6 101.7, -2.2 100.9, -3.4 90.5 C-2.7 80.7, 2.6 74.8, 2.2 68.8 C-3.2 64.9, 2.1 57.6, 14.3 60.4 C11.5 58, 11.5 58, 11.5 58" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.2 58.6 C33.9 56.8, 53.4 58.6, 119.3 57.6 M11.6 58.3 C53.4 57.5, 96.1 58.3, 119.2 58.7 M118.5 58 C126.3 59.6, 130.2 63.5, 131.0 69.2 M117.7 58.1 C126.3 56.3, 131.7 63.2, 131.3 70.0 M130.5 68.4 C130.6 77.4, 128.7 87.2, 130.6 94.1 M129.2 69.9 C130.4 78.3, 130.0 87.4, 129.9 91.6 M130 92.5 C128.6 100.8, 124.7 103.9, 117.6 105.3 M130.8 93.2 C128.8 101.7, 127.7 103.3, 120.2 105.1 M119.7 105.0 C95.3 103.9, 73.0 104.7, 13.3 102.2 M118.5 104.8 C85.9 103.4, 52.5 104.0, 10.7 104.0 M11.5 104 C2.4 102.3, 1.6 100.7, 0.3 94.1 M11.0 102.7 C4.9 104.4, 0.7 100.7, 0.1 93.7 M1.6 92.2 C-1.6 85.8, 0.1 81.8, 1.0 67.8 M0.8 92.6 C0.4 83.5, 0.7 74.6, -0.4 69.6 M0 69.5 C1.3 60.5, 2.4 57.8, 11.8 59.5 M1.4 69.7 C1.0 63.5, 5.9 58.9, 10.2 59.8 M11.5 58 C11.5 58, 11.5 58, 11.5 58 M11.5 58 C11.5 58, 11.5 58, 11.5 58" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="65" y="85.8" font-size="19" fill="#495057" text-anchor="middle">Name</text></g><path d="M142.9 59.5 L315.7 56.3 L314.6 103.8 L144.8 102.5" fill="#171725" stroke="none" stroke-width="0" stroke-linecap="round"/><path d="M142.2 56.6 C178.5 57.7, 210.7 59.9, 314.6 56.6 M143.8 58.1 C194.0 58.6, 245.5 58.7, 314.6 58.6 M312.7 58.5 C314.0 74.9, 314.9 89.8, 314.4 105.3 M313.6 57.5 C313.3 71.3, 314.2 83.2, 314.1 103.8 M312.4 104.9 C271.2 106.5, 225.6 104.0, 143.2 104.9 M313.4 104.9 C247.4 103.8, 182.4 104.3, 144.4 104.7 M143.8 102.4 C143.3 94.3, 142.6 82.8, 143.0 57.4 M144.1 104.8 C144.0 90.8, 143.4 77.7, 143.6 58.4" fill="none" stroke="#363650" stroke-width="2.2" stroke-linecap="round"/><text x="229" y="87.3" font-size="18" fill="#ffffff" text-anchor="middle" font-family="sans-serif">Knight</text><g><path d="M336.7 55.9 C414.2 60.2, 491.3 59.5, 587.0 57.1 C594.2 61.2, 597.6 63.0, 597.5 68.1 C599.2 77.0, 595.4 82.0, 595.2 89.6 C595.8 99.5, 597.4 107.3, 589.7 102.4 C534.4 102.1, 479.3 102.9, 338.0 102.4 C331.3 104.1, 327.5 99.1, 329.2 92.1 C329.5 86.6, 328.5 79.3, 325.5 72.1 C327.1 64.1, 330.3 60.2, 338.5 55.8 C339.5 58, 339.5 58, 339.5 58" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M338.4 57.7 C388.0 61.0, 438.6 60.3, 585.1 59.4 M339.9 57.7 C391.8 58.6, 444.9 58.8, 585.9 58.4 M586.5 58 C592.9 59.2, 598.5 62.7, 599.4 70.2 M585.0 57.9 C595.5 57.7, 598.3 60.0, 599.6 69.4 M598.7 68.9 C596.5 74.7, 598.7 84.2, 597.3 94.1 M598.0 70.0 C597.4 77.2, 598.9 85.0, 598.6 92.6 M598 92.5 C598.2 99.5, 595.9 105.7, 585.7 103.2 M598.7 91.5 C598.8 98.9, 593.3 102.6, 585.8 104.5 M586.4 105.4 C527.3 102.6, 470.4 102.6, 341.0 102.9 M586.1 104.7 C501.8 104.1, 415.7 104.0, 339.7 104.1 M339.5 104 C330.9 104.3, 329.6 99.3, 327.3 93.7 M340.0 102.8 C333.3 103.8, 329.5 100.6, 329.2 91.8 M328.8 93.2 C328.8 88.8, 327.8 81.4, 329.3 68.2 M327.5 93.1 C328.8 85.9, 328.1 78.6, 327.2 70.3 M328 69.5 C329.6 61.0, 331.2 58.4, 341.3 57.4 M329.7 69.1 C328.9 62.5, 332.5 56.9, 341.0 58.0 M339.5 58 C339.5 58, 339.5 58, 339.5 58 M339.5 58 C339.5 58, 339.5 58, 339.5 58" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="463" y="85.8" font-size="19" fill="#495057" text-anchor="middle">white, default font, 18 px</text></g><g><path d="M10.2 114.2 C53.9 114.7, 90.4 114.3, 121.5 117.1 C123.9 117.8, 127.9 116.7, 132.5 127.6 C132.7 134.9, 127.2 136.6, 127.2 149.0 C128.6 159.8, 127.4 164.6, 121.6 159.9 C85.8 164.6, 50.2 162.9, 13.9 163.6 C4.9 164.5, 1.1 155.3, -1.1 151.8 C-2.0 143.8, -2.3 141.9, -0.3 126.6 C1.3 121.3, 2.5 114.0, 13.5 116.0 C11.5 116, 11.5 116, 11.5 116" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.8 114.7 C33.3 116.5, 56.0 116.7, 117.8 116.3 M12.3 116.8 C37.4 116.1, 62.6 115.9, 118.2 116.3 M118.5 116 C127.1 116.8, 130.7 119.9, 131.7 129.2 M119.9 115.7 C124.5 117.1, 128.9 118.8, 132.0 126.8 M131.0 127.4 C130.4 133.6, 129.6 139.3, 131.6 152.1 M130.8 128.2 C130.1 134.0, 130.0 140.7, 129.5 149.8 M130 150.5 C128.3 159.8, 127.5 161.8, 117.8 162.8 M130.6 151.3 C128.6 158.2, 127.1 163.9, 119.6 162.0 M117.2 160.9 C89.0 164.3, 64.1 163.7, 13.3 161.0 M119.3 162.8 C77.0 162.8, 36.8 162.1, 11.0 162.3 M11.5 162 C3.3 160.8, 1.6 159.6, -1.6 151.3 M12.9 160.8 C5.6 161.1, -1.9 158.4, -1.8 152.0 M-0.1 152.2 C-0.8 141.6, -0.8 133.5, 1.6 126.6 M0.1 149.9 C-0.6 146.2, -0.4 140.7, 0.7 127.2 M0 127.5 C-1.7 119.4, 4.0 117.0, 11.1 117.0 M-1.5 126.5 C0.8 119.5, 3.1 117.1, 11.7 114.1 M11.5 116 C11.5 116, 11.5 116, 11.5 116 M11.5 116 C11.5 116, 11.5 116, 11.5 116" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="65" y="143.8" font-size="19" fill="#495057" text-anchor="middle">HP and MP</text></g><path d="M143.3 115.2 L314.9 117.7 L313.0 162.1 L143.8 163.7" fill="#171725" stroke="none" stroke-width="0" stroke-linecap="round"/><path d="M144.8 117.3 C176.5 113.1, 212.0 116.3, 315.7 116.8 M144.1 115.4 C198.9 116.0, 251.9 115.6, 313.1 116.3 M312.3 116.7 C313.4 133.0, 315.0 149.7, 313.8 160.8 M314.7 115.7 C314.2 130.8, 314.2 146.6, 313.5 161.2 M315.1 160.9 C267.7 162.6, 220.5 163.1, 143.1 160.8 M313.5 161.8 C252.3 162.8, 190.4 163.1, 144.3 161.8 M144.9 161.9 C142.7 145.1, 144.1 131.1, 145.3 116.1 M143.4 162.8 C144.4 150.8, 144.2 139.1, 144.9 116.4" fill="none" stroke="#363650" stroke-width="2.2" stroke-linecap="round"/><text x="229" y="142.5" font-size="10" fill="#6C6C88" text-anchor="middle" font-family="sans-serif">HP 40/100</text><g><path d="M340.1 115.1 C397.8 118.0, 460.7 112.6, 585.4 113.2 C596.3 116.5, 600.9 119.2, 596.8 129.2 C595.4 132.6, 594.9 142.3, 595.3 150.4 C597.4 155.3, 593.3 164.0, 589.6 159.4 C534.4 163.3, 480.4 159.6, 339.3 160.7 C334.6 160.1, 330.8 160.3, 324.6 153.5 C330.2 145.1, 330.4 137.2, 329.8 129.9 C324.8 120.5, 330.7 116.6, 337.6 118.1 C339.5 116, 339.5 116, 339.5 116" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M339.7 117.2 C387.6 117.0, 437.8 118.0, 586.9 115.0 M338.9 116.1 C403.0 116.2, 466.1 115.6, 586.5 116.0 M586.5 116 C593.7 116.4, 598.9 119.1, 596.4 126.5 M587.2 115.5 C593.7 114.4, 599.6 119.6, 596.3 126.1 M599.2 127.8 C596.7 135.5, 596.5 145.5, 598.2 152.1 M597.9 128.3 C598.5 132.8, 598.5 138.3, 598.1 150.8 M598 150.5 C597.9 158.5, 595.2 163.6, 585.9 160.7 M598.5 149.6 C598.5 159.6, 592.7 163.2, 585.3 161.4 M587.3 161.7 C517.6 162.7, 448.1 161.6, 340.9 161.5 M586.7 162.6 C532.9 162.0, 479.6 162.3, 339.9 162.3 M339.5 162 C331.7 162.8, 329.5 158.2, 329.0 150.9 M338.3 160.9 C329.9 160.5, 326.9 158.2, 327.4 150.1 M327.1 149.5 C329.1 141.0, 326.5 133.2, 326.3 127.0 M328.7 150.4 C327.5 144.0, 328.4 135.5, 328.3 127.9 M328 127.5 C326.7 119.9, 332.9 117.6, 340.5 114.9 M326.8 125.9 C328.7 118.6, 333.9 115.1, 338.4 116.4 M339.5 116 C339.5 116, 339.5 116, 339.5 116 M339.5 116 C339.5 116, 339.5 116, 339.5 116" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="463" y="143.3" font-size="17" fill="#495057" text-anchor="middle">#6C6C88, default font, 10 px</text></g><g><path d="M14.3 173.7 C45.5 174.5, 76.3 175.3, 119.6 172.9 C125.9 173.1, 131.2 179.7, 131.8 188.8 C129.6 190.5, 127.4 196.9, 127.3 209.8 C130.2 215.6, 123.3 221.3, 121.6 217.0 C86.3 219.4, 52.5 219.2, 8.7 221.9 C1.4 220.5, -2.4 216.5, 1.2 206.3 C-0.4 202.2, 0.3 199.7, -2.9 184.5 C-0.9 177.7, 2.9 177.2, 12.6 171.5 C11.5 174, 11.5 174, 11.5 174" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.7 174.5 C32.8 172.6, 55.0 174.7, 120.0 175.0 M11.1 173.5 C40.9 174.9, 70.1 173.6, 118.9 173.8 M118.5 174 C127.9 174.0, 131.1 176.3, 128.7 185.5 M118.5 173.3 C126.9 173.8, 130.2 178.5, 128.6 183.5 M131.5 186.3 C130.6 190.8, 131.0 197.0, 128.9 210.0 M130.7 184.7 C129.4 194.3, 129.6 203.1, 130.8 208.0 M130 208.5 C131.5 215.1, 126.8 219.8, 118.0 220.2 M130.4 209.5 C128.3 214.8, 126.5 220.4, 119.1 218.8 M118.2 220.3 C86.2 219.2, 51.6 220.7, 13.3 219.8 M118.3 220.8 C91.4 220.5, 65.7 220.1, 11.2 220.5 M11.5 220 C4.2 219.2, 1.5 214.9, 0.0 208.4 M11.2 218.9 C2.2 222.0, -0.4 216.1, 0.5 210.3 M-1.7 208.5 C-0.5 202.0, 1.4 194.4, -1.4 185.4 M-0.5 208.9 C-0.1 202.6, -0.2 197.6, -0.0 184.8 M0 185.5 C-1.0 178.3, 2.1 172.6, 10.4 174.5 M-0.8 186.9 C0.5 179.7, 4.5 175.3, 13.3 172.5 M11.5 174 C11.5 174, 11.5 174, 11.5 174 M11.5 174 C11.5 174, 11.5 174, 11.5 174" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="65" y="201.8" font-size="19" fill="#495057" text-anchor="middle">Finish turn</text></g><path d="M143.6 174.5 L314.0 175.5 L315.0 220.3 L142.9 221.3" fill="#0088FF" stroke="none" stroke-width="0" stroke-linecap="round"/><path d="M143.7 174.4 C178.0 175.2, 213.3 175.8, 313.2 173.3 M144.4 174.6 C202.0 174.7, 260.1 173.8, 313.5 174.1 M315.5 174.9 C312.8 191.1, 315.0 209.7, 313.3 219.8 M314.1 173.8 C314.0 182.9, 315.0 193.4, 314.8 220.4 M314.3 220.5 C264.2 222.2, 215.5 222.2, 142.9 220.2 M313.5 220.6 C255.4 220.6, 198.4 220.7, 144.3 220.8 M142.5 221.5 C144.9 208.8, 144.7 201.5, 144.0 174.8 M144.5 220.8 C144.8 210.7, 143.2 200.5, 144.4 174.4" fill="none" stroke="#0066cc" stroke-width="2.2" stroke-linecap="round"/><text x="229" y="202.25" font-size="15" fill="#ffffff" text-anchor="middle" font-family="sans-serif">Finish turn</text><g><path d="M337.9 174.4 C436.4 177.1, 528.9 178.3, 583.8 174.9 C591.5 171.7, 597.5 175.4, 596.0 183.5 C599.1 190.5, 595.2 200.2, 595.4 211.2 C599.0 217.9, 596.0 220.6, 589.6 223.3 C534.4 218.8, 481.5 216.4, 340.7 218.9 C331.0 222.9, 327.2 214.7, 326.9 208.0 C330.9 203.5, 325.5 195.1, 327.2 187.8 C329.4 176.9, 331.1 173.0, 336.7 173.6 C339.5 174, 339.5 174, 339.5 174" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M338.0 173.6 C390.0 173.0, 437.0 175.6, 585.7 173.6 M339.4 174.5 C412.7 176.0, 487.3 176.1, 587.1 173.7 M586.5 174 C594.5 173.6, 599.4 179.1, 597.0 186.5 M585.8 173.2 C596.1 175.2, 596.8 179.3, 597.0 187.0 M599.7 186.8 C596.8 191.7, 597.8 194.0, 599.2 210.0 M597.7 184.8 C597.8 193.1, 598.1 200.7, 597.7 209.0 M598 208.5 C597.6 217.4, 594.4 221.6, 586.1 221.8 M598.3 207.8 C598.3 216.1, 592.2 219.6, 584.7 218.3 M585.2 220.8 C504.8 219.9, 422.8 220.6, 340.9 220.2 M585.9 220.6 C516.1 221.4, 446.2 220.5, 340.1 220.5 M339.5 220 C332.6 221.2, 329.5 217.2, 327.1 208.0 M340.2 219.0 C330.6 221.3, 328.4 215.9, 329.7 208.4 M329.1 209.5 C329.9 201.4, 329.2 197.7, 326.9 185.8 M328.1 207.6 C328.3 200.3, 327.3 192.4, 327.6 185.5 M328 185.5 C327.4 178.8, 330.9 173.1, 339.8 172.5 M327.5 186.3 C328.4 178.8, 331.1 173.3, 340.0 174.8 M339.5 174 C339.5 174, 339.5 174, 339.5 174 M339.5 174 C339.5 174, 339.5 174, 339.5 174" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="463" y="201.8" font-size="19" fill="#495057" text-anchor="middle">#0088FF, white label</text></g><g><path d="M11.6 233.2 C37.2 231.1, 68.9 233.1, 117.7 228.6 C128.0 235.1, 127.7 235.9, 131.0 243.1 C133.3 248.4, 127.7 254.8, 127.5 263.8 C131.8 271.4, 126.0 277.9, 121.5 280.8 C86.8 280.9, 48.1 282.3, 10.4 280.2 C4.7 276.5, 0.9 270.9, -3.4 267.7 C0.3 260.6, 2.2 257.6, 1.4 242.3 C-3.1 234.1, 3.3 233.6, 11.7 233.8 C11.5 232, 11.5 232, 11.5 232" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.3 230.6 C32.2 234.2, 54.0 231.2, 118.6 233.7 M11.7 232.0 C46.3 231.7, 79.4 231.2, 117.9 231.4 M118.5 232 C125.1 231.1, 131.6 236.3, 129.3 241.8 M117.1 231.0 C125.1 230.5, 131.5 234.0, 129.4 244.4 M128.4 245.3 C130.7 251.7, 128.7 258.3, 129.9 268.0 M130.5 242.9 C130.5 250.0, 131.0 256.3, 130.4 266.2 M130 266.5 C131.2 274.1, 126.1 277.8, 118.2 277.7 M130.2 267.6 C128.1 275.4, 125.9 276.9, 118.5 279.8 M119.3 279.7 C79.9 276.0, 42.6 276.1, 13.3 278.7 M119.0 278.7 C84.4 278.2, 50.1 278.1, 11.4 278.7 M11.5 278 C5.1 277.6, 1.5 273.8, 1.7 265.6 M13.1 277.1 C2.9 278.7, 1.2 273.7, -1.3 268.6 M0.3 264.8 C0.2 262.4, 0.5 255.4, -0.8 244.2 M0.7 266.1 C0.7 260.7, 0.5 254.4, -0.7 244.3 M0 243.5 C-0.3 237.3, 3.8 231.7, 13.3 232.0 M-0.1 243.8 C0.3 235.8, 5.8 233.5, 10.7 230.9 M11.5 232 C11.5 232, 11.5 232, 11.5 232 M11.5 232 C11.5 232, 11.5 232, 11.5 232" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="65" y="259.8" font-size="19" fill="#495057" text-anchor="middle">Background</text></g><path d="M144.0 233.8 L313.1 233.3 L313.5 278.5 L145.5 278.9" fill="#2b2b2b" stroke="none" stroke-width="0" stroke-linecap="round"/><path d="M142.7 231.4 C179.5 233.7, 211.0 231.7, 314.3 233.5 M144.7 231.9 C205.1 233.4, 266.6 233.8, 313.9 231.9 M315.0 233.1 C315.0 249.3, 314.2 266.0, 312.7 278.8 M313.5 232.0 C314.9 244.1, 314.9 256.9, 314.3 277.9 M313.4 276.6 C260.6 278.2, 210.4 277.8, 142.8 279.7 M313.6 277.6 C260.3 276.6, 206.4 276.4, 144.2 277.9 M143.6 277.4 C144.4 263.2, 142.6 249.9, 142.8 233.6 M143.8 278.8 C143.3 261.5, 144.0 243.5, 143.8 232.4" fill="none" stroke="#555555" stroke-width="2.2" stroke-linecap="round"/><text x="229" y="258.5" font-size="10" fill="#ffffff" text-anchor="middle" font-family="sans-serif"></text><g><path d="M341.2 233.6 C420.1 234.9, 498.4 231.5, 587.8 231.1 C593.6 233.8, 600.8 238.4, 595.2 244.6 C596.0 252.9, 595.4 260.5, 595.5 265.2 C600.6 273.7, 591.9 277.2, 589.5 280.3 C534.4 279.9, 477.0 278.8, 342.1 277.2 C334.3 278.9, 330.5 275.9, 329.2 269.3 C324.9 255.1, 327.4 253.0, 324.7 245.6 C327.2 233.3, 331.5 229.4, 342.7 229.1 C339.5 232, 339.5 232, 339.5 232" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M339.3 233.1 C389.6 232.0, 439.1 230.3, 587.5 232.2 M340.0 231.4 C423.9 232.2, 508.5 232.8, 586.3 231.3 M586.5 232 C595.3 230.7, 596.2 235.5, 597.6 242.8 M588.0 230.8 C594.3 231.9, 598.1 234.9, 597.7 243.8 M596.6 242.1 C597.0 249.0, 599.2 255.3, 596.5 268.0 M597.5 243.1 C597.1 248.8, 597.6 253.9, 597.3 267.2 M598 266.5 C597.3 272.8, 593.7 279.6, 586.3 279.3 M598.0 265.9 C598.0 272.6, 595.7 276.1, 588.3 279.3 M586.1 277.0 C492.1 280.1, 400.5 279.5, 340.9 278.9 M586.5 278.6 C499.3 279.4, 411.3 278.7, 338.8 278.6 M339.5 278 C333.5 279.6, 329.4 272.5, 328.7 265.2 M338.5 277.1 C331.3 278.0, 329.9 273.6, 327.9 266.6 M327.4 265.8 C326.6 257.2, 327.9 249.5, 327.5 244.7 M327.4 266.6 C327.3 258.5, 328.0 249.3, 328.7 243.2 M328 243.5 C328.0 234.1, 332.6 232.3, 339.1 233.6 M328.2 243.2 C328.2 234.8, 332.5 231.5, 341.5 233.2 M339.5 232 C339.5 232, 339.5 232, 339.5 232 M339.5 232 C339.5 232, 339.5 232, 339.5 232" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="463" y="259.8" font-size="19" fill="#495057" text-anchor="middle">#2b2b2b</text></g></svg>
+</figure>
+<p>Colours lived in a dozen places: some in <code>HudStyle</code>, others as constants of their own views. 15 text sizes were under 12 px.</p>
+<p>The goal: a HUD that looks like a fantasy game and reads on a phone.</p>
+<p>The scope was every screen&rsquo;s chrome: the menu, the dialogs, the HUD, the talk panel, the shop, the quests, the pause, the save slots, the virtual pad and the world builder. Not the pixel art, not the health and mana bars, and not the black void around the battlefield.</p>
+<h2 id="three-directions-on-a-branch">Three directions on a branch<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>I didn&rsquo;t want to argue about colours in the abstract. So I built three themes on a prototype branch and compared every view on screenshots:</p>
+<ul>
+<li><strong>Tavern</strong>: warm mid-tone wood and brass, with a pixel font.</li>
+<li><strong>Arcade</strong>: saturated teal and violet, with a rounded display font.</li>
+<li><strong>Parchment</strong>: cream panels, dark ink, brown buttons and a deep red accent.</li>
+</ul>
+<p>Parchment won. It was the most readable, and it fit a fantasy world best.</p>
+<p>The prototype had a theme switch. I threw it away. <strong>A second look doubles every screenshot to check</strong>, and nobody had asked to pick one.</p>
+<h2 id="readable-on-paper">Readable on paper<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>A light HUD changes every highlight. The old yellow selection, <code>#FFD84A</code>, vanishes on cream, so it became a dark amber, <code>#8A5300</code>. The green for gains darkened too.</p>
+<p>The rule is simple: every text colour reaches at least 4.5:1 on the panel it sits on. Text on the panel is 12.6:1, and the faintest grey is 5.0:1. A test checks every pair, so a future colour can&rsquo;t quietly break it.</p>
+<p>The fonts are Alegreya: <strong>Alegreya SC Bold</strong> for titles, names and buttons, and <strong>Alegreya Medium</strong> for running text. The prototype used small caps everywhere, which looked great on a button and made a quest description slow to read.</p>
+<p>The prototype also drew the font 1.2× bigger than asked, to dodge resizing the layouts. It made quest lines and long names cramped. Instead, a type scale replaced each view&rsquo;s own sizes:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 424 222" width="424" height="222" role="img" aria-labelledby="the-type-scale-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="the-type-scale-title">The type scale drawn at its own sizes: CAPTION 12, BODY 15, NAME 18, TITLE 22 and DISPLAY 40, beside an orange note: nothing goes under 12 px.</title><path d="M0,0 L250,193.7" stroke="none"/><text x="0" y="27.200000000000003" font-size="12" fill="currentColor" text-anchor="start">CAPTION 12</text><text x="0" y="57.7" font-size="15" fill="currentColor" text-anchor="start">BODY 15</text><text x="0" y="91.5" font-size="18" fill="currentColor" text-anchor="start">NAME 18</text><text x="0" y="129.7" font-size="22" fill="currentColor" text-anchor="start">TITLE 22</text><text x="0" y="187.7" font-size="40" fill="currentColor" text-anchor="start">DISPLAY 40</text><g transform="rotate(2 332 93.85)"><path d="M285.3 34.6 C319.2 32.9, 359.2 29.3, 373.2 33.0 C385.0 32.2, 395.0 36.1, 394.2 52.6 C395.3 79.0, 393.0 103.0, 391.6 137.9 C390.6 151.7, 390.5 154.4, 379.0 157.6 C350.9 155.3, 320.1 158.1, 288.6 158.4 C273.3 159.1, 267.4 149.7, 268.9 135.5 C271.0 115.0, 267.3 94.0, 268.8 48.5 C271.5 34.5, 275.8 31.8, 287.3 31.2 C288 31.8, 288 31.8, 288 31.8" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M286.7 32.2 C304.3 32.1, 321.8 31.0, 374.7 30.7 M288.9 32.3 C319.5 32.2, 351.4 32.5, 376.1 32.6 M376 31.8 C387.8 30.2, 392.4 36.7, 394.0 50.1 M376.8 30.4 C389.3 33.1, 392.7 37.8, 394.1 49.5 M392.9 49.0 C395.2 69.6, 394.3 85.5, 394.8 139.3 M394.3 49.6 C393.9 84.2, 394.7 120.2, 394.0 137.8 M394 137.8 C394.9 150.7, 387.2 155.6, 375.9 155.1 M393.9 139.1 C395.9 149.6, 387.2 157.3, 375.5 156.5 M374.3 155.4 C359.8 156.3, 341.7 154.9, 289.7 157.3 M375.5 156.6 C342.2 155.6, 308.5 155.9, 288.1 156.7 M288 155.8 C274.5 155.9, 271.4 150.4, 269.8 136.1 M287.9 155.0 C275.8 155.2, 268.5 149.1, 271.0 136.0 M268.6 138.1 C270.3 108.8, 269.0 75.0, 269.9 51.4 M270.0 138.5 C270.1 114.6, 269.8 89.6, 270.4 50.2 M270 49.8 C270.4 36.6, 277.6 32.7, 289.0 31.4 M270.6 48.9 C270.1 35.9, 275.2 33.5, 288.7 31.2 M288 31.8 C288 31.8, 288 31.8, 288 31.8 M288 31.8 C288 31.8, 288 31.8, 288 31.8" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="332" y="75.4" font-size="19" fill="#a8460a" text-anchor="middle">Nothing</text><text x="332" y="98.6" font-size="19" fill="#a8460a" text-anchor="middle">goes under</text><text x="332" y="121.8" font-size="19" fill="#a8460a" text-anchor="middle">12 px</text></g></svg>
+</figure>
+<p>Nothing goes under 12 px, and another test fails if a view tries.</p>
+<p>The tradeoff: a light HUD around a black battlefield void, and no dark mode.</p>
+<h2 id="what-the-parchment-exposed">What the parchment exposed<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The new look landed, and then the small problems showed up, one after another. None of them were new. The dark HUD had hidden them.</p>
+<h3 id="low-labels">Low labels<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>Every button drew its label low, 3.5 px under the middle on the main menu. Alegreya keeps room above its capitals for accents, and KorGE centres that whole box. The fix lifts each label by an amount worked out from the font, so the capitals sit on the middle at any size. A fixed 3 px nudge would have been wrong at every other size.</p>
+<h3 id="clipped-shadows">Clipped shadows<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The inventory, the shop and the call to action were exactly 390 px wide, edge to edge. Six boxes of 60 px and five gaps of 6 px. So the screen cut off the outer half of every edge button&rsquo;s shadow. On navy you couldn&rsquo;t see it; on parchment you could. Now there&rsquo;s a 12 px margin, and the boxes are 56 px.</p>
+<h3 id="two-reds">Two reds<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h3>
+<p>The primary button was the new deep red. The destructive button kept the old red. On the pause screen, Resume and the Quit that loses your progress looked the same.</p>
+<p>A second prototype compared five primary colours with three destructive styles. The primary kept its deep red. The destructive button became a filled light orange, <code>#F7A440</code>, with a dark ink label. And Abandon on the quest detail, which only asks, became an ordinary brown button. <strong>Only the button that loses something looks dangerous.</strong></p>
+<p>What&rsquo;s still unfinished: the world builder&rsquo;s forms still touch the screen edges, and the Storybook&rsquo;s own chrome stays dark.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Compare on screenshots, not in your head.</strong> Three real themes on real views settled it faster than any discussion.</li>
+<li><strong>One look is cheaper than two.</strong> A theme setting nobody asked for doubles every check.</li>
+<li><strong>Put the rules in tests.</strong> Contrast and minimum text size are now checked, not remembered.</li>
+<li><strong>A restyle is never one change.</strong> A new background reveals every shortcut the old one was hiding.</li>
+<li><strong>Colour should mean something.</strong> Primary and destructive must be told apart at a glance.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Every new view now starts on parchment, in Alegreya, from the type scale. The first one to be born that way is the cooking panel. The world builder, its own full-screen HUD, still waits for its margins.</p>
+<p><strong>A look isn&rsquo;t a coat of paint. It&rsquo;s a set of rules, and every view has to follow them.</strong></p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/effect-combos/"><small>← Part 23</small>Effect combos</a><a class="is-next" href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/"><small>Part 25 →</small>Cooking bat wings at a campfire</a>
+  </nav>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Nov 30, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

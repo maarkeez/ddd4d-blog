@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="print">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Turning loot into dinner: a recipe subdomain the inventory never hears of, one generic request to change an inventory, and three ways in judged on video.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Cooking bat wings at a campfire :: DDD4D">
+    <meta name="twitter:description" content="Turning loot into dinner: a recipe subdomain the inventory never hears of, one generic request to change an inventory, and three ways in judged on video.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Cooking bat wings at a campfire :: DDD4D">
+    <meta property="og:description" content="Turning loot into dinner: a recipe subdomain the inventory never hears of, one generic request to change an inventory, and three ways in judged on video.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-11-30T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-30T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Domain-Model">
+    <meta property="article:tag" content="Clean-Architecture">
+    <meta property="article:tag" content="Ui-Design">
+    <meta itemprop="name" content="Cooking bat wings at a campfire :: DDD4D">
+    <meta itemprop="description" content="Turning loot into dinner: a recipe subdomain the inventory never hears of, one generic request to change an inventory, and three ways in judged on video.">
+    <meta itemprop="datePublished" content="2026-11-30T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-11-30T00:00:00+00:00">
+    <meta itemprop="wordCount" content="903">
+    <meta itemprop="keywords" content="Tessavar,Domain-Model,Clean-Architecture,Ui-Design">
+    <title>Cooking bat wings at a campfire :: DDD4D</title>
+    <link href="http://localhost:1313/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html" rel="canonical" type="text/html" title="Cooking bat wings at a campfire :: DDD4D">
+    <link href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.md" rel="alternate" type="text/markdown" title="Cooking bat wings at a campfire :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-print.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/cooking-bat-wings-at-a-campfire\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support print" data-origin="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#loot-that-becomes-food">Loot that becomes food</a></li>
+    <li><a href="#keeping-the-inventory-ignorant">Keeping the inventory ignorant</a></li>
+    <li><a href="#three-ways-in-judged-on-video">Three ways in, judged on video</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Cooking bat wings at a campfire</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html" title="From dark navy to parchment (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle"><span><i class="fa-fw fas fa-chevron-right"></i></span></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/clean-architecture/index.html">Clean-Architecture</a></li>
+    <li><a class="term-link" href="/tags/domain-model/index.html">Domain-Model</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+    <li><a class="term-link" href="/tags/ui-design/index.html">Ui-Design</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 25</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-11-30">30 November 2026</time>
+</div>
+
+<h1 id="cooking-bat-wings-at-a-campfire">Cooking bat wings at a campfire</h1>
+
+<p>The hero walks out of a fight with three bats at 40/100 health.</p>
+<p>Unless a potion happened to drop, there&rsquo;s one way to heal while exploring: walk all the way back to the Tessavar alchemist and pay 25 gold for a health elixir.</p>
+<blockquote>
+<p>What did I get from those bats, anyway?</p>
+</blockquote>
+<p>Nothing useful, most of the time. And nothing in the game was ever made from anything else.</p>
+<p><strong>I wanted the bats you just fought to become the dinner that keeps you going.</strong></p>
+<h2 id="loot-that-becomes-food">Loot that becomes food<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p><a href="/sagas/tessavar-devlog/add-loot-mechanic/index.html">Loot</a> gave enemies something to drop, and <a href="/sagas/tessavar-devlog/game-economy/index.html">the economy</a> gave items a price. But a defeated bat or rat only dropped potions or a hammer.</p>
+<p>Cooking ties those together:</p>
+<ul>
+<li>Bats drop <strong>bat wings</strong> and rats drop <strong>rat meat</strong>, two ingredients.</li>
+<li>A party member cooks a <strong>dish</strong> from them by following a <strong>recipe</strong>.</li>
+<li>It happens while exploring, with the leader next to a <strong>campfire</strong>.</li>
+</ul>
+<p>Two recipes ship, with placeholder art and numbers:</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -17 492 307" width="492" height="307" role="img" aria-labelledby="two-recipes-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="two-recipes-title">Two recipes. Two yellow bat wing notes become a green Bat Wing Skewer that heals 20. Two yellow rat meat notes become a green Rat Stew that heals 50.</title><g transform="rotate(-1 62 62)"><path d="M15.3 1.9 C43.4 -1.8, 71.3 2.3, 106.1 -1.1 C118.4 0.6, 122.0 6.5, 121.3 18.7 C125.2 36.1, 119.8 61.7, 121.0 105.6 C126.2 117.2, 120.6 122.6, 109.2 123.9 C78.1 126.2, 51.5 121.3, 17.0 125.0 C7.3 123.7, 1.3 115.6, 1.2 107.4 C3.7 76.6, 1.0 40.4, -2.1 17.4 C-1.0 3.8, 3.9 1.2, 14.9 -1.9 C18 0, 18 0, 18 0" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.2 -1.1 C37.2 0.6, 53.3 0.4, 104.6 -1.1 M17.5 -0.1 C47.9 0.5, 80.0 0.5, 105.9 -0.7 M106 0 C117.3 -1.1, 123.8 5.7, 124.4 19.4 M106.6 0.5 C120.0 -0.4, 124.4 5.7, 124.5 19.8 M124.0 19.5 C124.7 46.7, 125.2 72.4, 123.7 107.7 M123.4 18.1 C122.9 42.0, 123.9 64.6, 124.3 106.7 M124 106 C122.9 117.7, 117.2 123.9, 104.9 125.8 M125.0 106.5 C123.1 116.9, 116.0 124.9, 104.1 122.1 M106.1 123.6 C74.7 125.1, 40.5 123.6, 19.8 125.0 M105.2 124.8 C85.0 123.7, 63.1 124.1, 18.8 123.8 M18 124 C7.3 125.5, 1.6 117.6, -1.4 104.9 M19.2 122.6 C6.4 125.7, -0.8 118.9, 1.9 107.0 M-0.4 107.4 C1.7 75.4, 1.4 49.1, 0.4 19.1 M-0.4 105.1 C-0.8 72.8, -0.4 41.1, 0.3 18.5 M0 18 C0.6 7.4, 6.4 -1.3, 19.1 -1.7 M0.7 19.3 C1.2 5.4, 6.7 0.7, 19.3 1.4 M18 0 C18 0, 18 0, 18 0 M18 0 C18 0, 18 0, 18 0" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="66.8" font-size="19" fill="#9c4f00" text-anchor="middle">bat wing</text></g><g transform="rotate(1 204 62)"><path d="M159.4 2.7 C194.0 2.7, 221.6 0.6, 250.5 1.1 C258.0 -0.8, 269.1 9.0, 266.3 20.3 C263.9 50.2, 263.6 86.6, 263.1 107.0 C269.0 119.5, 260.6 121.9, 251.2 123.4 C229.2 126.4, 212.4 125.8, 163.3 121.8 C150.9 126.1, 145.0 120.5, 140.9 109.1 C141.0 81.6, 138.8 56.7, 142.1 20.8 C143.3 3.0, 146.1 -3.0, 159.9 0.3 C160 0, 160 0, 160 0" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M160.8 1.5 C177.1 -1.1, 196.6 -0.3, 247.7 1.0 M159.8 -0.8 C193.1 -0.8, 225.0 0.5, 248.3 -0.9 M248 0 C261.5 -1.5, 266.0 4.9, 266.7 16.8 M247.9 0.3 C259.0 1.0, 265.0 6.6, 266.9 19.2 M266.2 16.4 C265.1 39.4, 266.2 60.4, 264.4 107.6 M266.2 18.2 C266.2 37.8, 265.6 56.1, 265.2 105.9 M266 106 C266.5 116.4, 258.9 125.7, 247.0 123.7 M266.9 104.8 C267.0 118.2, 259.7 124.1, 247.9 125.7 M246.9 124.3 C214.0 123.6, 178.9 125.1, 161.8 125.4 M248.5 124.8 C224.2 124.5, 198.5 124.1, 160.0 123.9 M160 124 C149.7 123.9, 143.6 116.3, 143.3 104.4 M158.6 122.7 C148.8 125.1, 141.9 118.7, 140.9 105.0 M140.8 104.8 C141.8 80.8, 142.4 53.8, 142.7 19.5 M142.2 105.6 C141.8 81.0, 141.3 56.8, 141.9 17.4 M142 18 C142.9 4.2, 149.3 -0.7, 158.9 -0.1 M143.0 18.7 C143.1 4.5, 147.3 -1.3, 160.0 -0.4 M160 0 C160 0, 160 0, 160 0 M160 0 C160 0, 160 0, 160 0" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="66.8" font-size="19" fill="#9c4f00" text-anchor="middle">bat wing</text></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M276,62 Q301.0,62.0 326,62" stroke-dasharray="1 6"/><path d="M316.0,68.0 L326,62 L316.0,56.0"/></g><g transform="rotate(-2 396 62)"><path d="M353.4 -3.4 C370.2 0.3, 393.4 -1.2, 438.1 -3.4 C454.4 -2.2, 459.4 4.7, 461.3 15.0 C456.5 46.7, 454.4 76.3, 455.1 108.4 C455.0 115.0, 450.5 121.2, 443.2 122.9 C412.7 122.9, 388.0 126.4, 352.7 125.3 C337.8 121.7, 331.8 118.7, 330.6 104.0 C331.2 69.0, 336.4 37.7, 336.2 17.3 C330.8 9.0, 338.3 -0.4, 354.8 2.4 C352 0, 352 0, 352 0" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M351.7 0.6 C370.6 -1.2, 386.3 0.5, 440.8 -0.4 M352.1 0.3 C386.5 -0.5, 421.7 0.3, 440.7 0.7 M440 0 C452.1 1.6, 458.2 7.7, 459.0 17.7 M439.2 0.1 C452.2 -1.7, 459.7 7.4, 459.3 18.5 M458.5 16.9 C459.1 49.8, 457.1 83.5, 458.6 107.6 M457.2 18.4 C457.9 51.1, 457.4 84.5, 457.9 105.1 M458 106 C456.6 118.7, 450.5 123.9, 439.1 125.3 M458.8 106.7 C456.8 119.6, 453.5 123.3, 441.7 125.1 M441.2 125.0 C420.9 123.8, 402.6 124.6, 353.8 122.2 M440.0 124.8 C413.3 123.4, 385.8 124.1, 351.2 124.0 M352 124 C338.6 122.3, 335.6 118.5, 334.3 107.6 M351.5 122.7 C341.1 124.4, 334.7 118.6, 334.1 107.2 M335.6 105.7 C331.9 82.7, 333.5 62.0, 335.0 16.3 M334.8 106.1 C334.4 71.7, 334.7 37.4, 333.6 18.1 M334 18 C335.3 4.7, 338.5 -0.2, 352.3 1.5 M335.4 18.2 C335.0 7.6, 342.0 0.9, 350.7 1.8 M352 0 C352 0, 352 0, 352 0 M352 0 C352 0, 352 0, 352 0" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="396" y="43.6" font-size="19" fill="#1d6b2e" text-anchor="middle">Bat Wing</text><text x="396" y="66.8" font-size="19" fill="#1d6b2e" text-anchor="middle">Skewer:</text><text x="396" y="89.9" font-size="19" fill="#1d6b2e" text-anchor="middle">heals 20</text></g><g transform="rotate(-1 62 210)"><path d="M14.6 145.4 C44.8 149.0, 74.5 148.0, 106.6 146.9 C118.1 151.2, 123.6 155.2, 123.5 164.6 C126.0 191.2, 122.3 214.0, 121.2 251.1 C121.8 265.3, 121.3 275.3, 109.2 270.4 C87.8 271.2, 66.0 272.1, 16.1 270.1 C5.4 272.1, -0.5 264.9, 1.2 253.6 C2.2 228.7, 1.2 202.0, -2.5 168.6 C-0.9 156.3, 4.5 150.2, 17.0 145.8 C18 148, 18 148, 18 148" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.7 147.7 C34.5 150.2, 53.6 149.4, 104.3 149.7 M18.5 147.7 C36.2 147.8, 55.5 148.0, 105.3 148.5 M106 148 C116.7 149.2, 124.5 154.9, 125.4 166.7 M104.5 147.9 C119.4 147.7, 124.3 152.1, 125.6 165.9 M124.7 165.4 C121.9 190.5, 124.2 219.4, 123.3 255.6 M124.0 166.5 C123.3 194.9, 124.8 224.0, 124.6 254.1 M124 254 C124.2 265.3, 119.7 273.7, 105.2 271.2 M124.7 253.0 C124.8 264.8, 117.2 270.6, 105.3 272.5 M105.9 273.7 C84.1 270.4, 65.0 270.4, 19.8 270.6 M105.5 272.8 C76.4 272.1, 45.3 272.0, 18.2 272.2 M18 272 C5.0 272.3, 1.6 265.2, -0.7 255.2 M18.5 270.8 C7.5 271.8, 1.5 266.4, 1.2 253.3 M0.8 254.7 C1.2 236.2, 0.2 214.7, 1.3 164.7 M-0.5 254.6 C1.0 227.9, 0.3 201.1, -0.8 166.8 M0 166 C1.6 153.1, 5.4 148.4, 19.8 147.4 M1.7 165.6 C0.9 154.7, 6.6 146.9, 19.5 148.0 M18 148 C18 148, 18 148, 18 148 M18 148 C18 148, 18 148, 18 148" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="214.8" font-size="19" fill="#9c4f00" text-anchor="middle">rat meat</text></g><g transform="rotate(1 204 210)"><path d="M158.7 146.2 C195.3 146.6, 224.8 146.2, 251.0 149.1 C257.7 149.8, 263.9 150.9, 268.5 166.1 C268.6 187.7, 263.1 203.7, 263.2 252.5 C264.6 267.6, 261.2 274.6, 251.1 269.9 C221.3 274.4, 191.6 272.7, 162.4 273.6 C149.1 274.5, 143.1 263.1, 140.9 255.3 C139.4 233.7, 139.0 218.2, 141.7 165.1 C143.3 155.5, 146.7 146.0, 162.0 148.0 C160 148, 160 148, 160 148" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M161.3 146.7 C178.0 148.5, 196.9 148.7, 247.3 148.3 M160.8 148.8 C181.4 148.3, 202.2 148.0, 247.7 148.3 M248 148 C260.9 148.8, 266.7 154.1, 267.7 167.7 M249.4 147.7 C258.4 149.1, 264.9 153.0, 268.0 165.3 M267.0 165.9 C265.9 186.9, 265.1 207.3, 267.6 255.6 M266.8 166.7 C266.6 190.6, 266.5 215.4, 265.5 253.3 M266 254 C264.3 267.6, 261.4 271.8, 247.3 272.8 M266.6 254.8 C264.6 266.1, 260.9 273.9, 249.1 272.0 M246.7 270.9 C223.4 274.2, 203.4 273.5, 161.8 271.0 M248.8 272.8 C213.8 272.8, 180.8 272.0, 159.5 272.3 M160 272 C147.5 270.8, 143.6 267.4, 140.4 254.8 M161.4 270.8 C149.8 271.1, 140.1 266.2, 140.2 255.5 M141.9 255.7 C141.3 220.5, 141.3 187.7, 143.6 165.1 M142.1 253.4 C141.9 236.1, 142.0 216.9, 142.7 165.7 M142 166 C140.3 153.6, 148.2 149.0, 159.6 149.0 M140.5 165.0 C142.8 153.7, 147.3 149.1, 160.2 146.1 M160 148 C160 148, 160 148, 160 148 M160 148 C160 148, 160 148, 160 148" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="214.8" font-size="19" fill="#9c4f00" text-anchor="middle">rat meat</text></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M276,210 Q301.0,210.0 326,210" stroke-dasharray="1 6"/><path d="M316.0,216.0 L326,210 L316.0,204.0"/></g><g transform="rotate(1 396 210)"><path d="M352.7 146.9 C371.5 151.0, 396.6 144.5, 438.6 144.6 C454.1 148.5, 460.9 153.3, 456.8 167.7 C454.3 195.0, 453.9 228.6, 455.3 253.9 C457.4 263.1, 451.2 274.0, 443.1 269.4 C422.3 274.7, 402.4 270.3, 351.8 270.4 C342.7 270.1, 336.8 268.1, 330.6 257.0 C336.4 227.9, 336.6 199.3, 335.8 168.4 C330.8 154.7, 338.9 148.6, 350.1 150.1 C352 148, 352 148, 352 148" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M352.3 149.4 C368.0 148.4, 386.6 149.6, 440.4 146.8 M351.3 148.2 C374.8 148.5, 397.1 147.8, 440.0 148.0 M440 148 C451.5 148.4, 458.9 153.3, 456.4 165.0 M440.7 147.5 C451.6 146.4, 459.6 153.8, 456.3 164.6 M459.2 166.3 C456.3 197.2, 456.1 230.5, 458.2 255.6 M457.9 166.8 C458.3 186.4, 458.3 206.9, 458.1 254.3 M458 254 C457.9 266.3, 453.0 273.6, 439.4 270.7 M458.5 253.1 C458.5 267.4, 450.6 273.2, 438.8 271.4 M441.0 271.6 C416.3 272.8, 391.9 271.4, 353.8 271.4 M440.3 272.8 C420.5 271.7, 401.5 272.0, 352.5 272.4 M352 272 C339.9 272.8, 335.5 266.1, 335.0 254.4 M350.8 270.9 C338.0 270.5, 332.9 266.1, 333.4 253.6 M333.1 253.0 C335.0 222.4, 332.4 192.4, 332.3 165.5 M334.7 253.9 C332.9 226.7, 333.8 197.4, 334.3 166.4 M334 166 C332.7 154.1, 341.0 149.6, 353.0 146.9 M332.8 164.4 C334.7 152.7, 342.0 147.1, 350.9 148.4 M352 148 C352 148, 352 148, 352 148 M352 148 C352 148, 352 148, 352 148" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="396" y="203.2" font-size="19" fill="#1d6b2e" text-anchor="middle">Rat Stew:</text><text x="396" y="226.3" font-size="19" fill="#1d6b2e" text-anchor="middle">heals 50</text></g></svg>
+</figure>
+<p>I split it in two. First the rules, with no way to cook except from the tests. Then the screen: a panel to cook from, and a campfire the player can actually reach.</p>
+<p>No cooking in battles. The CPU never cooks. And every recipe is known from the start.</p>
+<h2 id="keeping-the-inventory-ignorant">Keeping the inventory ignorant<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The tempting place for cooking is the inventory. That&rsquo;s where the ingredients are.</p>
+<p>But a recipe needs a campfire, and a campfire is a building on the battlefield. Cooking in the inventory would make it depend on buildings and hold the campfire rule. After <a href="/sagas/tessavar-devlog/architecture-redesign/index.html">untangling the cycles</a>, I didn&rsquo;t want to tie them back up.</p>
+<p>So cooking lives in its own <code>recipe</code> subdomain, and only the screen and the world depend on it. It changes an inventory through one generic request:</p>
+<blockquote>
+<p>Replace these stored items with those.</p>
+</blockquote>
+<p>Use up two bat wings, store one skewer. It&rsquo;s all-or-nothing: if an item isn&rsquo;t there, or the result wouldn&rsquo;t fit, nothing changes. <strong>The inventory never learns the word &ldquo;cook&rdquo;.</strong> An architecture test keeps it that way.</p>
+<p>The words mattered too. I picked recipe, dish and cook over craft and crafting material, because the mechanic only makes food.</p>
+<p>A few more decisions fell out of the rules:</p>
+<ul>
+<li><strong>Ingredients</strong> are a third loot type. They&rsquo;re stored, given, sold and dropped like any item, but never consumed or equipped.</li>
+<li><strong>Any party member</strong> cooks from its own inventory, while the leader stands next to the campfire. Give already moves items between them.</li>
+<li><strong>Every recipe is known from the start.</strong> Learned recipes would need to be saved, and every old save would break.</li>
+</ul>
+<p>One surprise: a world could only hold one building of each kind. Every building&rsquo;s id was its definition. So every placed building got its own id, like <code>fortress-1</code>, and the world files went to version 2.</p>
+<h2 id="three-ways-in-judged-on-video">Three ways in, judged on video<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>With the rules done, only the tests could cook. The hero could loot two wings and do nothing with them.</p>
+<p>The cooking panel itself was clear: every recipe, each ingredient with have/need, <code>1/2</code> in red when missing. One dish per tap of Cook, and the cook blinks.</p>
+<p>How to open it was not. Three candidates:</p>
+<ul>
+<li><strong>A</strong> next to the campfire.</li>
+<li><strong>Cook</strong> as the primary button of a stored ingredient.</li>
+<li><strong>A pot button</strong> on the inventory&rsquo;s title line.</li>
+</ul>
+<p>Screenshots don&rsquo;t show a press, a blink or a walk to the campfire. So I taught the <a href="/sagas/tessavar-devlog/storybook/index.html">Storybook</a> screenshot script to record video. Chrome encodes its own screencast, so no ffmpeg was needed, and an <code>.mp4</code> version plays on an iPhone.</p>
+<p>I watched all three, recorded on a portrait phone screen. <strong>A next to the campfire won.</strong> It&rsquo;s where the player already is, and it reads like talking to an npc. If an npc stands next to the leader, A still means talk.</p>
+<p>Then a campfire went into the middle of the meadow nest in Tessavar, where the bats wander. You cook the wings right where they drop.</p>
+<p>The tradeoff: time keeps running while the panel is open, as in the inventory. A battle that starts closes it. Stopping time would have needed a new party mode.</p>
+<p>What&rsquo;s unfinished: the art is placeholder, the numbers aren&rsquo;t tuned, and the cooking panel&rsquo;s screenshots and the videos of the way in still wait for my approval.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Build the rules before the screen.</strong> Cooking worked in tests first, so the panel only had to show it.</li>
+<li><strong>Teach a subdomain a generic verb, not your feature.</strong> &ldquo;Replace stored items&rdquo; serves cooking without the inventory knowing about it.</li>
+<li><strong>Judge motion on video.</strong> A screenshot can&rsquo;t show how a way in feels.</li>
+<li><strong>Reuse the buttons the player already knows.</strong> A next to a campfire beat a new button.</li>
+<li><strong>Put the reward where the fight is.</strong> A campfire in the bats&rsquo; nest closes the loop.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Cooking works end to end, but it still looks like a placeholder. Next come the real art for the dishes, the ingredients and the campfire, and a gameplay pass on the numbers: how often wings drop, how much a skewer heals, and where campfires stand.</p>
+<p><strong>A new mechanic feels real only once the player can find it, try it and see it work, all in one place.</strong></p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/"><small>← Part 24</small>From dark navy to parchment</a><span class="ddd4d-soon">Next part coming soon.</span>
+  </nav>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Nov 30, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

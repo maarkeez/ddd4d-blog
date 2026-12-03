@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Cqrs :: Tag :: DDD4D</title>
+    <link>http://localhost:1313/tags/cqrs/index.html</link>
+    <description></description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 09 Dec 2025 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/cqrs/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Relationship between Event Storming, DDD and CQRS</title>
+      <link>http://localhost:1313/notes/relationship-between-event-storming-ddd-and-cqrs/index.html</link>
+      <pubDate>Tue, 09 Dec 2025 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/notes/relationship-between-event-storming-ddd-and-cqrs/index.html</guid>
+      <description>Why Event Storming fits so well with Domain-Driven Design and CQRS, and why it depends on neither.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="print">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Event Storming models what the business does, not how the software is built, and that is what keeps the board useful.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Why Event Storming is technology-independent :: DDD4D">
+    <meta name="twitter:description" content="Event Storming models what the business does, not how the software is built, and that is what keeps the board useful.">
+    <meta property="og:url" content="http://localhost:1313/notes/why-event-storming-is-technology-independent/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Why Event Storming is technology-independent :: DDD4D">
+    <meta property="og:description" content="Event Storming models what the business does, not how the software is built, and that is what keeps the board useful.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="All notes">
+    <meta property="article:published_time" content="2025-12-16T00:00:00+00:00">
+    <meta property="article:modified_time" content="2025-12-16T00:00:00+00:00">
+    <meta property="article:tag" content="Domain-Event">
+    <meta property="article:tag" content="Ubiquitous-Language">
+    <meta property="article:tag" content="Bounded-Context">
+    <meta property="article:tag" content="Event-Sourcing">
+    <meta itemprop="name" content="Why Event Storming is technology-independent :: DDD4D">
+    <meta itemprop="description" content="Event Storming models what the business does, not how the software is built, and that is what keeps the board useful.">
+    <meta itemprop="datePublished" content="2025-12-16T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2025-12-16T00:00:00+00:00">
+    <meta itemprop="wordCount" content="1004">
+    <meta itemprop="keywords" content="Domain-Event,Ubiquitous-Language,Bounded-Context,Event-Sourcing">
+    <title>Why Event Storming is technology-independent :: DDD4D</title>
+    <link href="http://localhost:1313/notes/why-event-storming-is-technology-independent/index.html" rel="canonical" type="text/html" title="Why Event Storming is technology-independent :: DDD4D">
+    <link href="/notes/why-event-storming-is-technology-independent/index.md" rel="alternate" type="text/markdown" title="Why Event Storming is technology-independent :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-print.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/notes\/why-event-storming-is-technology-independent\/index.html';
+      window.relearn.relBasePath='..\/..';
+      window.relearn.relBaseUri='..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support print" data-origin="/notes/why-event-storming-is-technology-independent/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#it-models-the-domain-not-the-system">It models the domain, not the system</a></li>
+    <li><a href="#it-prevents-premature-design-decisions">It prevents premature design decisions</a></li>
+    <li><a href="#it-allows-multiple-implementation-outcomes">It allows multiple implementation outcomes</a></li>
+    <li><a href="#it-keeps-language-aligned-with-the-business">It keeps language aligned with the business</a></li>
+    <li><a href="#what-about-the-event-sourcing-vocabulary">What about the event-sourcing vocabulary?</a></li>
+    <li><a href="#see-also">See also</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/notes/index.html"><span itemprop="name">All notes</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Why Event Storming is technology-independent</span><meta itemprop="position" content="3"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/notes/why-event-storming-is-technology-independent/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/notes/why-event-storming-is-technology-independent/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/notes/your-first-user-story-mapping-session/index.html" title="Your first User Story Mapping session (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/notes/why-event-storming-uses-past-tense/index.html" title="Why Event Storming uses past tense (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable notes" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/bounded-context/index.html">Bounded-Context</a></li>
+    <li><a class="term-link" href="/tags/domain-event/index.html">Domain-Event</a></li>
+    <li><a class="term-link" href="/tags/event-sourcing/index.html">Event-Sourcing</a></li>
+    <li><a class="term-link" href="/tags/ubiquitous-language/index.html">Ubiquitous-Language</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+<a class="ddd4d-topic-link" href="/topics/event-storming/">Event Storming</a><a class="ddd4d-topic-link" href="/topics/domain-driven-design/">DDD</a>
+  <time datetime="2025-12-16">16 December 2025</time>
+</div>
+
+<h1 id="why-event-storming-is-technology-independent">Why Event Storming is technology-independent</h1>
+
+<p>Event Storming focuses on <strong>business behavior</strong>, not implementation. Nothing on the wall says which database, framework or architecture the team will use. That is not an oversight. It is one of the reasons the method works at all.</p>
+<h2 id="it-models-the-domain-not-the-system">It models the domain, not the system<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The questions an Event Storming session asks are business questions:</p>
+<ul>
+<li>What happens in the business?</li>
+<li>Who is involved?</li>
+<li>How do things influence each other?</li>
+</ul>
+<p>Look at the notes on a board and you will find the same thing every time. <a href="/notes/event-syntax/index.html">Events</a> say what happened, <a href="/notes/command-syntax/index.html">commands</a> say what someone wanted to do, <a href="/notes/actor-definitions/index.html">actors</a> say who did it, and views say what they needed to see first. None of them assumes a technical architecture.</p>
+<p>Take the book tracking board from <a href="/notes/your-first-event-storming-session/index.html">Your first Event Storming session</a>. <em>Book read</em> is true whether the application stores it in a table, appends it to an event log, or a reader ticks a box in a notebook. The board describes the business that exists before any of those choices, and it keeps describing it after them.</p>
+<h2 id="it-prevents-premature-design-decisions">It prevents premature design decisions<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>When technical constraints come into the room too early, the conversation drifts towards the solution. Teams start to:</p>
+<ul>
+<li>Design database schemas.</li>
+<li>Choose frameworks.</li>
+<li>Define APIs.</li>
+</ul>
+<p>Each of those is a decision that should come <em>from</em> an understanding of the domain, and each of them is made here before that understanding exists. Worse, they change who can take part. The moment someone draws a table with foreign keys, the domain experts stop talking, and the people who know the business become an audience.</p>
+<p>Event Storming avoids this by only allowing domain behavior on the wall. When someone says &ldquo;and then we save it to Postgres&rdquo;, the facilitator asks what happened in the business at that moment, and writes that down instead. If the idea is worth keeping, it goes on a grey note next to the event, to come back to once the flow is clear, as <a href="/notes/how-to-resolve-common-problems-in-an-event-storming-session/index.html#participants-focus-on-solutions-instead-of-events">How to resolve common problems in an Event Storming session</a> suggests. If it is a real open question, it becomes a red <a href="/notes/color-legend/index.html">hotspot</a>. Either way, it is not a design decision made in passing.</p>
+<h2 id="it-allows-multiple-implementation-outcomes">It allows multiple implementation outcomes<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Because the board says nothing about technology, a single Event Storming model can lead to very different solutions:</p>
+<ul>
+<li>A monolithic application.</li>
+<li>Microservices.</li>
+<li>An event-driven architecture.</li>
+<li>A solution with no software at all.</li>
+</ul>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -16 588 448" width="588" height="448" role="img" aria-labelledby="outcomes-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="outcomes-title">A reader marks a book as read on the reading progress page, and the Book entity records that the book was read. Dotted arrows lead from this one flow to four possible implementations: a module in a monolith, a Reading microservice, a message on an event bus, and a tick in a paper reading log.</title><g><path d="M293.3 1.6 C366.1 -1.6, 438.7 1.8, 538.5 -0.9 C546.5 0.6, 548.0 4.3, 547.3 12.2 C552.0 14.6, 546.7 25.2, 547.0 34.1 C552.2 41.3, 548.8 44.6, 541.7 45.9 C462.9 48.5, 388.3 44.5, 294.7 46.9 C289.1 45.7, 285.3 39.7, 285.2 35.9 C287.4 29.1, 284.6 16.9, 281.9 10.9 C283.0 1.7, 285.8 1.2, 292.4 -1.9 C295.5 0, 295.5 0, 295.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M294.0 -0.9 C345.4 1.2, 392.8 1.0, 537.3 -0.9 M295.1 -0.1 C379.7 1.5, 465.8 1.6, 538.5 -0.5 M538.5 0 C545.4 -1.1, 549.8 3.6, 550.4 12.9 M539.1 0.5 C548.1 -0.4, 550.4 3.6, 550.5 13.3 M550.0 13.0 C550.4 20.1, 550.9 25.9, 549.7 36.2 M549.4 11.6 C549.3 18.1, 550.4 23.2, 550.3 35.2 M550 34.5 C548.9 41.9, 545.4 45.9, 537.4 47.8 M551.0 35.0 C549.1 41.1, 544.1 46.9, 536.6 44.1 M538.6 45.7 C450.5 47.6, 360.0 46.4, 297.0 46.8 M537.8 46.7 C479.9 45.4, 420.5 45.7, 296.2 45.9 M295.5 46 C289.1 47.5, 285.6 41.8, 282.6 33.4 M296.7 44.6 C288.2 47.7, 283.2 43.1, 285.9 35.5 M283.6 35.9 C285.7 25.4, 285.4 20.8, 284.4 12.6 M283.6 33.6 C283.6 25.4, 284.0 17.7, 284.3 12.0 M284 11.5 C284.6 5.2, 288.3 -1.3, 296.6 -1.7 M284.7 12.8 C285.2 3.3, 288.5 0.7, 296.8 1.4 M295.5 0 C295.5 0, 295.5 0, 295.5 0 M295.5 0 C295.5 0, 295.5 0, 295.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="417" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">Book</text></g><g><path d="M68.4 57.0 C71.8 58.2, 74.9 62.6, 76.8 66.2 C78.6 69.8, 80.1 74.5, 79.6 78.7 C79.1 82.9, 76.6 88.3, 73.6 91.3 C70.5 94.3, 65.2 96.7, 61.4 96.7 C57.6 96.7, 53.2 94.2, 50.6 91.4 C48.0 88.6, 46.5 84.1, 45.8 79.9 C45.0 75.8, 44.6 70.0, 46.2 66.3 C47.8 62.6, 51.5 59.0, 55.4 57.6 C59.3 56.3, 66.8 57.7, 69.5 58.1 C72.2 58.5, 71.6 59.6, 71.6 60.0 M65.3 56.5 C68.7 57.2, 72.5 61.0, 75.0 64.5 C77.6 67.9, 80.6 73.1, 80.4 77.2 C80.1 81.2, 76.3 85.7, 73.6 88.9 C71.0 92.0, 67.9 95.4, 64.4 95.9 C61.0 96.4, 55.9 94.4, 52.9 91.9 C49.9 89.5, 47.7 85.2, 46.6 81.0 C45.5 76.9, 45.0 70.9, 46.3 67.1 C47.6 63.3, 51.1 60.0, 54.4 58.3 C57.7 56.5, 64.1 57.1, 65.9 56.6 C67.7 56.2, 65.3 55.3, 65.0 55.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 95 C37.0 104.7, 25.4 129.6, 22.4 140.6 M56.4 96.2 C37.0 105.3, 22.5 130.8, 24.1 139.7 M23.2 139.5 C46.3 140.0, 64.0 139.8, 96.9 140.3 M23.9 140.1 C40.2 140.6, 55.4 140.3, 97.6 139.2 M98 139 C97.5 126.2, 84.6 102.7, 66.0 96.0 M98.4 138.7 C97.7 124.5, 86.3 102.4, 67.5 93.3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g><g><path d="M7.4 136.6 C29.7 139.9, 58.5 138.4, 116.1 136.6 C127.1 137.8, 129.4 142.0, 131.3 147.0 C127.0 156.5, 125.0 164.0, 125.1 172.4 C125.0 173.7, 123.2 177.2, 121.2 178.9 C83.2 179.1, 51.0 182.6, 6.7 181.3 C-2.9 177.7, -6.2 177.4, -7.4 168.0 C-6.7 159.4, -1.4 154.6, -1.8 149.3 C-7.2 146.4, -2.4 139.6, 8.8 142.4 C6 140, 6 140, 6 140" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.7 140.6 C29.4 138.8, 49.9 140.6, 118.8 139.6 M6.1 140.3 C49.9 139.5, 94.5 140.3, 118.7 140.7 M118 140 C124.8 141.6, 128.2 145.0, 129.0 149.7 M117.2 140.1 C124.8 138.3, 129.7 144.7, 129.3 150.5 M128.5 148.9 C128.6 156.7, 126.7 165.5, 128.6 171.6 M127.2 150.4 C128.4 157.7, 128.0 165.7, 127.9 169.1 M128 170 C126.6 177.3, 123.2 179.9, 117.1 181.3 M128.8 170.7 C126.8 178.2, 126.2 179.3, 119.7 181.1 M119.2 181.0 C93.8 180.0, 70.4 180.7, 7.8 178.2 M118.0 180.8 C83.8 179.4, 48.9 180.0, 5.2 180.0 M6 180 C-2.1 178.3, -2.4 177.2, -3.7 171.6 M5.5 178.7 C0.4 180.4, -3.3 177.2, -3.9 171.2 M-2.4 169.7 C-5.5 164.1, -3.9 160.8, -3.0 148.3 M-3.2 170.1 C-3.6 162.2, -3.3 154.4, -4.4 150.1 M-4 150 C-2.7 142.0, -2.1 139.8, 6.3 141.5 M-2.6 150.2 C-3.0 145.0, 1.4 140.9, 4.7 141.8 M6 140 C6 140, 6 140, 6 140 M6 140 C6 140, 6 140, 6 140" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="164.8" font-size="19" fill="#9c4f00" text-anchor="middle">Reader</text></g><g><path d="M156.6 53.4 C186.8 57.0, 216.5 56.0, 248.6 54.9 C260.1 59.2, 265.6 63.2, 265.5 72.6 C268.0 99.2, 264.3 122.0, 263.2 159.1 C263.8 173.3, 263.3 183.3, 251.2 178.4 C229.8 179.2, 208.0 180.1, 158.1 178.1 C147.4 180.1, 141.5 172.9, 143.2 161.6 C144.2 136.7, 143.2 110.0, 139.5 76.6 C141.1 64.3, 146.5 58.2, 159.0 53.8 C160 56, 160 56, 160 56" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.7 55.7 C176.5 58.2, 195.6 57.4, 246.3 57.7 M160.5 55.7 C178.2 55.8, 197.5 56.0, 247.3 56.5 M248 56 C258.7 57.2, 266.5 62.9, 267.4 74.7 M246.5 55.9 C261.4 55.7, 266.3 60.1, 267.6 73.9 M266.7 73.4 C263.9 98.5, 266.2 127.4, 265.3 163.6 M266.0 74.5 C265.3 102.9, 266.8 132.0, 266.6 162.1 M266 162 C266.2 173.3, 261.7 181.7, 247.2 179.2 M266.7 161.0 C266.8 172.8, 259.2 178.6, 247.3 180.5 M247.9 181.7 C226.1 178.4, 207.0 178.4, 161.8 178.6 M247.5 180.8 C218.4 180.1, 187.3 180.0, 160.2 180.2 M160 180 C147.0 180.3, 143.6 173.2, 141.3 163.2 M160.5 178.8 C149.5 179.8, 143.5 174.4, 143.2 161.3 M142.8 162.7 C143.2 144.2, 142.2 122.7, 143.3 72.7 M141.5 162.6 C143.0 135.9, 142.3 109.1, 141.2 74.8 M142 74 C143.6 61.1, 147.4 56.4, 161.8 55.4 M143.7 73.6 C142.9 62.7, 148.6 54.9, 161.5 56.0 M160 56 C160 56, 160 56, 160 56 M160 56 C160 56, 160 56, 160 56" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="99.6" font-size="19" fill="#1d6b2e" text-anchor="middle">Reading</text><text x="204" y="122.8" font-size="19" fill="#1d6b2e" text-anchor="middle">progress</text><text x="204" y="145.9" font-size="19" fill="#1d6b2e" text-anchor="middle">page</text></g><g><path d="M300.7 54.2 C337.3 54.6, 366.8 54.2, 393.0 57.1 C399.7 57.8, 405.9 58.9, 410.5 74.1 C410.6 95.7, 405.1 111.7, 405.2 160.5 C406.6 175.6, 403.2 182.6, 393.1 177.9 C363.3 182.4, 333.6 180.7, 304.4 181.6 C291.1 182.5, 285.1 171.1, 282.9 163.3 C281.4 141.7, 281.0 126.2, 283.7 73.1 C285.3 63.5, 288.7 54.0, 304.0 56.0 C302 56, 302 56, 302 56" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M303.3 54.7 C320.0 56.5, 338.9 56.7, 389.3 56.3 M302.8 56.8 C323.4 56.3, 344.2 56.0, 389.7 56.3 M390 56 C402.9 56.8, 408.7 62.1, 409.7 75.7 M391.4 55.7 C400.4 57.1, 406.9 61.0, 410.0 73.3 M409.0 73.9 C407.9 94.9, 407.1 115.3, 409.6 163.6 M408.8 74.7 C408.6 98.6, 408.5 123.4, 407.5 161.3 M408 162 C406.3 175.6, 403.4 179.8, 389.3 180.8 M408.6 162.8 C406.6 174.1, 402.9 181.9, 391.1 180.0 M388.7 178.9 C365.4 182.2, 345.4 181.5, 303.8 179.0 M390.8 180.8 C355.8 180.8, 322.8 180.0, 301.5 180.3 M302 180 C289.5 178.8, 285.6 175.4, 282.4 162.8 M303.4 178.8 C291.8 179.1, 282.1 174.2, 282.2 163.5 M283.9 163.7 C283.3 128.5, 283.3 95.7, 285.6 73.1 M284.1 161.4 C283.9 144.1, 284.0 124.9, 284.7 73.7 M284 74 C282.3 61.6, 290.2 57.0, 301.6 57.0 M282.5 73.0 C284.8 61.7, 289.3 57.1, 302.2 54.1 M302 56 C302 56, 302 56, 302 56 M302 56 C302 56, 302 56, 302 56" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="111.2" font-size="19" fill="#0f4c8a" text-anchor="middle">Mark book</text><text x="346" y="134.3" font-size="19" fill="#0f4c8a" text-anchor="middle">as read</text></g><g><path d="M444.7 54.9 C463.5 59.0, 488.6 52.5, 530.6 52.6 C546.1 56.5, 552.9 61.3, 548.8 75.7 C546.3 103.0, 545.9 136.6, 547.3 161.9 C549.4 171.1, 543.2 182.0, 535.1 177.4 C514.3 182.7, 494.4 178.3, 443.8 178.4 C434.7 178.1, 428.8 176.1, 422.6 165.0 C428.4 135.9, 428.6 107.3, 427.8 76.4 C422.8 62.7, 430.9 56.6, 442.1 58.1 C444 56, 444 56, 444 56" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M444.3 57.4 C460.0 56.4, 478.6 57.6, 532.4 54.8 M443.3 56.2 C466.8 56.5, 489.1 55.8, 532.0 56.0 M532 56 C543.5 56.4, 550.9 61.3, 548.4 73.0 M532.7 55.5 C543.6 54.4, 551.6 61.8, 548.3 72.6 M551.2 74.3 C548.3 105.2, 548.1 138.5, 550.2 163.6 M549.9 74.8 C550.3 94.4, 550.3 114.9, 550.1 162.3 M550 162 C549.9 174.3, 545.0 181.6, 531.4 178.7 M550.5 161.1 C550.5 175.4, 542.6 181.2, 530.8 179.4 M533.0 179.6 C508.3 180.8, 483.9 179.4, 445.8 179.4 M532.3 180.8 C512.5 179.7, 493.5 180.0, 444.5 180.4 M444 180 C431.9 180.8, 427.5 174.1, 427.0 162.4 M442.8 178.9 C430.0 178.5, 424.9 174.1, 425.4 161.6 M425.1 161.0 C427.0 130.4, 424.4 100.4, 424.3 73.5 M426.7 161.9 C424.9 134.7, 425.8 105.4, 426.3 74.4 M426 74 C424.7 62.1, 433.0 57.6, 445.0 54.9 M424.8 72.4 C426.7 60.7, 434.0 55.1, 442.9 56.4 M444 56 C444 56, 444 56, 444 56 M444 56 C444 56, 444 56, 444 56" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="122.8" font-size="19" fill="#9c4f00" text-anchor="middle">Book read</text></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M275,188 Q171.7,242.3 62,282" stroke-dasharray="1 6"/><path d="M69.4,273.0 L62,282 L73.4,284.2"/></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M275,188 Q245.9,239.8 204,282" stroke-dasharray="1 6"/><path d="M206.8,270.7 L204,282 L215.3,279.1"/></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M275,188 Q304.1,239.8 346,282" stroke-dasharray="1 6"/><path d="M334.7,279.1 L346,282 L343.2,270.7"/></g><g fill="none" stroke="#868e96" stroke-width="2" stroke-linecap="round"><path d="M275,188 Q378.3,242.3 488,282" stroke-dasharray="1 6"/><path d="M476.6,284.2 L488,282 L480.6,273.0"/></g><g><path d="M20.8 289.7 C46.1 290.7, 70.9 291.5, 107.1 288.9 C117.7 289.1, 125.2 297.8, 125.8 311.3 C123.9 333.5, 121.7 360.3, 121.3 397.3 C124.2 407.4, 115.1 415.3, 109.1 411.0 C79.8 413.2, 52.1 413.0, 15.2 415.9 C3.6 414.5, -2.4 408.3, 1.2 393.8 C0.6 374.9, 1.4 357.6, -2.9 307.0 C-0.9 295.9, 5.1 293.2, 19.1 287.5 C18 290, 18 290, 18 290" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.2 290.5 C35.5 288.7, 53.9 290.9, 107.5 291.0 M17.6 289.5 C42.2 290.8, 66.1 289.6, 106.4 289.8 M106 290 C119.7 290.0, 125.1 294.5, 122.7 308.0 M106.0 289.3 C118.7 289.8, 124.2 296.7, 122.6 306.0 M125.5 308.8 C124.3 332.0, 124.7 356.8, 122.9 397.5 M124.7 307.2 C123.8 341.8, 123.9 375.5, 124.8 395.5 M124 396 C125.5 407.0, 118.6 413.8, 105.5 414.2 M124.4 397.0 C122.3 406.6, 118.4 414.4, 106.6 412.8 M105.7 414.3 C79.5 413.3, 50.7 414.8, 19.8 413.8 M105.8 414.8 C83.6 414.4, 62.7 414.0, 17.7 414.5 M18 414 C6.4 413.2, 1.5 406.7, 0.0 395.9 M17.7 412.9 C4.4 416.0, -0.4 407.9, 0.5 397.8 M-1.7 396.0 C-0.9 369.8, 1.0 342.6, -1.4 307.9 M-0.5 396.4 C-0.5 375.1, -0.5 355.2, -0.0 307.3 M0 308 C-1.0 296.5, 4.3 288.6, 16.9 290.5 M-0.8 309.4 C0.5 297.9, 6.6 291.3, 19.8 288.5 M18 290 C18 290, 18 290, 18 290 M18 290 C18 290, 18 290, 18 290" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="345.2" font-size="19" fill="#495057" text-anchor="middle">A module in</text><text x="62" y="368.3" font-size="19" fill="#495057" text-anchor="middle">a monolith</text></g><g><path d="M158.0 290.5 C196.7 291.3, 228.0 292.7, 244.7 291.2 C257.4 287.7, 265.5 293.5, 264.0 306.0 C266.4 330.0, 262.5 356.8, 263.4 398.7 C267.0 409.7, 261.9 414.6, 251.1 417.3 C230.9 413.5, 212.9 410.6, 161.5 412.7 C147.2 416.9, 141.2 406.5, 140.9 395.5 C144.6 369.0, 139.2 338.6, 141.2 310.3 C143.4 295.1, 147.3 289.0, 157.2 289.6 C160 290, 160 290, 160 290" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.2 289.5 C179.0 288.6, 193.6 291.7, 247.0 289.5 M159.9 290.6 C185.5 291.1, 212.8 291.1, 248.8 289.6 M248 290 C260.3 289.6, 267.4 297.2, 265.0 309.0 M247.3 289.2 C261.9 291.2, 264.8 297.5, 265.0 309.5 M267.7 309.3 C264.7 328.3, 265.7 344.7, 267.2 397.5 M265.7 307.3 C265.5 337.5, 265.8 367.0, 265.7 396.5 M266 396 C265.6 409.2, 260.3 415.6, 247.6 415.8 M266.3 395.3 C266.3 407.9, 258.0 413.6, 246.2 412.3 M246.5 415.0 C218.8 413.5, 189.1 414.3, 161.8 414.3 M247.3 414.7 C222.8 415.2, 198.2 414.0, 160.7 414.6 M160 414 C148.8 415.2, 143.5 409.0, 141.1 395.5 M160.7 413.0 C146.7 415.3, 142.4 407.7, 143.7 395.9 M143.1 397.0 C144.4 371.7, 143.7 350.8, 140.9 308.3 M142.1 395.1 C142.1 365.7, 141.1 335.7, 141.6 308.0 M142 308 C141.4 297.0, 147.1 289.1, 160.3 288.5 M141.5 308.8 C142.4 296.9, 147.2 289.3, 160.5 290.8 M160 290 C160 290, 160 290, 160 290 M160 290 C160 290, 160 290, 160 290" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="345.2" font-size="19" fill="#495057" text-anchor="middle">A Reading</text><text x="204" y="368.3" font-size="19" fill="#495057" text-anchor="middle">microservice</text></g><g><path d="M302.1 291.2 C322.9 289.0, 349.8 291.0, 389.2 286.6 C403.8 293.1, 405.7 296.0, 409.0 307.6 C412.0 326.5, 406.3 346.5, 405.5 393.3 C409.8 405.2, 401.8 413.9, 393.0 416.8 C364.4 416.7, 331.7 418.0, 300.9 416.2 C290.8 412.5, 284.9 404.7, 280.6 397.2 C284.8 374.0, 286.7 354.9, 285.4 306.8 C280.9 294.3, 289.5 291.6, 302.2 291.8 C302 290, 302 290, 302 290" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M302.8 288.6 C318.9 292.1, 336.9 289.0, 390.1 291.7 M302.2 290.0 C330.7 289.8, 357.7 289.3, 389.4 289.4 M390 290 C401.0 289.1, 409.6 296.4, 407.3 306.3 M388.6 289.0 C400.9 288.5, 409.5 294.2, 407.4 308.9 M406.4 309.8 C408.7 338.7, 406.7 367.8, 407.9 397.5 M408.5 307.4 C408.7 333.3, 409.2 358.4, 408.4 395.7 M408 396 C409.2 407.9, 401.9 413.8, 389.7 413.7 M408.2 397.1 C406.1 409.2, 401.8 412.9, 390.0 415.8 M390.8 415.7 C358.1 412.1, 327.6 412.2, 303.8 414.7 M390.5 414.7 C361.9 414.1, 333.7 414.0, 301.9 414.7 M302 414 C291.2 413.6, 285.5 407.6, 285.7 395.1 M303.6 413.1 C289.1 414.7, 285.2 407.6, 282.7 398.1 M284.3 394.3 C284.5 377.2, 284.8 355.5, 283.2 308.7 M284.7 395.6 C284.7 374.0, 284.6 351.4, 283.3 308.8 M284 308 C283.7 297.4, 289.9 289.7, 303.8 290.0 M283.9 308.3 C284.3 296.0, 292.0 291.5, 301.2 288.9 M302 290 C302 290, 302 290, 302 290 M302 290 C302 290, 302 290, 302 290" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="333.6" font-size="19" fill="#495057" text-anchor="middle">A message</text><text x="346" y="356.8" font-size="19" fill="#495057" text-anchor="middle">on an event</text><text x="346" y="379.9" font-size="19" fill="#495057" text-anchor="middle">bus</text></g><g><path d="M446.1 292.0 C473.4 293.4, 500.1 289.2, 533.6 288.9 C543.4 291.8, 552.8 298.5, 547.2 309.1 C547.7 340.6, 547.2 371.4, 547.5 394.7 C552.6 407.6, 541.7 413.2, 535.0 416.3 C515.5 417.0, 492.5 415.7, 447.1 413.0 C434.5 414.9, 428.5 409.7, 427.2 398.8 C422.0 361.4, 424.5 335.9, 422.7 310.1 C425.2 293.5, 431.6 287.4, 447.2 287.1 C444 290, 444 290, 444 290" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M443.7 291.3 C462.4 290.4, 480.1 288.3, 533.2 290.2 M444.6 289.3 C474.1 290.1, 504.5 290.9, 531.7 289.1 M532 290 C545.2 288.7, 548.2 295.6, 549.6 307.3 M533.5 288.8 C544.1 289.9, 550.1 295.1, 549.7 308.3 M548.6 306.6 C549.2 331.4, 551.3 355.7, 548.5 397.5 M549.5 307.6 C548.6 329.0, 549.2 349.9, 549.3 396.7 M550 396 C549.3 406.6, 543.5 415.6, 531.8 415.3 M550.0 395.4 C550.0 406.4, 545.5 412.1, 533.8 415.3 M531.5 412.8 C497.4 415.9, 466.0 415.2, 445.7 415.1 M532.0 414.7 C501.1 414.8, 469.2 414.0, 443.1 414.8 M444 414 C433.7 415.6, 427.4 406.3, 426.7 394.7 M443.0 413.1 C431.4 414.0, 427.9 407.4, 425.9 396.1 M425.4 395.3 C424.6 361.5, 425.9 328.5, 425.5 309.2 M425.4 396.1 C425.5 364.6, 426.2 332.0, 426.7 307.7 M426 308 C426.0 294.3, 432.8 290.3, 443.6 291.6 M426.2 307.7 C426.2 295.0, 432.6 289.5, 446.0 291.2 M444 290 C444 290, 444 290, 444 290 M444 290 C444 290, 444 290, 444 290" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="333.6" font-size="19" fill="#495057" text-anchor="middle">A tick in a</text><text x="488" y="356.8" font-size="19" fill="#495057" text-anchor="middle">paper</text><text x="488" y="379.9" font-size="19" fill="#495057" text-anchor="middle">reading log</text></g></svg>
+</figure>
+<p>The last option matters more than it looks. Sometimes the board shows that the real problem is a missing conversation between two departments, or a form that asks for the wrong thing. The best fix can be a new checklist, not a new service. A session that started with a framework already chosen could never reach that conclusion.</p>
+<p>The model stays valid whatever the team picks. If the team builds a monolith today and splits it later, the events, commands and boundaries on the board are still the same. That makes the board a good place to argue about architecture, because everyone is arguing about the same business.</p>
+<h2 id="it-keeps-language-aligned-with-the-business">It keeps language aligned with the business<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>By staying away from technology, the words on the board remain:</p>
+<ul>
+<li><strong>Understandable by non-technical stakeholders.</strong> A domain expert can read <em>Book read</em> and say whether it is right. They cannot do that with <code>UPDATE books SET status = 3</code>.</li>
+<li><strong>Stable over time.</strong> Frameworks and databases are replaced every few years. The fact that readers finish books does not change when the team migrates to a new stack.</li>
+<li><strong>Reusable across implementations.</strong> The same words can name the module, the service, the message and the column, so the code keeps the <a href="/notes/your-first-event-storming-session/index.html#step-7-build-your-ubiquitous-language">ubiquitous language</a> the team agreed on at the wall.</li>
+</ul>
+<h2 id="what-about-the-event-sourcing-vocabulary">What about the event-sourcing vocabulary?<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>There is an obvious objection. Commands, events, read models and policies are also the building blocks of CQRS and event sourcing, and the <a href="/notes/history-of-event-storming/index.html">history of Event Storming</a> shows the method borrowed that vocabulary directly. Doesn&rsquo;t that tie it to one architecture?</p>
+<p>It doesn&rsquo;t. The vocabulary is borrowed because it is a good way to describe <em>behavior</em>, and every business has behavior. A board full of events makes event sourcing easy to adopt if the team wants it, because the translation is almost one to one. It does not require it. A CRUD application with a status column can implement <em>Book read</em> just as well, and so can the paper log. <a href="/notes/relationship-between-event-storming-ddd-and-cqrs/index.html">Relationship between Event Storming, DDD and CQRS</a> goes deeper into why the method fits CQRS so well without depending on it.</p>
+<p>The closest Event Storming gets to the code is the Software Design format, where the team groups the flow under the entities and aggregates that own each change. Even there, the decision is about ownership and consistency in the business (&ldquo;who decides that a book is read?&rdquo;), not about which technology enforces it. Picking the technology is the next step, and it happens after the session, with a much better idea of what it needs to support.</p>
+<h2 id="see-also">See also<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><a href="/notes/your-first-event-storming-session/index.html">Your first Event Storming session</a>, to build a board and see what ends up on it.</li>
+<li><a href="/notes/how-to-facilitate-an-event-storming-session/index.html">How to facilitate an Event Storming session</a> and <a href="/notes/how-to-resolve-common-problems-in-an-event-storming-session/index.html">How to resolve common problems in an Event Storming session</a>, for keeping the conversation on the business when it drifts to technology.</li>
+<li><a href="/notes/history-of-event-storming/index.html">History of Event Storming</a>, for where the vocabulary came from.</li>
+<li><a href="/notes/relationship-between-event-storming-ddd-and-cqrs/index.html">Relationship between Event Storming, DDD and CQRS</a>, for how the board connects to those two without depending on them.</li>
+<li><a href="/notes/color-legend/index.html">Color legend</a>, <a href="/notes/actor-definitions/index.html">Actor definitions</a>, <a href="/notes/command-syntax/index.html">Command syntax</a> and <a href="/notes/event-syntax/index.html">Event syntax</a>, for the notation used on this blog.</li>
+<li><a href="/notes/why-event-storming-uses-past-tense/index.html">Why Event Storming uses past tense</a>, for why every event on the board is a fact that has already happened.</li>
+</ul>
+
+
+  <section class="ddd4d-related">
+    <h2>Related notes</h2>
+    <ul class="ddd4d-latest"><li class="ddd4d-note-row">
+  <time datetime="2025-12-11">Dec 11</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-uses-past-tense/">Why Event Storming uses past tense</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-04">Dec 4</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/history-of-event-storming/">History of Event Storming</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-09">Dec 9</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/relationship-between-event-storming-ddd-and-cqrs/">Relationship between Event Storming, DDD and CQRS</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-11-11">Nov 11</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/your-first-event-storming-session/">Your first Event Storming session</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-tutorial" href="/diataxis/tutorial/">Tutorial</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-02">Dec 2</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/command-syntax/">Command syntax</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-reference" href="/diataxis/reference/">Reference</a>
+
+</li>
+</ul>
+  </section>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Dec 16, 2025
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

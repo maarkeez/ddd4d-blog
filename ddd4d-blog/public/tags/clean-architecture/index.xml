@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Clean-Architecture :: Tag :: DDD4D</title>
+    <link>http://localhost:1313/tags/clean-architecture/index.html</link>
+    <description></description>
+    <generator>Hugo</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 30 Nov 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:1313/tags/clean-architecture/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How to build a type-safe EventBus for KorGE</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html</link>
+      <pubDate>Tue, 22 Sep 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html</guid>
+      <description>How my first EventBus was more generic than the game needed, and how I replaced it with a small typed contract and a queued in-memory adapter.</description>
+    </item>
+    <item>
+      <title>Wang auto-tiling battlefield</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html</link>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html</guid>
+      <description>How smoothing the borders between terrains with Wang tiles turned into questions of validity, occupancy and who owns a transition.</description>
+    </item>
+    <item>
+      <title>Architecture redesign</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/architecture-redesign/index.html</link>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/architecture-redesign/index.html</guid>
+      <description>Untangling the cycles: a generated dependency report, one pattern for every two-way dependency, and tests that refuse to let the graph drift back.</description>
+    </item>
+    <item>
+      <title>Storybook</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/storybook/index.html</link>
+      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/storybook/index.html</guid>
+      <description>Every view, in every state: a live Storybook for a KorGE game, a link per story, and 38 views moved off the domain.</description>
+    </item>
+    <item>
+      <title>How to snapshot a game</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html</link>
+      <pubDate>Sat, 31 Oct 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html</guid>
+      <description>Saving a game without replaying events or one giant state object: each subdomain snapshots itself, and a golden fixture pins the format.</description>
+    </item>
+    <item>
+      <title>Cooking bat wings at a campfire</title>
+      <link>http://localhost:1313/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html</guid>
+      <description>Turning loot into dinner: a recipe subdomain the inventory never hears of, one generic request to change an inventory, and three ways in judged on video.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="print">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="How terrain that heals or damages a unit reached the battlefield, the effect system, the Wang transitions, the tests and the CPU brain.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="http://localhost:1313/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/how-the-feature-spread.svg">
+    <meta name="twitter:title" content="The cost of adding a “simple” feature :: DDD4D">
+    <meta name="twitter:description" content="How terrain that heals or damages a unit reached the battlefield, the effect system, the Wang transitions, the tests and the CPU brain.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="The cost of adding a “simple” feature :: DDD4D">
+    <meta property="og:description" content="How terrain that heals or damages a unit reached the battlefield, the effect system, the Wang transitions, the tests and the CPU brain.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-10-05T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-10-05T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Battlefield">
+    <meta property="article:tag" content="Game-Ai">
+    <meta property="article:tag" content="Utility-Ai">
+    <meta property="og:image" content="http://localhost:1313/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/how-the-feature-spread.svg">
+    <meta itemprop="name" content="The cost of adding a “simple” feature :: DDD4D">
+    <meta itemprop="description" content="How terrain that heals or damages a unit reached the battlefield, the effect system, the Wang transitions, the tests and the CPU brain.">
+    <meta itemprop="datePublished" content="2026-10-05T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-10-05T00:00:00+00:00">
+    <meta itemprop="wordCount" content="1195">
+    <meta itemprop="image" content="http://localhost:1313/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/how-the-feature-spread.svg">
+    <meta itemprop="keywords" content="Tessavar,Battlefield,Game-Ai,Utility-Ai">
+    <title>The cost of adding a “simple” feature :: DDD4D</title>
+    <link href="http://localhost:1313/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html" rel="canonical" type="text/html" title="The cost of adding a “simple” feature :: DDD4D">
+    <link href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.md" rel="alternate" type="text/markdown" title="The cost of adding a “simple” feature :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-print.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/the-cost-of-adding-a-simple-feature\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support print" data-origin="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#making-position-part-of-the-strategy">Making position part of the strategy</a></li>
+    <li><a href="#terrain-as-an-effect-source">Terrain as an effect source</a></li>
+    <li><a href="#new-terrain-exposed-an-old-bug">New terrain exposed an old bug</a></li>
+    <li><a href="#the-cpu-had-to-understand-it-too">The CPU had to understand it too</a></li>
+    <li><a href="#consequences-not-names">Consequences, not names</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">The cost of adding a “simple” feature</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html" title="Wang auto-tiling battlefield (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html" title="Explore UI design with AI (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/battlefield/index.html">Battlefield</a></li>
+    <li><a class="term-link" href="/tags/game-ai/index.html">Game-Ai</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+    <li><a class="term-link" href="/tags/utility-ai/index.html">Utility-Ai</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 8</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-10-05">5 October 2026</time>
+</div>
+
+<h1 id="the-cost-of-adding-a-simple-feature">The cost of adding a “simple” feature</h1>
+
+<p>Adding a terrain that heals a unit sounds like a small feature. Create a new terrain, give it a healing effect, and you&rsquo;re done. At least, that&rsquo;s how it looks from the outside.</p>
+<p>In practice, adding terrain effects touched the battlefield domain, effect application, battle units, terrain rendering, tests, and eventually the CPU&rsquo;s decision-making. What started as a simple idea, <strong>&ldquo;some tiles should affect the units standing on them&rdquo;</strong>, became a useful reminder that the cost of a feature is often determined by how many systems need to understand it.</p>
+<h2 id="making-position-part-of-the-strategy">Making position part of the strategy<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The battlefield in my tactical turn-based game is a 2D grid of tiles. Each tile references a terrain, and terrains already had properties such as whether they could be occupied. I wanted terrain to become more than something that determined how a tile looked or whether a unit could stand there. The goal was to make positioning itself part of the strategy.</p>
+<p>A unit shouldn&rsquo;t only ask:</p>
+<blockquote>
+<p>&ldquo;Can I move there?&rdquo;</p>
+</blockquote>
+<p>It should eventually also ask:</p>
+<blockquote>
+<p>&ldquo;What happens if I move there?&rdquo;</p>
+</blockquote>
+<p>The first step was therefore to make terrain capable of having an effect. I deliberately kept the initial scope small. A terrain could have either no effect or one effect, and the effect would be applied to an occupying battle unit at the beginning of the next round.</p>
+<p>At this point, however, I still hadn&rsquo;t added any new gameplay terrain. I was building the infrastructure that would make the mechanic possible. That distinction turned out to be important.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 583 300" width="583" height="300" role="img" aria-labelledby="how-the-feature-spread-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="how-the-feature-spread-title">Seven notes in two rows show how the feature spread: terrain becomes an effect source, the battlefield grows to 16x16 with grass, the sand-to-grass transitions look wrong (red), a test reproduces it and the bug is fixed, water heals and lava damages, the CPU knows nothing about terrain effects (red), and HealingNeed feeds WhereShouldMove.</title><g><path d="M15.3 1.9 C43.4 -1.8, 71.3 2.3, 106.1 -1.1 C118.4 0.6, 122.0 6.5, 121.3 18.7 C125.2 36.1, 119.8 61.7, 121.0 105.6 C126.2 117.2, 120.6 122.6, 109.2 123.9 C78.1 126.2, 51.5 121.3, 17.0 125.0 C7.3 123.7, 1.3 115.6, 1.2 107.4 C3.7 76.6, 1.0 40.4, -2.1 17.4 C-1.0 3.8, 3.9 1.2, 14.9 -1.9 C18 0, 18 0, 18 0" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.2 -1.1 C37.2 0.6, 53.3 0.4, 104.6 -1.1 M17.5 -0.1 C47.9 0.5, 80.0 0.5, 105.9 -0.7 M106 0 C117.3 -1.1, 123.8 5.7, 124.4 19.4 M106.6 0.5 C120.0 -0.4, 124.4 5.7, 124.5 19.8 M124.0 19.5 C124.7 46.7, 125.2 72.4, 123.7 107.7 M123.4 18.1 C122.9 42.0, 123.9 64.6, 124.3 106.7 M124 106 C122.9 117.7, 117.2 123.9, 104.9 125.8 M125.0 106.5 C123.1 116.9, 116.0 124.9, 104.1 122.1 M106.1 123.6 C74.7 125.1, 40.5 123.6, 19.8 125.0 M105.2 124.8 C85.0 123.7, 63.1 124.1, 18.8 123.8 M18 124 C7.3 125.5, 1.6 117.6, -1.4 104.9 M19.2 122.6 C6.4 125.7, -0.8 118.9, 1.9 107.0 M-0.4 107.4 C1.7 75.4, 1.4 49.1, 0.4 19.1 M-0.4 105.1 C-0.8 72.8, -0.4 41.1, 0.3 18.5 M0 18 C0.6 7.4, 6.4 -1.3, 19.1 -1.7 M0.7 19.3 C1.2 5.4, 6.7 0.7, 19.3 1.4 M18 0 C18 0, 18 0, 18 0 M18 0 C18 0, 18 0, 18 0" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="32.0" font-size="19" fill="#0f4c8a" text-anchor="middle">Terrain</text><text x="62" y="55.2" font-size="19" fill="#0f4c8a" text-anchor="middle">becomes an</text><text x="62" y="78.3" font-size="19" fill="#0f4c8a" text-anchor="middle">effect</text><text x="62" y="101.5" font-size="19" fill="#0f4c8a" text-anchor="middle">source</text></g><g><path d="M159.4 2.7 C194.0 2.7, 221.6 0.6, 250.5 1.1 C258.0 -0.8, 269.1 9.0, 266.3 20.3 C263.9 50.2, 263.6 86.6, 263.1 107.0 C269.0 119.5, 260.6 121.9, 251.2 123.4 C229.2 126.4, 212.4 125.8, 163.3 121.8 C150.9 126.1, 145.0 120.5, 140.9 109.1 C141.0 81.6, 138.8 56.7, 142.1 20.8 C143.3 3.0, 146.1 -3.0, 159.9 0.3 C160 0, 160 0, 160 0" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M160.8 1.5 C177.1 -1.1, 196.6 -0.3, 247.7 1.0 M159.8 -0.8 C193.1 -0.8, 225.0 0.5, 248.3 -0.9 M248 0 C261.5 -1.5, 266.0 4.9, 266.7 16.8 M247.9 0.3 C259.0 1.0, 265.0 6.6, 266.9 19.2 M266.2 16.4 C265.1 39.4, 266.2 60.4, 264.4 107.6 M266.2 18.2 C266.2 37.8, 265.6 56.1, 265.2 105.9 M266 106 C266.5 116.4, 258.9 125.7, 247.0 123.7 M266.9 104.8 C267.0 118.2, 259.7 124.1, 247.9 125.7 M246.9 124.3 C214.0 123.6, 178.9 125.1, 161.8 125.4 M248.5 124.8 C224.2 124.5, 198.5 124.1, 160.0 123.9 M160 124 C149.7 123.9, 143.6 116.3, 143.3 104.4 M158.6 122.7 C148.8 125.1, 141.9 118.7, 140.9 105.0 M140.8 104.8 C141.8 80.8, 142.4 53.8, 142.7 19.5 M142.2 105.6 C141.8 81.0, 141.3 56.8, 141.9 17.4 M142 18 C142.9 4.2, 149.3 -0.7, 158.9 -0.1 M143.0 18.7 C143.1 4.5, 147.3 -1.3, 160.0 -0.4 M160 0 C160 0, 160 0, 160 0 M160 0 C160 0, 160 0, 160 0" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="32.0" font-size="19" fill="#495057" text-anchor="middle">Battlefield</text><text x="204" y="55.2" font-size="19" fill="#495057" text-anchor="middle">grows to</text><text x="204" y="78.3" font-size="19" fill="#495057" text-anchor="middle">16x16 with</text><text x="204" y="101.5" font-size="19" fill="#495057" text-anchor="middle">grass</text></g><g transform="rotate(2 346 62)"><path d="M303.4 -3.4 C320.2 0.3, 343.4 -1.2, 388.1 -3.4 C404.4 -2.2, 409.4 4.7, 411.3 15.0 C406.5 46.7, 404.4 76.3, 405.1 108.4 C405.0 115.0, 400.5 121.2, 393.2 122.9 C362.7 122.9, 338.0 126.4, 302.7 125.3 C287.8 121.7, 281.8 118.7, 280.6 104.0 C281.2 69.0, 286.4 37.7, 286.2 17.3 C280.8 9.0, 288.3 -0.4, 304.8 2.4 C302 0, 302 0, 302 0" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M301.7 0.6 C320.6 -1.2, 336.3 0.5, 390.8 -0.4 M302.1 0.3 C336.5 -0.5, 371.7 0.3, 390.7 0.7 M390 0 C402.1 1.6, 408.2 7.7, 409.0 17.7 M389.2 0.1 C402.2 -1.7, 409.7 7.4, 409.3 18.5 M408.5 16.9 C409.1 49.8, 407.1 83.5, 408.6 107.6 M407.2 18.4 C407.9 51.1, 407.4 84.5, 407.9 105.1 M408 106 C406.6 118.7, 400.5 123.9, 389.1 125.3 M408.8 106.7 C406.8 119.6, 403.5 123.3, 391.7 125.1 M391.2 125.0 C370.9 123.8, 352.6 124.6, 303.8 122.2 M390.0 124.8 C363.3 123.4, 335.8 124.1, 301.2 124.0 M302 124 C288.6 122.3, 285.6 118.5, 284.3 107.6 M301.5 122.7 C291.1 124.4, 284.7 118.6, 284.1 107.2 M285.6 105.7 C281.9 82.7, 283.5 62.0, 285.0 16.3 M284.8 106.1 C284.4 71.7, 284.7 37.4, 283.6 18.1 M284 18 C285.3 4.7, 288.5 -0.2, 302.3 1.5 M285.4 18.2 C285.0 7.6, 292.0 0.9, 300.7 1.8 M302 0 C302 0, 302 0, 302 0 M302 0 C302 0, 302 0, 302 0" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="47.4" font-size="15" fill="#a51d1d" text-anchor="middle">Sand-to-grass</text><text x="346" y="65.8" font-size="15" fill="#a51d1d" text-anchor="middle">transitions</text><text x="346" y="84.0" font-size="15" fill="#a51d1d" text-anchor="middle">look wrong</text></g><g><path d="M440.6 -2.6 C470.8 1.0, 500.5 0.0, 532.6 -1.1 C544.1 3.2, 549.6 7.2, 549.5 16.6 C552.0 43.2, 548.3 66.0, 547.2 103.1 C547.8 117.3, 547.3 127.3, 535.2 122.4 C513.8 123.2, 492.0 124.1, 442.1 122.1 C431.4 124.1, 425.5 116.9, 427.2 105.6 C428.2 80.7, 427.2 54.0, 423.5 20.6 C425.1 8.3, 430.5 2.2, 443.0 -2.2 C444 0, 444 0, 444 0" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M442.7 -0.3 C460.5 2.2, 479.6 1.4, 530.3 1.7 M444.5 -0.3 C462.2 -0.2, 481.5 0.0, 531.3 0.5 M532 0 C542.7 1.2, 550.5 6.9, 551.4 18.7 M530.5 -0.1 C545.4 -0.3, 550.3 4.1, 551.6 17.9 M550.7 17.4 C547.9 42.5, 550.2 71.4, 549.3 107.6 M550.0 18.5 C549.3 46.9, 550.8 76.0, 550.6 106.1 M550 106 C550.2 117.3, 545.7 125.7, 531.2 123.2 M550.7 105.0 C550.8 116.8, 543.2 122.6, 531.3 124.5 M531.9 125.7 C510.1 122.4, 491.0 122.4, 445.8 122.6 M531.5 124.8 C502.4 124.1, 471.3 124.0, 444.2 124.2 M444 124 C431.0 124.3, 427.6 117.2, 425.3 107.2 M444.5 122.8 C433.5 123.8, 427.5 118.4, 427.2 105.3 M426.8 106.7 C427.2 88.2, 426.2 66.7, 427.3 16.7 M425.5 106.6 C427.0 79.9, 426.3 53.1, 425.2 18.8 M426 18 C427.6 5.1, 431.4 0.4, 445.8 -0.6 M427.7 17.6 C426.9 6.7, 432.6 -1.1, 445.5 -0.0 M444 0 C444 0, 444 0, 444 0 M444 0 C444 0, 444 0, 444 0" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="32.0" font-size="19" fill="#1d6b2e" text-anchor="middle">Test</text><text x="488" y="55.2" font-size="19" fill="#1d6b2e" text-anchor="middle">reproduces</text><text x="488" y="78.3" font-size="19" fill="#1d6b2e" text-anchor="middle">it, bug</text><text x="488" y="101.5" font-size="19" fill="#1d6b2e" text-anchor="middle">fixed</text></g><g><path d="M16.7 140.2 C53.3 140.6, 82.8 140.2, 109.0 143.1 C115.7 143.8, 121.9 144.9, 126.5 160.1 C126.6 181.7, 121.1 197.7, 121.2 246.5 C122.6 261.6, 119.2 268.6, 109.1 263.9 C79.3 268.4, 49.6 266.7, 20.4 267.6 C7.1 268.5, 1.1 257.1, -1.1 249.3 C-2.6 227.7, -3.0 212.2, -0.3 159.1 C1.3 149.5, 4.7 140.0, 20.0 142.0 C18 142, 18 142, 18 142" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.3 140.7 C36.0 142.5, 54.9 142.7, 105.3 142.3 M18.8 142.8 C39.4 142.3, 60.2 142.0, 105.7 142.3 M106 142 C118.9 142.8, 124.7 148.1, 125.7 161.7 M107.4 141.7 C116.4 143.1, 122.9 147.0, 126.0 159.3 M125.0 159.9 C123.9 180.9, 123.1 201.3, 125.6 249.6 M124.8 160.7 C124.6 184.6, 124.5 209.4, 123.5 247.3 M124 248 C122.3 261.6, 119.4 265.8, 105.3 266.8 M124.6 248.8 C122.6 260.1, 118.9 267.9, 107.1 266.0 M104.7 264.9 C81.4 268.2, 61.4 267.5, 19.8 265.0 M106.8 266.8 C71.8 266.8, 38.8 266.0, 17.5 266.3 M18 266 C5.5 264.8, 1.6 261.4, -1.6 248.8 M19.4 264.8 C7.8 265.1, -1.9 260.2, -1.8 249.5 M-0.1 249.7 C-0.7 214.5, -0.7 181.7, 1.6 159.1 M0.1 247.4 C-0.1 230.1, -0.0 210.9, 0.7 159.7 M0 160 C-1.7 147.6, 6.2 143.0, 17.6 143.0 M-1.5 159.0 C0.8 147.7, 5.3 143.1, 18.2 140.1 M18 142 C18 142, 18 142, 18 142 M18 142 C18 142, 18 142, 18 142" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="185.6" font-size="19" fill="#9c4f00" text-anchor="middle">Water</text><text x="62" y="208.8" font-size="19" fill="#9c4f00" text-anchor="middle">heals, lava</text><text x="62" y="231.9" font-size="19" fill="#9c4f00" text-anchor="middle">damages</text></g><g transform="rotate(-2 204 204)"><path d="M160.7 140.9 C179.5 145.0, 204.6 138.5, 246.6 138.6 C262.1 142.5, 268.9 147.3, 264.8 161.7 C262.3 189.0, 261.9 222.6, 263.3 247.9 C265.4 257.1, 259.2 268.0, 251.1 263.4 C230.3 268.7, 210.4 264.3, 159.8 264.4 C150.7 264.1, 144.8 262.1, 138.6 251.0 C144.4 221.9, 144.6 193.3, 143.8 162.4 C138.8 148.7, 146.9 142.6, 158.1 144.1 C160 142, 160 142, 160 142" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M160.3 143.4 C176.0 142.4, 194.6 143.6, 248.4 140.8 M159.3 142.2 C182.8 142.5, 205.1 141.8, 248.0 142.0 M248 142 C259.5 142.4, 266.9 147.3, 264.4 159.0 M248.7 141.5 C259.6 140.4, 267.6 147.8, 264.3 158.6 M267.2 160.3 C264.3 191.2, 264.1 224.5, 266.2 249.6 M265.9 160.8 C266.3 180.4, 266.3 200.9, 266.1 248.3 M266 248 C265.9 260.3, 261.0 267.6, 247.4 264.7 M266.5 247.1 C266.5 261.4, 258.6 267.2, 246.8 265.4 M249.0 265.6 C224.3 266.8, 199.9 265.4, 161.8 265.4 M248.3 266.8 C228.5 265.7, 209.5 266.0, 160.5 266.4 M160 266 C147.9 266.8, 143.5 260.1, 143.0 248.4 M158.8 264.9 C146.0 264.5, 140.9 260.1, 141.4 247.6 M141.1 247.0 C143.0 216.4, 140.4 186.4, 140.3 159.5 M142.7 247.9 C140.9 220.7, 141.8 191.4, 142.3 160.4 M142 160 C140.7 148.1, 149.0 143.6, 161.0 140.9 M140.8 158.4 C142.7 146.7, 150.0 141.1, 158.9 142.4 M160 142 C160 142, 160 142, 160 142 M160 142 C160 142, 160 142, 160 142" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="178.7" font-size="16" fill="#a51d1d" text-anchor="middle">The CPU</text><text x="204" y="198.2" font-size="16" fill="#a51d1d" text-anchor="middle">knows nothing</text><text x="204" y="217.8" font-size="16" fill="#a51d1d" text-anchor="middle">about terrain</text><text x="204" y="237.3" font-size="16" fill="#a51d1d" text-anchor="middle">effects</text></g><g><path d="M304.8 141.7 C330.1 142.7, 354.9 143.5, 391.1 140.9 C401.7 141.1, 409.2 149.8, 409.8 163.3 C407.9 185.5, 405.7 212.3, 405.3 249.3 C408.2 259.4, 399.1 267.3, 393.1 263.0 C363.8 265.2, 336.1 265.0, 299.2 267.9 C287.6 266.5, 281.6 260.3, 285.2 245.8 C284.6 226.9, 285.4 209.6, 281.1 159.0 C283.1 147.9, 289.1 145.2, 303.1 139.5 C302 142, 302 142, 302 142" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M301.2 142.5 C319.5 140.7, 337.9 142.9, 391.5 143.0 M301.6 141.5 C326.2 142.8, 350.1 141.6, 390.4 141.8 M390 142 C403.7 142.0, 409.1 146.5, 406.7 160.0 M390.0 141.3 C402.7 141.8, 408.2 148.7, 406.6 158.0 M409.5 160.8 C408.3 184.0, 408.7 208.8, 406.9 249.5 M408.7 159.2 C407.8 193.8, 407.9 227.5, 408.8 247.5 M408 248 C409.5 259.0, 402.6 265.8, 389.5 266.2 M408.4 249.0 C406.3 258.6, 402.4 266.4, 390.6 264.8 M389.7 266.3 C363.5 265.3, 334.7 266.8, 303.8 265.8 M389.8 266.8 C367.6 266.4, 346.7 266.0, 301.7 266.5 M302 266 C290.4 265.2, 285.5 258.7, 284.0 247.9 M301.7 264.9 C288.4 268.0, 283.6 259.9, 284.5 249.8 M282.3 248.0 C283.1 221.8, 285.0 194.6, 282.6 159.9 M283.5 248.4 C283.5 227.1, 283.5 207.2, 284.0 159.3 M284 160 C283.0 148.5, 288.3 140.6, 300.9 142.5 M283.2 161.4 C284.5 149.9, 290.6 143.3, 303.8 140.5 M302 142 C302 142, 302 142, 302 142 M302 142 C302 142, 302 142, 302 142" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="191.4" font-size="13" fill="#1d6b2e" text-anchor="middle">HealingNeed</text><text x="346" y="207.3" font-size="13" fill="#1d6b2e" text-anchor="middle">feeds</text><text x="346" y="223.1" font-size="13" fill="#1d6b2e" text-anchor="middle">WhereShouldMove</text></g></svg>
+</figure>
+<h2 id="terrain-as-an-effect-source">Terrain as an effect source<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The first challenge was making terrain an effect source. The existing <a href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html">effect system</a> already understood effects originating from battle units. Terrain introduced another possibility: the source of an effect could now be the terrain itself.</p>
+<p>Instead of creating a separate mechanism for terrain damage or healing, I extended the existing effect flow so that it could represent different sources. The battlefield could then identify occupied tiles whose terrain had an effect, and request that the corresponding effect be applied to the occupant when a new round started. This meant the new mechanic could reuse the existing effect system instead of creating a parallel implementation just for terrain.</p>
+<h2 id="new-terrain-exposed-an-old-bug">New terrain exposed an old bug<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>But the work didn&rsquo;t stop at the domain. I also needed actual terrain to exercise the system. The battlefield setup had originally been a 10×10 grid. I expanded it to 16×16 and introduced grass alongside the existing sand and void terrains.</p>
+<p>That immediately exposed another problem. The grass itself was displayed correctly, but the adjacent sand-to-grass transition tiles were not. The battlefield uses <a href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html">Wang tiles</a> to display terrain transitions, so the problem wasn&rsquo;t with the grass terrain itself. It was with how the transition was being calculated or displayed. I created a test to reproduce the problem and fixed the underlying issue before continuing.</p>
+<p>This was a useful reminder that adding content can expose problems in systems that were already considered &ldquo;finished&rdquo;.</p>
+<p>Once the terrain system and transitions were working, I could finally use terrain effects to create actual gameplay. I added water with a healing effect and lava with a damaging effect.</p>
+<h2 id="the-cpu-had-to-understand-it-too">The CPU had to understand it too<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>But now another system had to understand the feature: the CPU. In my previous work on the <a href="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html">CPU brain</a>, I decided to build the opponent early because random CPU behavior made it impossible to properly evaluate whether the combat system was fun.</p>
+<p>The CPU uses Utility AI to evaluate possible actions and movement destinations. Its <code>WhereShouldMove</code> query already considered several factors when deciding where a unit should move. It didn&rsquo;t know anything about terrain effects. That meant the CPU could evaluate two destinations without considering that one might heal the unit while another could damage it. Adding the terrain mechanic had therefore created a new requirement for the CPU.</p>
+<p>I didn&rsquo;t want to solve this with terrain-specific rules. The CPU shouldn&rsquo;t need to know &ldquo;water is good&rdquo; or &ldquo;lava is bad&rdquo;. Instead, it should understand the consequence of the terrain.</p>
+<h2 id="consequences-not-names">Consequences, not names<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>I added the concept of <code>HealingNeed</code>, a normalized value between <code>0.0</code> and <code>1.0</code>, calculated from the unit&rsquo;s current and maximum health. A healthy unit has little need for healing. A damaged unit has a much greater need. That value can then influence the utility of a terrain&rsquo;s health effect. Conceptually, the terrain&rsquo;s health utility is the healing need multiplied by the health effect.</p>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 623 221" width="623" height="221" role="img" aria-labelledby="consequences-not-names-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="consequences-not-names-title">On the left, under a red bar reading not terrain-specific rules, two red notes: water is good, lava is bad. On the right, under a green bar reading the consequence, HealingNeed from 0.0 to 1.0, calculated from current and maximum health, and a purple note: utility equals healing need times health effect.</title><g><path d="M9.9 0.4 C106.9 3.1, 197.9 4.3, 251.8 1.0 C259.5 -2.3, 265.5 1.4, 264.0 9.5 C267.1 16.5, 263.2 26.2, 263.4 37.2 C267.0 43.9, 264.0 46.6, 257.6 49.3 C203.3 44.8, 151.3 42.4, 12.7 44.9 C3.0 48.9, -0.8 40.7, -1.1 34.0 C2.9 29.5, -2.5 21.1, -0.8 13.8 C1.4 2.9, 3.1 -1.0, 8.7 -0.4 C11.5 0, 11.5 0, 11.5 0" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.0 -0.4 C61.3 -1.0, 107.4 1.6, 253.7 -0.4 M11.4 0.5 C83.5 2.0, 156.9 2.0, 255.2 -0.3 M254.5 0 C262.5 -0.4, 267.4 5.1, 265.0 12.5 M253.8 -0.8 C264.1 1.2, 264.8 5.3, 265.0 13.0 M267.7 12.8 C264.8 17.7, 265.8 20.0, 267.2 36.0 M265.7 10.8 C265.8 19.1, 266.1 26.7, 265.7 35.0 M266 34.5 C265.6 43.4, 262.4 47.6, 254.1 47.8 M266.3 33.8 C266.3 42.1, 260.2 45.6, 252.7 44.3 M253.2 46.8 C174.2 45.9, 93.4 46.5, 13.0 46.2 M253.9 46.6 C185.2 47.4, 116.5 46.5, 12.1 46.5 M11.5 46 C4.6 47.2, 1.5 43.2, -0.9 34.0 M12.2 45.0 C2.6 47.3, 0.4 41.9, 1.7 34.4 M1.1 35.5 C1.9 27.4, 1.2 23.7, -1.1 11.8 M0.1 33.6 C0.3 26.3, -0.7 18.4, -0.4 11.5 M0 11.5 C-0.6 4.8, 2.9 -0.9, 11.8 -1.5 M-0.5 12.3 C0.4 4.8, 3.1 -0.7, 12.0 0.8 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="133" y="27.8" font-size="19" fill="#a51d1d" text-anchor="middle">Not terrain-specific rules</text></g><g transform="rotate(-2 62 124)"><path d="M18.1 63.2 C38.9 61.0, 65.8 63.0, 105.2 58.6 C119.8 65.1, 121.7 68.0, 125.0 79.6 C128.0 98.5, 122.3 118.5, 121.5 165.3 C125.8 177.2, 117.8 185.9, 109.0 188.8 C80.4 188.7, 47.7 190.0, 16.9 188.2 C6.8 184.5, 0.9 176.7, -3.4 169.2 C0.8 146.0, 2.7 126.9, 1.4 78.8 C-3.1 66.3, 5.5 63.6, 18.2 63.8 C18 62, 18 62, 18 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 60.6 C34.9 64.1, 52.9 61.0, 106.1 63.7 M18.2 62.0 C46.7 61.8, 73.7 61.3, 105.4 61.4 M106 62 C117.0 61.1, 125.6 68.4, 123.3 78.3 M104.6 61.0 C116.9 60.5, 125.5 66.2, 123.4 80.9 M122.4 81.8 C124.7 110.7, 122.7 139.8, 123.9 169.5 M124.5 79.4 C124.7 105.3, 125.2 130.4, 124.4 167.7 M124 168 C125.2 179.9, 117.9 185.8, 105.7 185.7 M124.2 169.1 C122.1 181.2, 117.8 184.9, 106.0 187.8 M106.8 187.7 C74.1 184.1, 43.6 184.2, 19.8 186.7 M106.5 186.7 C77.9 186.1, 49.7 186.0, 17.9 186.7 M18 186 C7.2 185.6, 1.5 179.6, 1.7 167.1 M19.6 185.1 C5.1 186.7, 1.2 179.6, -1.3 170.1 M0.3 166.3 C0.5 149.2, 0.8 127.5, -0.8 80.7 M0.7 167.6 C0.7 146.0, 0.6 123.4, -0.7 80.8 M0 80 C-0.3 69.4, 5.9 61.7, 19.8 62.0 M-0.1 80.3 C0.3 68.0, 8.0 63.5, 17.2 60.9 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="117.2" font-size="19" fill="#a51d1d" text-anchor="middle">Water is</text><text x="62" y="140.3" font-size="19" fill="#a51d1d" text-anchor="middle">good</text></g><g transform="rotate(2 204 124)"><path d="M162.1 64.0 C189.4 65.4, 216.1 61.2, 249.6 60.9 C259.4 63.8, 268.8 70.5, 263.2 81.1 C263.7 112.6, 263.2 143.4, 263.5 166.7 C268.6 179.6, 257.7 185.2, 251.0 188.3 C231.5 189.0, 208.5 187.7, 163.1 185.0 C150.5 186.9, 144.5 181.7, 143.2 170.8 C138.0 133.4, 140.5 107.9, 138.7 82.1 C141.2 65.5, 147.6 59.4, 163.2 59.1 C160 62, 160 62, 160 62" fill="#ffc9c9" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.7 63.3 C178.4 62.4, 196.1 60.3, 249.2 62.2 M160.6 61.3 C190.1 62.1, 220.5 62.9, 247.7 61.1 M248 62 C261.2 60.7, 264.2 67.6, 265.6 79.3 M249.5 60.8 C260.1 61.9, 266.1 67.1, 265.7 80.3 M264.6 78.6 C265.2 103.4, 267.3 127.7, 264.5 169.5 M265.5 79.6 C264.6 101.0, 265.2 121.9, 265.3 168.7 M266 168 C265.3 178.6, 259.5 187.6, 247.8 187.3 M266.0 167.4 C266.0 178.4, 261.5 184.1, 249.8 187.3 M247.5 184.8 C213.4 187.9, 182.0 187.2, 161.7 187.1 M248.0 186.7 C217.1 186.8, 185.2 186.0, 159.1 186.8 M160 186 C149.7 187.6, 143.4 178.3, 142.7 166.7 M159.0 185.1 C147.4 186.0, 143.9 179.4, 141.9 168.1 M141.4 167.3 C140.6 133.5, 141.9 100.5, 141.5 81.2 M141.4 168.1 C141.5 136.6, 142.2 104.0, 142.7 79.7 M142 80 C142.0 66.3, 148.8 62.3, 159.6 63.6 M142.2 79.7 C142.2 67.0, 148.6 61.5, 162.0 63.2 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#e03131" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="128.8" font-size="19" fill="#a51d1d" text-anchor="middle">Lava is bad</text></g><g><path d="M333.3 2.3 C428.2 0.1, 528.1 -3.0, 576.2 1.0 C583.2 0.4, 591.0 2.1, 590.2 14.2 C590.3 20.8, 587.9 25.1, 587.6 34.6 C586.6 44.0, 588.7 44.5, 581.5 47.8 C503.0 47.3, 422.8 49.6, 336.0 48.1 C325.2 49.3, 321.4 42.0, 322.9 32.2 C325.0 29.0, 321.4 25.5, 322.8 10.2 C325.5 0.5, 327.7 -0.0, 334.8 -0.7 C335.5 0, 335.5 0, 335.5 0" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M334.4 0.3 C383.0 0.8, 431.6 -0.0, 577.4 -1.0 M336.2 0.4 C423.3 1.1, 511.5 1.3, 578.6 0.6 M578.5 0 C585.9 -1.7, 588.4 2.6, 590.0 11.8 M579.3 -1.4 C587.4 1.3, 588.7 3.7, 590.1 11.1 M588.9 10.6 C590.9 17.9, 590.1 20.4, 590.8 36.0 M590.3 11.2 C589.8 20.2, 590.6 30.5, 590.0 34.5 M590 34.5 C590.9 43.0, 585.3 45.8, 578.4 45.2 M589.9 35.8 C591.9 41.9, 585.4 47.5, 578.0 46.7 M577.1 45.6 C530.9 45.8, 481.7 44.7, 336.9 47.2 M578.1 46.6 C484.4 46.6, 390.4 46.8, 335.6 46.7 M335.5 46 C326.4 46.0, 325.4 42.7, 323.8 32.7 M335.4 45.2 C327.6 45.4, 322.5 41.4, 325.0 32.7 M322.6 34.8 C324.5 28.2, 323.2 17.1, 323.9 13.1 M324.0 35.2 C323.7 28.8, 323.4 21.3, 324.4 11.9 M324 11.5 C324.4 2.6, 329.4 0.9, 336.5 -0.5 M324.6 10.6 C324.1 1.9, 327.1 1.7, 336.2 -0.7 M335.5 0 C335.5 0, 335.5 0, 335.5 0 M335.5 0 C335.5 0, 335.5 0, 335.5 0" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="457" y="27.8" font-size="19" fill="#1d6b2e" text-anchor="middle">The consequence</text></g><g><path d="M341.4 58.7 C364.2 60.7, 386.3 57.7, 429.7 58.6 C443.5 61.0, 447.3 68.7, 451.2 77.5 C449.9 98.8, 445.8 122.8, 445.6 169.5 C445.4 177.4, 442.4 183.8, 433.0 187.3 C407.2 185.7, 393.0 185.9, 340.0 185.3 C329.0 184.9, 323.0 178.1, 320.7 167.3 C323.2 132.5, 326.9 98.5, 325.0 82.0 C320.9 70.7, 330.0 64.6, 344.3 63.5 C342 62, 342 62, 342 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M343.3 61.4 C359.8 60.5, 377.1 60.5, 429.7 63.0 M341.4 61.8 C376.6 61.1, 410.1 60.8, 430.5 62.5 M430 62 C440.4 63.5, 446.7 69.6, 448.3 81.2 M430.1 60.4 C440.3 60.6, 449.4 68.8, 448.5 79.0 M447.1 79.6 C447.6 110.1, 447.3 138.8, 447.5 169.5 M447.3 79.9 C447.6 110.2, 446.7 141.8, 448.7 167.2 M448 168 C447.0 179.5, 440.8 187.6, 430.0 186.7 M447.8 167.6 C447.7 181.1, 443.0 186.7, 431.3 186.1 M430.6 186.3 C411.1 186.6, 392.1 188.2, 343.7 184.3 M430.8 186.7 C410.9 186.4, 391.1 186.0, 341.4 185.2 M342 186 C329.0 184.4, 325.4 179.2, 322.8 169.4 M342.8 185.2 C330.1 184.8, 323.3 179.1, 322.0 168.4 M325.4 169.2 C322.4 140.8, 322.0 113.4, 324.2 78.4 M324.6 167.4 C323.2 135.4, 323.7 100.3, 324.0 79.3 M324 80 C324.7 67.2, 328.8 63.5, 340.9 63.1 M324.9 78.5 C324.0 69.2, 332.0 61.7, 341.4 63.6 M342 62 C342 62, 342 62, 342 62 M342 62 C342 62, 342 62, 342 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="386" y="84.6" font-size="18" fill="#495057" text-anchor="middle">HealingNeed:</text><text x="386" y="106.5" font-size="18" fill="#495057" text-anchor="middle">0.0 to 1.0,</text><text x="386" y="128.5" font-size="18" fill="#495057" text-anchor="middle">from current</text><text x="386" y="150.5" font-size="18" fill="#495057" text-anchor="middle">and max</text><text x="386" y="172.4" font-size="18" fill="#495057" text-anchor="middle">health</text></g><g><path d="M485.4 59.5 C514.8 61.4, 543.3 65.7, 574.1 60.9 C583.1 59.6, 587.6 71.2, 589.4 79.0 C585.6 112.9, 586.6 147.7, 587.7 170.9 C588.2 179.7, 582.4 183.1, 574.9 186.8 C540.7 189.0, 511.8 186.6, 486.2 188.8 C472.6 187.3, 466.7 183.1, 467.2 169.0 C467.2 144.3, 464.7 114.7, 469.1 78.5 C465.2 69.9, 472.2 60.4, 482.4 58.8 C484 62, 484 62, 484 62" fill="#eebefa" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M484.3 60.5 C503.3 60.4, 520.4 61.3, 572.8 61.5 M483.7 61.1 C502.4 61.4, 519.9 62.4, 572.9 62.3 M572 62 C584.6 63.1, 588.9 68.8, 590.6 78.6 M571.4 60.2 C583.5 62.0, 590.0 69.6, 590.9 78.4 M589.4 80.1 C591.6 102.9, 591.9 126.7, 591.7 169.4 M590.1 80.0 C589.1 105.9, 590.1 133.2, 589.5 168.2 M590 168 C590.6 178.2, 582.4 185.7, 572.1 184.7 M589.7 169.4 C591.7 178.2, 582.6 186.0, 571.0 185.6 M571.3 187.0 C550.4 185.2, 526.9 186.0, 485.7 184.7 M572.3 186.7 C550.1 187.2, 526.6 186.0, 484.4 185.3 M484 186 C471.4 186.5, 467.4 181.5, 467.4 169.0 M485.8 185.3 C472.5 184.1, 466.1 178.9, 465.2 166.5 M466.6 166.6 C467.7 142.7, 468.3 121.7, 466.5 78.8 M465.4 167.9 C465.8 141.8, 465.3 117.8, 465.7 80.0 M466 80 C467.1 67.6, 471.7 60.4, 484.3 61.1 M467.3 81.5 C465.8 68.2, 472.6 63.9, 482.1 61.7 M484 62 C484 62, 484 62, 484 62 M484 62 C484 62, 484 62, 484 62" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="528" y="97.1" font-size="17" fill="#6a1f7d" text-anchor="middle">Utility =</text><text x="528" y="117.9" font-size="17" fill="#6a1f7d" text-anchor="middle">healingNeed</text><text x="528" y="138.6" font-size="17" fill="#6a1f7d" text-anchor="middle">x</text><text x="528" y="159.4" font-size="17" fill="#6a1f7d" text-anchor="middle">healthEffect</text></g></svg>
+</figure>
+<p>The important part is that this becomes another input to the existing movement decision, rather than a completely separate decision system. A healthy CPU unit doesn&rsquo;t suddenly abandon its tactical position because there is a small amount of healing available somewhere else. A badly damaged unit, however, has a much stronger reason to seek healing terrain and avoid damaging terrain.</p>
+<p>The same mechanism also works with different effect magnitudes. A terrain that heals for 10 health can be more desirable than one that heals for 2, while a terrain that causes 10 damage can be more dangerous than one that causes 2.</p>
+<blockquote>
+<p>The CPU doesn&rsquo;t need to know what the terrain is called. It only needs to understand what the terrain does.</p>
+</blockquote>
+<p>That&rsquo;s the part that makes the feature more valuable than simply adding two new terrain types.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li>A seemingly simple gameplay feature can cross many architectural boundaries.</li>
+<li>Reusing the existing effect system is better than creating terrain-specific effect logic.</li>
+<li>Adding new content can reveal bugs in systems that previously appeared complete, as happened with the terrain transitions.</li>
+<li>New player-facing mechanics can create requirements for the CPU that aren&rsquo;t immediately obvious.</li>
+<li>Designing the CPU around the consequences of a mechanic, rather than specific terrain identities, keeps the system extensible.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Water and lava are only the first examples of terrain affecting combat. The more mechanics I add, the more systems need to understand the battlefield and its consequences, and that makes architecture increasingly important. A feature isn&rsquo;t really finished when I can make it work in isolation. It is finished when the other systems that interact with it can understand it without requiring another collection of special cases.</p>
+<p>For a tactical game, the battlefield is becoming part of the gameplay itself. And that means every new rule I add to it has a cost: not necessarily because the rule is complicated, but because <strong>more of the game needs to understand what that rule means.</strong></p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/"><small>← Part 7</small>Wang auto-tiling battlefield</a><a class="is-next" href="/sagas/tessavar-devlog/explore-ui-design-with-ai/"><small>Part 9 →</small>Explore UI design with AI</a>
+  </nav>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Oct 5, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>

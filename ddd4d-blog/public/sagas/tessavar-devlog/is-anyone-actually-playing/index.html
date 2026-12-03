@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html id="R-html" lang="en-us" dir="ltr" itemscope itemtype="http://schema.org/Article" data-r-output-format="html">
+  <head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <meta name="generator" content="Hugo 0.152.2">
+    <meta name="generator" content="Relearn 9.0.3+dd4f8457f5143e91eae3954813494d2b0cc6741c">
+    <meta name="description" content="Counting players before sharing the game: consent first, a free telemetry collector of my own, and the least data for the shortest time.">
+    <meta name="author" content="">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Is anyone actually playing? :: DDD4D">
+    <meta name="twitter:description" content="Counting players before sharing the game: consent first, a free telemetry collector of my own, and the least data for the shortest time.">
+    <meta property="og:url" content="http://localhost:1313/sagas/tessavar-devlog/is-anyone-actually-playing/index.html">
+    <meta property="og:site_name" content="DDD4D">
+    <meta property="og:title" content="Is anyone actually playing? :: DDD4D">
+    <meta property="og:description" content="Counting players before sharing the game: consent first, a free telemetry collector of my own, and the least data for the shortest time.">
+    <meta property="og:locale" content="en_us">
+    <meta property="og:type" content="article">
+    <meta property="article:section" content="Sagas">
+    <meta property="article:published_time" content="2026-11-17T00:00:00+00:00">
+    <meta property="article:modified_time" content="2026-11-17T00:00:00+00:00">
+    <meta property="article:tag" content="Tessavar">
+    <meta property="article:tag" content="Domain-Event">
+    <meta property="article:tag" content="Telemetry">
+    <meta itemprop="name" content="Is anyone actually playing? :: DDD4D">
+    <meta itemprop="description" content="Counting players before sharing the game: consent first, a free telemetry collector of my own, and the least data for the shortest time.">
+    <meta itemprop="datePublished" content="2026-11-17T00:00:00+00:00">
+    <meta itemprop="dateModified" content="2026-11-17T00:00:00+00:00">
+    <meta itemprop="wordCount" content="897">
+    <meta itemprop="keywords" content="Tessavar,Domain-Event,Telemetry">
+    <title>Is anyone actually playing? :: DDD4D</title>
+    <link href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.md" rel="alternate" type="text/markdown" title="Is anyone actually playing? :: DDD4D">
+    <link href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.print.html" rel="alternate" type="text/html" title="Is anyone actually playing? :: DDD4D">
+    <link href="/css/auto-complete/auto-complete.min.css?1796332116" rel="stylesheet">
+    <script src="/js/auto-complete/auto-complete.min.js?1796332116" defer></script>
+    <script src="/js/search-lunr.js?1796332116" defer></script>
+    <script src="/js/search.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.index_js_url="/searchindex.en.js?1796332116";
+    </script>
+    <script src="/js/lunr/lunr.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.stemmer.support.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.multi.min.js?1796332116" defer></script>
+    <script src="/js/lunr/lunr.en.min.js?1796332116" defer></script>
+    <script>
+      window.relearn = window.relearn || {};
+      window.relearn.contentLangs=['en'];
+    </script>
+    <link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet" media="print" onload="this.media='all';this.onload=null;"><noscript><link href="/fonts/fontawesome/css/all.min.css?1796332116" rel="stylesheet"></noscript>
+    <link href="/css/perfect-scrollbar/perfect-scrollbar.min.css?1796332116" rel="stylesheet">
+    <link href="/css/theme.css?1796332116" rel="stylesheet">
+    <link href="/css/format-html.css?1796332116" rel="stylesheet" id="R-format-style">
+    <script>
+      window.relearn = window.relearn || {};
+      // configuration
+      window.relearn.min = ``;
+      window.relearn.path='\/sagas\/tessavar-devlog\/is-anyone-actually-playing\/index.html';
+      window.relearn.relBasePath='..\/..\/..';
+      window.relearn.relBaseUri='..\/..\/..';
+      window.relearn.absBaseUri='http:\/\/localhost:1313';
+      window.relearn.disableInlineCopyToClipboard=false;
+      window.relearn.enableBlockCodeWrap=false;
+      // translations
+      window.T_Copy_to_clipboard = `Copy text to clipboard`;
+      window.T_Copied_to_clipboard = `Text copied to clipboard!`;
+      window.T_Link_copied_to_clipboard = `Link copied to clipboard!`;
+      window.T_Reset_view = `Reset view`;
+      window.T_View_reset = `View reset!`;
+      window.T_No_results_found = `No results found for "{0}"`;
+      window.T_N_results_found = `{1} results found for "{0}"`;
+      window.T_Browser_unsupported_feature = `This browser doesn't support this feature`;
+      // variant stuff
+      window.relearn.themevariants = [ 'auto', 'parchment-light', 'parchment-dark' ];
+      window.relearn.customvariantprefix = "my-custom-";
+      window.relearn.changeVariant = function(variant) {
+        var oldVariant = document.documentElement.dataset.rThemeVariant;
+        window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        document.documentElement.dataset.rThemeVariant = variant;
+        if (oldVariant != variant) {
+          document.dispatchEvent( new CustomEvent('themeVariantLoaded', { detail: { variant, oldVariant } }) );
+          window.relearn.markVariant();
+        }
+      }
+      window.relearn.markVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant");
+        document.querySelectorAll(".R-variantswitcher select").forEach((select) => {select.value = variant;});
+      }
+      window.relearn.initVariant = function() {
+        var variant = window.localStorage.getItem(window.relearn.absBaseUri + "/variant") ?? "";
+        if( !variant ||
+            (!variant.startsWith(window.relearn.customvariantprefix) && !window.relearn.themevariants.includes(variant)) ||
+            (variant.startsWith(window.relearn.customvariantprefix) && !window.localStorage.getItem(window.relearn.absBaseUri + "/variantstylesheet-" + variant)) ){
+          variant = window.relearn.themevariants[0];
+          window.localStorage.setItem(window.relearn.absBaseUri + "/variant", variant);
+        }
+        document.documentElement.dataset.rThemeVariant = variant;
+      }
+      window.relearn.initVariant();
+      window.relearn.markVariant();
+    </script>
+    <link href="/css/custom.css?1796332116" rel="stylesheet">
+  </head>
+  <body class="mobile-support html" data-origin="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html">
+    <div id="R-body" class="default-animation">
+      <div id="R-body-overlay"></div>
+      <nav id="R-topbar" class="default-animation">
+        <div class="topbar-wrapper default-animation">
+          <div class="topbar-sidebar-divider default-animation"></div>
+          <div class="topbar-area topbar-area-start" data-area="start">
+            <div class="topbar-button topbar-button-sidebar default-animation" data-content-empty="disable" data-width-s="show" data-width-m="hide" data-width-l="hide">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleNav()" type="button" title="Menu (CTRL&#43;ALT&#43;n)"><i class="fa-fw fas fa-bars"></i></button></span>
+            </div>
+            <div class="topbar-button topbar-button-toc default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="Table of Contents (CTRL&#43;ALT&#43;t)"><i class="fa-fw fas fa-table-list"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+<nav class="TableOfContents">
+  <ul>
+    <li><a href="#one-more-subdomain">One more subdomain</a></li>
+    <li><a href="#ask-first">Ask first</a></li>
+    <li><a href="#where-do-the-events-live">Where do the events live?</a></li>
+    <li><a href="#the-path-of-one-event">The path of one event</a></li>
+    <li><a href="#which-link">Which link?</a></li>
+    <li><a href="#the-tradeoffs">The tradeoffs</a></li>
+    <li><a href="#what-i-took-from-it">What I took from it</a></li>
+    <li><a href="#next">Next</a></li>
+  </ul>
+</nav>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ol class="topbar-breadcrumbs breadcrumbs highlightable" itemscope itemtype="http://schema.org/BreadcrumbList"><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/index.html"><span itemprop="name">DDD4D</span></a><meta itemprop="position" content="1">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/index.html"><span itemprop="name">Sagas</span></a><meta itemprop="position" content="2">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><a itemprop="item" href="/sagas/tessavar-devlog/index.html"><span itemprop="name">Tessavar devlog</span></a><meta itemprop="position" content="3">&nbsp;>&nbsp;</li><li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class=""><span itemprop="name">Is anyone actually playing?</span><meta itemprop="position" content="4"></li>
+          </ol>
+          <div class="topbar-area topbar-area-end" data-area="end">
+            <div class="topbar-button topbar-button-markdown default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.md" title="Show Markdown"><i class="fa-fw fab fa-markdown"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-print default-animation" data-content-empty="disable" data-width-s="area-more" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.print.html" title="Print whole chapter (CTRL+ALT+p)"><i class="fa-fw fas fa-print"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-prev default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/speaking-the-same-language/index.html" title="Speaking the same language (🡐)"><i class="fa-fw fas fa-chevron-left"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-next default-animation" data-content-empty="disable" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><a href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html" title="Worlds anyone can build (🡒)"><i class="fa-fw fas fa-chevron-right"></i></a></span>
+            </div>
+            <div class="topbar-button topbar-button-more default-animation" data-content-empty="hide" data-width-s="show" data-width-m="show" data-width-l="show">
+<span class="btn cstyle button link noborder notitle interactive"><button onclick="toggleTopbarFlyout(this)" type="button" title="More"><i class="fa-fw fas fa-ellipsis-v"></i></button></span>
+              <div class="topbar-content">
+                <div class="topbar-content-wrapper">
+                  <div class="topbar-area topbar-area-more" data-area="more">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      <div id="R-main-overlay"></div>
+      <main id="R-body-inner" class="highlightable sagas" tabindex="-1">
+        <div class="flex-block-wrapper"><article class="default">
+  <header class="headline">
+<div class="R-taxonomy taxonomy-tags cstyle tags" title="Tags" style="--VARIABLE-TAGS-BG-color: var(--INTERNAL-TAG-BG-color);">
+  <i class="fa-fw fas fa-layer-group"></i>
+  <ul>
+    <li><a class="term-link" href="/tags/domain-event/index.html">Domain-Event</a></li>
+    <li><a class="term-link" href="/tags/telemetry/index.html">Telemetry</a></li>
+    <li><a class="term-link" href="/tags/tessavar/index.html">Tessavar</a></li>
+  </ul>
+</div>
+  </header>
+
+<div class="ddd4d-meta">
+  
+  <a class="dx dx-saga" href="/sagas/tessavar-devlog/">Saga · part 21</a>
+
+  <span>of <a href="/sagas/tessavar-devlog/">Tessavar devlog</a></span>
+  <time datetime="2026-11-17">17 November 2026</time>
+</div>
+
+<h1 id="is-anyone-actually-playing">Is anyone actually playing?</h1>
+
+<p>The game had a new name, Tessavar, a page on GitHub Pages, and a Wishlist button. It was time to share it. The plan: a post every week on Bluesky, X, YouTube Shorts and Reddit.</p>
+<p>Then a simple question stopped me.</p>
+<blockquote>
+<p>Is anyone actually playing?</p>
+</blockquote>
+<p>I had no way to know. I could post for months and learn nothing.</p>
+<p><strong>Before I share the game anywhere, I need to know if anyone plays it, and I want to learn that without taking more than I need.</strong></p>
+<h2 id="one-more-subdomain">One more subdomain<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p><a href="/sagas/tessavar-devlog/architecture-redesign/index.html">The architecture redesign</a> split the game into subdomains: <code>battle</code>, <code>inventory</code>, <code>quest</code>, <code>party</code> and many more. Telemetry became one more of them, the last piece before going public.</p>
+<p>The goal was a handful of questions:</p>
+<ul>
+<li>How many players start a new game?</li>
+<li>How many finish Bats in the Meadow, and how many abandon it?</li>
+<li>How many battles end in a game over?</li>
+<li>Which link brought them?</li>
+</ul>
+<p>The scope, on purpose:</p>
+<ul>
+<li><strong>No charts or dashboards.</strong> Plain SQL, once a month.</li>
+<li><strong>No counting the players who decline.</strong> They said no.</li>
+<li><strong>No erasing by install id, no game version</strong> on the events. Later, if ever.</li>
+</ul>
+<h2 id="ask-first">Ask first<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Telemetry listens to the domain events the other subdomains already publish. A <code>QuestCompleted</code> for <code>bats-in-the-meadow</code> becomes a Quest completed product event, one of 13 in total. The rules of the game never change for it.</p>
+<p>But nothing is recorded until the player says yes.</p>
+<p>At the first launch, a panel sits over the dimmed main menu, with Accept and Decline of equal weight. I prototyped three versions: a strip along the bottom, which most players would ignore, a screen of its own, which felt like a gate before the game, and the panel. The panel won.</p>
+<p>No install id is written on the device before Accept, as EU law asks.</p>
+<h2 id="where-do-the-events-live">Where do the events live?<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>This was the real decision. The game is a free pet project, so it had to cost nothing. I looked at five options:</p>
+<ul>
+<li><strong>PostHog Cloud (EU)</strong>: funnels and SQL for free, but it keeps every event for a fixed year.</li>
+<li><strong>Aptabase</strong>: made for games, but its free plan stops at 20,000 events a month, about 500 sessions.</li>
+<li><strong>Supabase</strong>: Postgres, but a free project is paused after 7 days without activity.</li>
+<li><strong>Workers Analytics Engine</strong>: deletes after 3 months by itself, but no joins, and it can&rsquo;t be kept in the EU.</li>
+<li><strong>Self-hosting</strong> Umami or ClickHouse: free, but a server to keep running and patched.</li>
+</ul>
+<p><strong>The free tiers decided more than the features did.</strong></p>
+<p>So I wrote my own telemetry collector: a Cloudflare Worker in TypeScript, on the free plan, keeping the events in a D1 database in the EU, for 3 months. A nightly run deletes everything older. It never keeps the IP address, the browser or the country.</p>
+<p>Bonus: if I ever change the collector, the old one empties itself. Nothing to migrate.</p>
+<h2 id="the-path-of-one-event">The path of one event<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<figure class="sketch"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -16 584 435" width="584" height="435" role="img" aria-labelledby="the-path-of-one-event-title" font-family="Excalifont, 'Segoe Print', 'Comic Sans MS', cursive"><title id="the-path-of-one-event-title">On the device: the QuestCompleted domain event reaches the telemetry listener, Telemetry stamps it with install id, session id, game id and referral only with consent, and it is queued, at most 1,000, oldest dropped first. Over the network: it is sent in batches of at most 100 to the telemetry collector, which keeps it in D1 and deletes it after 90 days.</title><g><path d="M10.4 0.8 C164.9 -0.8, 319.2 0.8, 538.5 -0.4 C546.5 0.6, 548.0 4.3, 547.3 12.2 C552.0 14.6, 546.7 25.2, 547.0 34.1 C552.2 41.3, 548.8 44.6, 541.7 45.9 C375.4 47.8, 212.8 45.9, 11.1 46.4 C5.1 45.7, 1.3 39.7, 1.2 35.9 C3.4 29.1, 0.6 16.9, -2.1 10.9 C-1.0 1.7, 1.8 1.2, 8.4 -1.9 C11.5 0, 11.5 0, 11.5 0" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.8 -0.5 C117.6 1.2, 222.4 1.1, 537.9 -0.5 M11.3 -0.1 C195.3 1.7, 380.1 1.8, 538.5 -0.3 M538.5 0 C545.4 -1.1, 549.8 3.6, 550.4 12.9 M539.1 0.5 C548.1 -0.4, 550.4 3.6, 550.5 13.3 M550.0 13.0 C550.4 20.1, 550.9 25.9, 549.7 36.2 M549.4 11.6 C549.3 18.1, 550.4 23.2, 550.3 35.2 M550 34.5 C548.9 41.9, 545.4 45.9, 537.4 47.8 M551.0 35.0 C549.1 41.1, 544.1 46.9, 536.6 44.1 M538.6 45.8 C346.4 47.4, 153.2 46.9, 12.2 46.4 M538.2 46.3 C411.0 45.4, 283.1 45.5, 11.8 45.9 M11.5 46 C5.1 47.5, 1.6 41.8, -1.4 33.4 M12.7 44.6 C4.2 47.7, -0.8 43.1, 1.9 35.5 M-0.4 35.9 C1.7 25.4, 1.4 20.8, 0.4 12.6 M-0.4 33.6 C-0.4 25.4, -0.0 17.7, 0.3 12.0 M0 11.5 C0.6 5.2, 4.3 -1.3, 12.6 -1.7 M0.7 12.8 C1.2 3.3, 4.5 0.7, 12.8 1.4 M11.5 0 C11.5 0, 11.5 0, 11.5 0 M11.5 0 C11.5 0, 11.5 0, 11.5 0" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="275" y="27.8" font-size="19" fill="#a8460a" text-anchor="middle">On the device</text></g><g transform="rotate(-1 62 124)"><path d="M17.4 64.7 C52.0 64.7, 79.6 62.6, 108.5 63.1 C116.0 61.2, 127.1 71.0, 124.3 82.3 C121.9 112.2, 121.6 148.6, 121.1 169.0 C127.0 181.5, 118.6 183.9, 109.2 185.4 C87.2 188.4, 70.4 187.8, 21.3 183.8 C8.9 188.1, 3.0 182.5, -1.1 171.1 C-1.0 143.6, -3.2 118.7, 0.1 82.8 C1.3 65.0, 4.1 59.0, 17.9 62.3 C18 62, 18 62, 18 62" fill="#ffec99" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.8 63.5 C35.1 60.9, 54.6 61.7, 105.7 63.0 M17.8 61.2 C51.1 61.2, 83.0 62.5, 106.3 61.1 M106 62 C119.5 60.5, 124.0 66.9, 124.7 78.8 M105.9 62.3 C117.0 63.0, 123.0 68.6, 124.9 81.2 M124.2 78.4 C123.1 101.4, 124.2 122.4, 122.4 169.6 M124.2 80.2 C124.2 99.8, 123.6 118.1, 123.2 167.9 M124 168 C124.5 178.4, 116.9 187.7, 105.0 185.7 M124.9 166.8 C125.0 180.2, 117.7 186.1, 105.9 187.7 M104.9 186.3 C72.0 185.6, 36.9 187.1, 19.8 187.4 M106.5 186.8 C82.2 186.5, 56.5 186.1, 18.0 185.9 M18 186 C7.7 185.9, 1.6 178.3, 1.3 166.4 M16.6 184.7 C6.8 187.1, -0.1 180.7, -1.1 167.0 M-1.2 166.8 C-0.2 142.8, 0.4 115.8, 0.7 81.5 M0.2 167.6 C-0.2 143.0, -0.7 118.8, -0.1 79.4 M0 80 C0.9 66.2, 7.3 61.3, 16.9 61.9 M1.0 80.7 C1.1 66.5, 5.3 60.7, 18.0 61.6 M18 62 C18 62, 18 62, 18 62 M18 62 C18 62, 18 62, 18 62" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="127.5" font-size="14" fill="#9c4f00" text-anchor="middle">QuestCompleted</text></g><g transform="rotate(1 204 124)"><path d="M161.4 58.6 C178.2 62.3, 201.4 60.8, 246.1 58.6 C262.4 59.8, 267.4 66.7, 269.3 77.0 C264.5 108.7, 262.4 138.3, 263.1 170.4 C263.0 177.0, 258.5 183.2, 251.2 184.9 C220.7 184.9, 196.0 188.4, 160.7 187.3 C145.8 183.7, 139.8 180.7, 138.6 166.0 C139.2 131.0, 144.4 99.7, 144.2 79.3 C138.8 71.0, 146.3 61.6, 162.8 64.4 C160 62, 160 62, 160 62" fill="#eebefa" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M159.7 62.6 C178.6 60.8, 194.3 62.5, 248.8 61.6 M160.1 62.3 C194.5 61.5, 229.7 62.3, 248.7 62.7 M248 62 C260.1 63.6, 266.2 69.7, 267.0 79.7 M247.2 62.1 C260.2 60.3, 267.7 69.4, 267.3 80.5 M266.5 78.9 C267.1 111.8, 265.1 145.5, 266.6 169.6 M265.2 80.4 C265.9 113.1, 265.4 146.5, 265.9 167.1 M266 168 C264.6 180.7, 258.5 185.9, 247.1 187.3 M266.8 168.7 C264.8 181.6, 261.5 185.3, 249.7 187.1 M249.2 187.0 C228.9 185.8, 210.6 186.6, 161.8 184.2 M248.0 186.8 C221.3 185.4, 193.8 186.1, 159.2 186.0 M160 186 C146.6 184.3, 143.6 180.5, 142.3 169.6 M159.5 184.7 C149.1 186.4, 142.7 180.6, 142.1 169.2 M143.6 167.7 C139.9 144.7, 141.5 124.0, 143.0 78.3 M142.8 168.1 C142.4 133.7, 142.7 99.4, 141.6 80.1 M142 80 C143.3 66.7, 146.5 61.8, 160.3 63.5 M143.4 80.2 C143.0 69.6, 150.0 62.9, 158.7 63.8 M160 62 C160 62, 160 62, 160 62 M160 62 C160 62, 160 62, 160 62" fill="none" stroke="#9c36b5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="117.2" font-size="19" fill="#6a1f7d" text-anchor="middle">Telemetry</text><text x="204" y="140.3" font-size="19" fill="#6a1f7d" text-anchor="middle">listener</text></g><g transform="rotate(-1 346 124)"><path d="M298.6 59.4 C328.8 63.0, 358.5 62.0, 390.6 60.9 C402.1 65.2, 407.6 69.2, 407.5 78.6 C410.0 105.2, 406.3 128.0, 405.2 165.1 C405.8 179.3, 405.3 189.3, 393.2 184.4 C371.8 185.2, 350.0 186.1, 300.1 184.1 C289.4 186.1, 283.5 178.9, 285.2 167.6 C286.2 142.7, 285.2 116.0, 281.5 82.6 C283.1 70.3, 288.5 64.2, 301.0 59.8 C302 62, 302 62, 302 62" fill="#a5d8ff" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M300.7 61.7 C318.5 64.2, 337.6 63.4, 388.3 63.7 M302.5 61.7 C320.2 61.8, 339.5 62.0, 389.3 62.5 M390 62 C400.7 63.2, 408.5 68.9, 409.4 80.7 M388.5 61.9 C403.4 61.7, 408.3 66.1, 409.6 79.9 M408.7 79.4 C405.9 104.5, 408.2 133.4, 407.3 169.6 M408.0 80.5 C407.3 108.9, 408.8 138.0, 408.6 168.1 M408 168 C408.2 179.3, 403.7 187.7, 389.2 185.2 M408.7 167.0 C408.8 178.8, 401.2 184.6, 389.3 186.5 M389.9 187.7 C368.1 184.4, 349.0 184.4, 303.8 184.6 M389.5 186.8 C360.4 186.1, 329.3 186.0, 302.2 186.2 M302 186 C289.0 186.3, 285.6 179.2, 283.3 169.2 M302.5 184.8 C291.5 185.8, 285.5 180.4, 285.2 167.3 M284.8 168.7 C285.2 150.2, 284.2 128.7, 285.3 78.7 M283.5 168.6 C285.0 141.9, 284.3 115.1, 283.2 80.8 M284 80 C285.6 67.1, 289.4 62.4, 303.8 61.4 M285.7 79.6 C284.9 68.7, 290.6 60.9, 303.5 62.0 M302 62 C302 62, 302 62, 302 62 M302 62 C302 62, 302 62, 302 62" fill="none" stroke="#1971c2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="346" y="82.0" font-size="15" fill="#0f4c8a" text-anchor="middle">Only with</text><text x="346" y="100.3" font-size="15" fill="#0f4c8a" text-anchor="middle">consent:</text><text x="346" y="118.6" font-size="15" fill="#0f4c8a" text-anchor="middle">stamps install</text><text x="346" y="136.9" font-size="15" fill="#0f4c8a" text-anchor="middle">id, session id,</text><text x="346" y="155.2" font-size="15" fill="#0f4c8a" text-anchor="middle">game id,</text><text x="346" y="173.5" font-size="15" fill="#0f4c8a" text-anchor="middle">referral</text></g><g transform="rotate(2 488 124)"><path d="M442.7 60.2 C479.3 60.6, 508.8 60.2, 535.0 63.1 C541.7 63.8, 547.9 64.9, 552.5 80.1 C552.6 101.7, 547.1 117.7, 547.2 166.5 C548.6 181.6, 545.2 188.6, 535.1 183.9 C505.3 188.4, 475.6 186.7, 446.4 187.6 C433.1 188.5, 427.1 177.1, 424.9 169.3 C423.4 147.7, 423.0 132.2, 425.7 79.1 C427.3 69.5, 430.7 60.0, 446.0 62.0 C444 62, 444 62, 444 62" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M445.3 60.7 C462.0 62.5, 480.9 62.7, 531.3 62.3 M444.8 62.8 C465.4 62.3, 486.2 62.0, 531.7 62.3 M532 62 C544.9 62.8, 550.7 68.1, 551.7 81.7 M533.4 61.7 C542.4 63.1, 548.9 67.0, 552.0 79.3 M551.0 79.9 C549.9 100.9, 549.1 121.3, 551.6 169.6 M550.8 80.7 C550.6 104.6, 550.5 129.4, 549.5 167.3 M550 168 C548.3 181.6, 545.4 185.8, 531.3 186.8 M550.6 168.8 C548.6 180.1, 544.9 187.9, 533.1 186.0 M530.7 184.9 C507.4 188.2, 487.4 187.5, 445.8 185.0 M532.8 186.8 C497.8 186.8, 464.8 186.0, 443.5 186.3 M444 186 C431.5 184.8, 427.6 181.4, 424.4 168.8 M445.4 184.8 C433.8 185.1, 424.1 180.2, 424.2 169.5 M425.9 169.7 C425.3 134.5, 425.3 101.7, 427.6 79.1 M426.1 167.4 C425.9 150.1, 426.0 130.9, 426.7 79.7 M426 80 C424.3 67.6, 432.2 63.0, 443.6 63.0 M424.5 79.0 C426.8 67.7, 431.3 63.1, 444.2 60.1 M444 62 C444 62, 444 62, 444 62 M444 62 C444 62, 444 62, 444 62" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="488" y="84.6" font-size="18" fill="#495057" text-anchor="middle">Queued, at</text><text x="488" y="106.5" font-size="18" fill="#495057" text-anchor="middle">most 1,000,</text><text x="488" y="128.5" font-size="18" fill="#495057" text-anchor="middle">oldest</text><text x="488" y="150.5" font-size="18" fill="#495057" text-anchor="middle">dropped</text><text x="488" y="172.4" font-size="18" fill="#495057" text-anchor="middle">first</text></g><g><path d="M12.1 215.1 C68.8 218.1, 130.8 212.6, 253.4 213.2 C264.3 216.5, 268.9 219.2, 264.8 229.2 C263.4 232.6, 262.9 242.3, 263.3 250.4 C265.4 255.3, 261.3 264.0, 257.6 259.4 C203.2 263.3, 150.1 259.7, 11.3 260.7 C6.6 260.1, 2.8 260.3, -3.4 253.5 C2.2 245.1, 2.4 237.2, 1.8 229.9 C-3.2 220.5, 2.7 216.6, 9.6 218.1 C11.5 216, 11.5 216, 11.5 216" fill="#ffd8a8" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.7 217.2 C58.7 217.0, 108.2 218.0, 254.9 215.0 M10.9 216.1 C74.0 216.2, 136.1 215.6, 254.5 216.0 M254.5 216 C261.7 216.4, 266.9 219.1, 264.4 226.5 M255.2 215.5 C261.7 214.4, 267.6 219.6, 264.3 226.1 M267.2 227.8 C264.7 235.5, 264.5 245.5, 266.2 252.1 M265.9 228.3 C266.5 232.8, 266.5 238.3, 266.1 250.8 M266 250.5 C265.9 258.5, 263.2 263.6, 253.9 260.7 M266.5 249.6 C266.5 259.6, 260.7 263.2, 253.3 261.4 M255.3 261.6 C186.7 262.7, 118.4 261.6, 13.0 261.5 M254.7 262.6 C201.7 262.0, 149.3 262.3, 11.9 262.3 M11.5 262 C3.7 262.8, 1.5 258.2, 1.0 250.9 M10.3 260.9 C1.9 260.5, -1.1 258.2, -0.6 250.1 M-0.9 249.5 C1.1 241.0, -1.5 233.2, -1.7 227.0 M0.7 250.4 C-0.5 244.0, 0.4 235.5, 0.3 227.9 M0 227.5 C-1.3 219.9, 4.9 217.6, 12.5 214.9 M-1.2 225.9 C0.7 218.6, 5.9 215.1, 10.4 216.4 M11.5 216 C11.5 216, 11.5 216, 11.5 216 M11.5 216 C11.5 216, 11.5 216, 11.5 216" fill="none" stroke="#fd7e14" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="133" y="243.8" font-size="19" fill="#a8460a" text-anchor="middle">Over the network</text></g><g transform="rotate(1 62 340)"><path d="M20.8 277.7 C46.1 278.7, 70.9 279.5, 107.1 276.9 C117.7 277.1, 125.2 285.8, 125.8 299.3 C123.9 321.5, 121.7 348.3, 121.3 385.3 C124.2 395.4, 115.1 403.3, 109.1 399.0 C79.8 401.2, 52.1 401.0, 15.2 403.9 C3.6 402.5, -2.4 396.3, 1.2 381.8 C0.6 362.9, 1.4 345.6, -2.9 295.0 C-0.9 283.9, 5.1 281.2, 19.1 275.5 C18 278, 18 278, 18 278" fill="#e9ecef" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.2 278.5 C35.5 276.7, 53.9 278.9, 107.5 279.0 M17.6 277.5 C42.2 278.8, 66.1 277.6, 106.4 277.8 M106 278 C119.7 278.0, 125.1 282.5, 122.7 296.0 M106.0 277.3 C118.7 277.8, 124.2 284.7, 122.6 294.0 M125.5 296.8 C124.3 320.0, 124.7 344.8, 122.9 385.5 M124.7 295.2 C123.8 329.8, 123.9 363.5, 124.8 383.5 M124 384 C125.5 395.0, 118.6 401.8, 105.5 402.2 M124.4 385.0 C122.3 394.6, 118.4 402.4, 106.6 400.8 M105.7 402.3 C79.5 401.3, 50.7 402.8, 19.8 401.8 M105.8 402.8 C83.6 402.4, 62.7 402.0, 17.7 402.5 M18 402 C6.4 401.2, 1.5 394.7, 0.0 383.9 M17.7 400.9 C4.4 404.0, -0.4 395.9, 0.5 385.8 M-1.7 384.0 C-0.9 357.8, 1.0 330.6, -1.4 295.9 M-0.5 384.4 C-0.5 363.1, -0.5 343.2, -0.0 295.3 M0 296 C-1.0 284.5, 4.3 276.6, 16.9 278.5 M-0.8 297.4 C0.5 285.9, 6.6 279.3, 19.8 276.5 M18 278 C18 278, 18 278, 18 278 M18 278 C18 278, 18 278, 18 278" fill="none" stroke="#868e96" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="310.0" font-size="19" fill="#495057" text-anchor="middle">Sent in</text><text x="62" y="333.2" font-size="19" fill="#495057" text-anchor="middle">batches of</text><text x="62" y="356.3" font-size="19" fill="#495057" text-anchor="middle">at most</text><text x="62" y="379.5" font-size="19" fill="#495057" text-anchor="middle">100</text></g><g transform="rotate(-2 204 340)"><path d="M158.0 278.5 C196.7 279.3, 228.0 280.7, 244.7 279.2 C257.4 275.7, 265.5 281.5, 264.0 294.0 C266.4 318.0, 262.5 344.8, 263.4 386.7 C267.0 397.7, 261.9 402.6, 251.1 405.3 C230.9 401.5, 212.9 398.6, 161.5 400.7 C147.2 404.9, 141.2 394.5, 140.9 383.5 C144.6 357.0, 139.2 326.6, 141.2 298.3 C143.4 283.1, 147.3 277.0, 157.2 277.6 C160 278, 160 278, 160 278" fill="#b2f2bb" stroke="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158.2 277.5 C179.0 276.6, 193.6 279.7, 247.0 277.5 M159.9 278.6 C185.5 279.1, 212.8 279.1, 248.8 277.6 M248 278 C260.3 277.6, 267.4 285.2, 265.0 297.0 M247.3 277.2 C261.9 279.2, 264.8 285.5, 265.0 297.5 M267.7 297.3 C264.7 316.3, 265.7 332.7, 267.2 385.5 M265.7 295.3 C265.5 325.5, 265.8 355.0, 265.7 384.5 M266 384 C265.6 397.2, 260.3 403.6, 247.6 403.8 M266.3 383.3 C266.3 395.9, 258.0 401.6, 246.2 400.3 M246.5 403.0 C218.8 401.5, 189.1 402.3, 161.8 402.3 M247.3 402.7 C222.8 403.2, 198.2 402.0, 160.7 402.6 M160 402 C148.8 403.2, 143.5 397.0, 141.1 383.5 M160.7 401.0 C146.7 403.3, 142.4 395.7, 143.7 383.9 M143.1 385.0 C144.4 359.7, 143.7 338.8, 140.9 296.3 M142.1 383.1 C142.1 353.7, 141.1 323.7, 141.6 296.0 M142 296 C141.4 285.0, 147.1 277.1, 160.3 276.5 M141.5 296.8 C142.4 284.9, 147.2 277.3, 160.5 278.8 M160 278 C160 278, 160 278, 160 278 M160 278 C160 278, 160 278, 160 278" fill="none" stroke="#2f9e44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="204" y="300.6" font-size="18" fill="#1d6b2e" text-anchor="middle">Telemetry</text><text x="204" y="322.5" font-size="18" fill="#1d6b2e" text-anchor="middle">collector:</text><text x="204" y="344.5" font-size="18" fill="#1d6b2e" text-anchor="middle">D1, deleted</text><text x="204" y="366.5" font-size="18" fill="#1d6b2e" text-anchor="middle">after 90</text><text x="204" y="388.4" font-size="18" fill="#1d6b2e" text-anchor="middle">days</text></g></svg>
+</figure>
+<p>The game never waits on the network. If the collector is down, the batch stays queued for later. If the answer is lost, the rows already kept are ignored.</p>
+<h2 id="which-link">Which link?<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>The last piece was the channel. A link like <code>?ref=bluesky</code> gives the session a referral, and every product event of that session carries it. The game removes it from the address bar once read, so a bookmark doesn&rsquo;t count as Bluesky forever. Anything that isn&rsquo;t a lowercase word of up to 32 letters, digits and hyphens is dropped.</p>
+<h2 id="the-tradeoffs">The tradeoffs<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Players who decline are invisible.</strong> Every number undercounts.</li>
+<li><strong>Anyone can forge events.</strong> The address is public. The collector checks the shape, the origin and a rate limit, and that&rsquo;s it. Forging them gains nobody anything.</li>
+<li><strong>Every change asks everyone again.</strong> The privacy notice reached version 3 in three days. Each new field means every player sees the consent panel again.</li>
+</ul>
+<p>There is no data worth reading yet. No charts either, just SQL. And a first visitor&rsquo;s Main menu opened is never recorded: they accept after the menu has already opened.</p>
+<h2 id="what-i-took-from-it">What I took from it<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<ul>
+<li><strong>Measure before you market.</strong> Without counting, a weekly post is just noise you can&rsquo;t learn from.</li>
+<li><strong>Ask first, and ask again.</strong> Store nothing until the player accepts, and every new field costs a new consent.</li>
+<li><strong>Keep the least data for the shortest time.</strong> A 3-month retention also makes changing the collector free.</li>
+<li><strong>Free tiers hide their real limits.</strong> A fixed year, 20,000 events or a 7-day pause decided more than features did.</li>
+<li><strong>Listen, don&rsquo;t instrument.</strong> Telemetry reads the events already on the bus, so the game never changes for it.</li>
+</ul>
+<h2 id="next">Next<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg"></i></button></span></h2>
+<p>Now the posting starts. Every week, Bluesky, X, YouTube Shorts and Reddit, each with its own <code>?ref=</code>. Once a month, one SQL query: which channel brings players, and which brings players who finish Bats in the Meadow. Then change what doesn&rsquo;t work, and post again.</p>
+<p>Visibility is a loop, not a launch: post, measure, change, post again.</p>
+
+
+  <p class="ddd4d-saga-repo">Tessavar is open source. The code is on GitHub: <a href="https://github.com/maarkeez/tessavar">github.com/maarkeez/tessavar</a></p>
+  <nav class="ddd4d-saga-nav" aria-label="Saga parts"><a href="/sagas/tessavar-devlog/speaking-the-same-language/"><small>← Part 20</small>Speaking the same language</a><a class="is-next" href="/sagas/tessavar-devlog/worlds-anyone-can-build/"><small>Part 22 →</small>Worlds anyone can build</a>
+  </nav>
+  <section class="ddd4d-related">
+    <h2>Related notes</h2>
+    <ul class="ddd4d-latest"><li class="ddd4d-note-row">
+  <time datetime="2025-12-16">Dec 16</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-is-technology-independent/">Why Event Storming is technology-independent</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-11">Dec 11</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/why-event-storming-uses-past-tense/">Why Event Storming uses past tense</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-04">Dec 4</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/history-of-event-storming/">History of Event Storming</a><small>Event Storming, DDD</small>
+  </span>
+  
+  <a class="dx dx-explanation" href="/diataxis/explanation/">Explanation</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-12-02">Dec 2</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/command-syntax/">Command syntax</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-reference" href="/diataxis/reference/">Reference</a>
+
+</li>
+<li class="ddd4d-note-row">
+  <time datetime="2025-11-27">Nov 27</time>
+  <span class="ddd4d-note-main">
+    <a href="/notes/event-syntax/">Event syntax</a><small>Event Storming</small>
+  </span>
+  
+  <a class="dx dx-reference" href="/diataxis/reference/">Reference</a>
+
+</li>
+</ul>
+  </section>
+
+  <footer class="footline">
+              <i class='fa-fw fas fa-calendar'></i> Nov 17, 2026
+  </footer>
+</article>
+
+        </div>
+      </main>
+    </div>
+    <aside id="R-sidebar" class="default-animation">
+      <div id="R-header-topbar" class="default-animation"></div>
+      <div id="R-header-wrapper" class="default-animation">
+        <a id="R-logo" class="R-default direction-row" href="/index.html">
+          <span class="logo-title default-animation">DDD Blog</span>
+        </a>
+        <search><form action="/search/index.html" method="get">
+          <div class="searchbox default-animation">
+            <button class="search-detail" type="submit" title="Search (CTRL+ALT+f)"><i class="fas fa-fw fa-search"></i></button>
+            <label class="a11y-only" for="R-search-by">Search</label>
+            <input data-search-input id="R-search-by" name="search-by" class="search-by" type="search" placeholder="Search...">
+            <button class="search-clear" type="button" data-search-clear="" title="Clear search"><i class="fas fa-fw fa-times" title="Clear search"></i></button>
+          </div>
+        </form></search>
+      </div>
+      <div id="R-homelinks" class="default-animation">
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-homelinks default-animation">
+          <ul class="space collapsible-menu">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-headercontrols default-animation">
+          <ul class="">
+          </ul>
+        </div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+      </div>
+      <div id="R-content-wrapper" class="highlightable">
+        <div class="R-sidebarmenu R-shortcutmenu-main default-animation">
+          <ul class="enlarge morespace collapsible-menu">
+            <li class="" data-nav-id="/notes/index.html"><a class="padding default-animation" href="/notes/index.html">All notes<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-56ddd28e5c6776f76f8fbdd8face0232" class="collapsible-menu"></ul></li>
+            <li class="parent " data-nav-id="/sagas/index.html"><a class="padding default-animation" href="/sagas/index.html">Sagas<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-8bffe2d2b67c34bc2a83a459c95f0975" class="collapsible-menu">
+            <li class="parent alwaysopen " data-nav-id="/sagas/tessavar-devlog/index.html"><a class="padding default-animation" href="/sagas/tessavar-devlog/index.html">Tessavar devlog<i class="fa-fw fas fa-check read-icon"></i></a><ul id="R-subsections-4820e506059f219e91c4856bc5b332b1" class="collapsible-menu">
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-i-started-my-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-i-started-my-game/index.html">How I started my game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html"><a class="padding" href="/sagas/tessavar-devlog/building-the-cpu-brain-early/index.html">Building the CPU brain early<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html"><a class="padding" href="/sagas/tessavar-devlog/improving-the-workflow-to-add-new-effects-and-abilities/index.html">Improving the workflow to add new effects and abilities<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html"><a class="padding" href="/sagas/tessavar-devlog/cleaning-up-my-idea-backlog/index.html">Cleaning up my idea backlog<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-build-a-type-safe-eventbus-for-korge/index.html">How to build a type-safe EventBus for KorGE<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/scrollable-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/scrollable-battlefield/index.html">Scrollable battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html"><a class="padding" href="/sagas/tessavar-devlog/wang-auto-tiling-battlefield/index.html">Wang auto-tiling battlefield<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html"><a class="padding" href="/sagas/tessavar-devlog/the-cost-of-adding-a-simple-feature/index.html">The cost of adding a “simple” feature<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html"><a class="padding" href="/sagas/tessavar-devlog/explore-ui-design-with-ai/index.html">Explore UI design with AI<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/improved-game-feel/index.html"><a class="padding" href="/sagas/tessavar-devlog/improved-game-feel/index.html">Improved game feel<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/add-loot-mechanic/index.html"><a class="padding" href="/sagas/tessavar-devlog/add-loot-mechanic/index.html">Add loot mechanic<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/map-builder/index.html"><a class="padding" href="/sagas/tessavar-devlog/map-builder/index.html">Map builder<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/open-world/index.html"><a class="padding" href="/sagas/tessavar-devlog/open-world/index.html">Open world<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/game-economy/index.html"><a class="padding" href="/sagas/tessavar-devlog/game-economy/index.html">Game economy<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/architecture-redesign/index.html"><a class="padding" href="/sagas/tessavar-devlog/architecture-redesign/index.html">Architecture redesign<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/storybook/index.html"><a class="padding" href="/sagas/tessavar-devlog/storybook/index.html">Storybook<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html"><a class="padding" href="/sagas/tessavar-devlog/how-to-snapshot-a-game/index.html">How to snapshot a game<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html"><a class="padding" href="/sagas/tessavar-devlog/quests-rules-then-one-then-many/index.html">Quests<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html"><a class="padding" href="/sagas/tessavar-devlog/one-place-for-the-thumb/index.html">One place for the thumb<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/speaking-the-same-language/index.html"><a class="padding" href="/sagas/tessavar-devlog/speaking-the-same-language/index.html">Speaking the same language<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="active " data-nav-id="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html"><a class="padding" href="/sagas/tessavar-devlog/is-anyone-actually-playing/index.html">Is anyone actually playing?<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html"><a class="padding" href="/sagas/tessavar-devlog/worlds-anyone-can-build/index.html">Worlds anyone can build<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/effect-combos/index.html"><a class="padding" href="/sagas/tessavar-devlog/effect-combos/index.html">Effect combos<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html"><a class="padding" href="/sagas/tessavar-devlog/from-dark-navy-to-parchment/index.html">From dark navy to parchment<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html"><a class="padding" href="/sagas/tessavar-devlog/cooking-bat-wings-at-a-campfire/index.html">Cooking bat wings at a campfire<i class="fa-fw fas fa-check read-icon"></i></a></li></ul></li></ul></li>
+          </ul>
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-shortcuts default-animation">
+          <div class="nav-title padding">More</div>
+          <ul class="space collapsible-menu">
+            <li class="" data-nav-id="/topics/index.html"><a class="padding" href="/topics/index.html"><i class="fa-fw fas fa-compass"></i> Topics<i class="fa-fw fas fa-check read-icon"></i></a></li>
+            <li class="" data-nav-id="/tags/index.html"><a class="padding" href="/tags/index.html"><i class="fa-fw fas fa-tags"></i> Tags<i class="fa-fw fas fa-check read-icon"></i></a></li>
+          </ul>
+        </div>
+        <div id="R-footer-margin" class="default-animation"></div>
+        <div class="R-menu-divider default-animation">
+          <hr class="padding default-animation">
+        </div>
+        <div class="R-sidebarmenu R-shortcutmenu-footercontrols default-animation">
+          <ul class="">
+            <li class="R-variantswitcher">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-paint-brush"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <label class="a11y-only" for="R-select-variant">Theme</label>
+                  <select id="R-select-variant">
+                    <option id="R-select-variant-auto" value="auto" selected>Auto</option>
+                    <option id="R-select-variant-parchment-light" value="parchment-light">Parchment Light</option>
+                    <option id="R-select-variant-parchment-dark" value="parchment-dark">Parchment Dark</option>
+                  </select>
+                </div>
+                <div class="clear"></div>
+              </div>
+              <script>window.relearn.markVariant();</script>
+            </li>
+            <li class="R-historyclearer">
+              <div class="padding menu-control">
+                <i class="fa-fw fas fa-history"></i>
+                <span>&nbsp;</span>
+                <div class="control-style">
+                  <button>Clear History</button>
+                </div>
+                <div class="clear"></div>
+              </div>
+            </li>
+          </ul>
+        </div>
+<div id="R-footer" class="default-animation"><p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn" title="love"><i class="fas fa-heart"></i></a> by <a href="https://gohugo.io/">Hugo</a></p></div>
+      </div>
+    </aside>
+    <script src="/js/perfect-scrollbar/perfect-scrollbar.min.js?1796332116" defer></script>
+    <script src="/js/theme.js?1796332116" defer></script>
+    <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+  </body>
+</html>
