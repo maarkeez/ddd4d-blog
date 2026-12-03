@@ -1,5 +1,5 @@
 // Boards for notes/your-first-user-story-mapping-session. Run: node boards/your-first-user-story-mapping-session.mjs
-// Story map colours: activity orange (a bar over its tasks), task blue, story yellow, release line grey.
+// Story map colours (from the draft): activity blue (a bar over its tasks), task green, story yellow, release line grey.
 import { N, G, BAR_H, box, note, actor, text, write } from '../sketch.mjs';
 
 const col = (i) => i * (N + G);
@@ -36,17 +36,17 @@ const MAP = [
   },
 ];
 
-// One activity block: personas on top, the orange bar, blue tasks, yellow stories underneath.
+// One activity block: personas on top, the blue bar, green tasks, yellow stories underneath.
 // stories: false | 'drafted' (stacked in the order written) | 'sorted' (by priority row). line: draw the release line.
 function block(a, { y = 0, x = 0, stories = false, line = false } = {}) {
   const parts = [];
   const width = span(a.tasks.length);
   a.personas.forEach((p, i) => parts.push(actor(x + col(i) - 4, y, p)));
   const barY = y + N + 10, taskY = barY + BAR_H + 16, storyY = taskY + N + G;
-  parts.push(box('orange', x, barY, width, BAR_H, a.name));
+  parts.push(box('blue', x, barY, width, BAR_H, a.name));
   let bottom = taskY + N;
   a.tasks.forEach((t, i) => {
-    parts.push(note('blue', x + col(i), taskY, t.name));
+    parts.push(note('green', x + col(i), taskY, t.name));
     if (!stories) return;
     t.stories.forEach((st, k) => {
       const r = stories === 'sorted' ? st.row : k;
@@ -82,7 +82,7 @@ function personas() {
   let x = 0;
   return MAP.map((a) => {
     const w = span(a.personas.length);
-    const svg = a.personas.map((p, i) => actor(x + col(i) - 4, 0, p)).join('') + box('orange', x, N + 10, w, BAR_H, a.name);
+    const svg = a.personas.map((p, i) => actor(x + col(i) - 4, 0, p)).join('') + box('blue', x, N + 10, w, BAR_H, a.name);
     x += w + G * 2;
     return svg;
   }).join('');
@@ -92,19 +92,19 @@ const wishlist = MAP[1];
 
 write('ddd4d-blog/content/notes/your-first-user-story-mapping-session', {
   'map-1-activities': {
-    alt: 'Three orange activity notes scattered on the board: Register, Manage wishlist and Read books.',
-    svg: scattered.map(([x, y, r, i]) => box('orange', x, y, BAR_W, BAR_H, MAP[i].name, r)).join(''),
+    alt: 'Three blue activity notes scattered on the board: Register, Manage wishlist and Read books.',
+    svg: scattered.map(([x, y, r, i]) => box('blue', x, y, BAR_W, BAR_H, MAP[i].name, r)).join(''),
   },
   'map-2-backbone': {
     alt: 'The three activities in a row from left to right: Register, Manage wishlist, Read books. This is the backbone of the map.',
-    svg: MAP.map((a, i) => box('orange', backbone(i), 0, BAR_W, BAR_H, a.name)).join(''),
+    svg: MAP.map((a, i) => box('blue', backbone(i), 0, BAR_W, BAR_H, a.name)).join(''),
   },
   'map-3-personas': {
     alt: 'The backbone with its personas on top: a Reader and an Author over Register, and a Reader over Manage wishlist and over Read books.',
     svg: personas(),
   },
   'map-4-tasks': {
-    alt: 'Each activity now stretches over its blue tasks. Register: create reader account, create author account. Manage wishlist: search books, view book details, add book to wishlist, remove book from wishlist. Read books: start reading, update reading progress, mark book as read.',
+    alt: 'Each activity now stretches over its green tasks. Register: create reader account, create author account. Manage wishlist: search books, view book details, add book to wishlist, remove book from wishlist. Read books: start reading, update reading progress, mark book as read.',
     svg: map({}),
   },
   'map-5-stories': {

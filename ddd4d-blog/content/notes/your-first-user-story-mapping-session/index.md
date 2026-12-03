@@ -27,7 +27,7 @@ By the end of this exercise, you will have:
 You will need:
 
 - A whiteboard
-- Sticky notes in orange, blue and yellow
+- Sticky notes in blue, green and yellow
 - A marker, and some tape or a long strip of paper for the release line
 
 ## Step 1: Frame the problem
@@ -42,7 +42,7 @@ Every note you add from now on should help with this goal. When the group drifts
 
 Start with the big things a reader wants to do with the application.
 
-Use **orange notes**. In a story map, these are called **activities**.
+Use **blue notes**. In a story map, these are called **activities**.
 
 Write:
 
@@ -86,7 +86,7 @@ Look at each activity and ask:
 
 What does the user do to accomplish this?
 
-Write each answer on a **blue note**. These are the **tasks**. Place them in a row under their activity, from left to right, in the order the user does them. Stretch each activity so it sits on top of all its tasks.
+Write each answer on a **green note**. These are the **tasks**. Place them in a row under their activity, from left to right, in the order the user does them. Stretch each activity so it sits on top of all its tasks.
 
 Under **Register**:
 
