@@ -77,11 +77,7 @@ My plan said every button keeps its colour. That didn't last.
 
 With everything in one row, colour is all that tells the buttons apart. And Buy, the main action of the shop, looked exactly like Back. So the merchant's row became Leave, Sell and Buy, with Buy in blue, as Give and Finish turn are. Consume, Equip and Unequip followed. And Discard now asks first, in a row of its own, in red:
 
-```text
-Grey   the default         Back, Leave, Sell
-Blue   the main action     Finish turn, Give, Buy, Consume, Equip
-Red    can't be undone     Abandon, Quit to the menu, Discard
-```
+{{< sketch src="same-place-same-meaning.svg" >}}
 
 ## The price
 

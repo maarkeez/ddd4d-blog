@@ -31,6 +31,20 @@ function sharingTheWidth() {
   ].join('');
 }
 
+// What each colour of the row means, with the buttons that wear it.
+function sameMeaning() {
+  const lw = 200, g = 10, h = BAR_H, row = (i) => i * (h + 14);
+  const bw = (b) => Math.max(80, b.length * 9.5 + 24);
+  const rows = [
+    ['grey', 'Grey: the default', ['Back', 'Leave', 'Sell']],
+    ['blue', 'Blue: the main action', ['Finish turn', 'Give', 'Buy', 'Consume', 'Equip']],
+    ['red', "Red: can't be undone", ['Abandon', 'Quit to the menu', 'Discard']],
+  ];
+  return rows.map(([c, label, buttons], i) =>
+    box(c, 0, row(i), lw, h, label, i % 2 ? 0.8 : -0.8) +
+    buttons.map((b, j) => box(c, lw + 18 + buttons.slice(0, j).reduce((a, x) => a + bw(x) + g, 0), row(i), bw(b), h, b)).join('')).join('');
+}
+
 write('ddd4d-blog/content/sagas/tessavar-devlog/one-place-for-the-thumb', {
   'sharing-the-width': {
     alt: 'Three action rows of the same width. A lone Back fills the whole row. Back and Abandon, in red, share it in halves. Leave, Sell and Buy, in blue, share it in thirds. The first button always starts on the left.',
@@ -39,5 +53,9 @@ write('ddd4d-blog/content/sagas/tessavar-devlog/one-place-for-the-thumb', {
   'the-hole-left-behind': {
     alt: 'Under an orange bar asking what goes in the hole, three red notes: a longer description leaves a blank band, shrinking leaves a gap above the row, growing adds almost nothing. A green note: spread, the panel keeps its height and evens out its gaps.',
     svg: theHoleLeftBehind(),
+  },
+  'same-place-same-meaning': {
+    alt: 'Three colours of the action row. Grey, the default: Back, Leave, Sell. Blue, the main action: Finish turn, Give, Buy, Consume, Equip. Red, can not be undone: Abandon, Quit to the menu, Discard.',
+    svg: sameMeaning(),
   },
 });
