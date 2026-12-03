@@ -1,6 +1,6 @@
 +++
 title = 'The cost of adding a “simple” feature'
-date = '2026-01-13'
+date = '2026-10-05'
 draft = false
 description = 'How terrain that heals or damages a unit reached the battlefield, the effect system, the Wang transitions, the tests and the CPU brain.'
 

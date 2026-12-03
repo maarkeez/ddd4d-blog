@@ -1,6 +1,6 @@
 +++
 title = 'Game economy'
-date = '2026-02-03'
+date = '2026-10-30'
 draft = false
 description = 'Gold, one slice at a time: a price, a merchant, buying and selling, and something worth buying, each shipped on its own.'
 

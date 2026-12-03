@@ -1,6 +1,6 @@
 +++
 title = 'Improved game feel'
-date = '2026-01-20'
+date = '2026-10-11'
 draft = false
 description = 'How I made combat smoother and easier to follow without changing the combat mechanics, through animations, camera focus, contrast and simpler action counters.'
 

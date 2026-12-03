@@ -1,6 +1,6 @@
 +++
 title = 'From dark navy to parchment'
-date = '2026-03-10'
+date = '2026-11-30'
 draft = false
 description = 'Giving the HUD a look of its own: three themes compared on screenshots, contrast and text size held by tests, and the small problems the dark panels had been hiding.'
 

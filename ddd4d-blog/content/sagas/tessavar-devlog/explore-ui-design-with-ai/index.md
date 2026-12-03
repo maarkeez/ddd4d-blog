@@ -1,6 +1,6 @@
 +++
 title = 'Explore UI design with AI'
-date = '2026-01-15'
+date = '2026-10-09'
 draft = false
 description = 'How I used AI as a design consultant to improve the look of the game, and why the design brief turned out to matter more than the assets.'
 

@@ -23,6 +23,8 @@ New files start as `draft = true`. Set it to `false` to publish.
 
 Posts come out on a fixed rhythm, one every Tuesday and Thursday. A post's `date` is its slot: the next Tuesday or Thursday after the newest published post (notes and saga parts share one schedule). Write it as a plain day, such as `date = '2025-12-18'`. Everything that sorts or shows dates (Latest, topic grids, saga part lists, the date under each title) uses this value.
 
+The Tessavar devlog saga is the exception. A part's `date` is the `date:` at the top of its entry in `maarkeez/tessavar` `docs/devlog/`, even when that day isn't a Tuesday or Thursday. Entries without one count backwards in Tuesday and Thursday slots from the earliest dated entry.
+
 The archetypes fill in today's date. Replace it with the slot before publishing. Never use a future date: Hugo does not build pages dated in the future.
 
 ## Notes

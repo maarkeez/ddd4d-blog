@@ -1,6 +1,6 @@
 +++
 title = 'Add loot mechanic'
-date = '2026-01-22'
+date = '2026-10-15'
 draft = false
 description = 'Turning enemy drops into tactical decisions: loot on battlefield tiles, individual inventories, and equipment built on the existing effect system.'
 

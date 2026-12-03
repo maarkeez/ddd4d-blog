@@ -1,6 +1,6 @@
 +++
 title = 'How to build a type-safe EventBus for KorGE'
-date = '2026-01-01'
+date = '2026-09-22'
 draft = false
 description = 'How my first EventBus was more generic than the game needed, and how I replaced it with a small typed contract and a queued in-memory adapter.'
 

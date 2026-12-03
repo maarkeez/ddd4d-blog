@@ -1,6 +1,6 @@
 +++
 title = 'Cleaning up my idea backlog'
-date = '2025-12-30'
+date = '2026-09-17'
 draft = false
 description = 'How a todo list of 30 to 40 mixed ideas started pulling me off course, and how separate queues, the current milestone and temporal notes keep me focused.'
 

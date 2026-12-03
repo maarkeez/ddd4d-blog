@@ -1,6 +1,6 @@
 +++
 title = 'How I started my game'
-date = '2025-12-18'
+date = '2026-09-08'
 draft = false
 description = 'Why I started Tessavar with a small prototype instead of a design document, and how I ended up writing it in Kotlin with KorGE.'
 

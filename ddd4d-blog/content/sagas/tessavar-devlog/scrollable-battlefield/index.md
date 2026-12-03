@@ -1,6 +1,6 @@
 +++
 title = 'Scrollable battlefield'
-date = '2026-01-06'
+date = '2026-09-23'
 draft = false
 description = 'How a 10x10 map that did not fit the screen became a fixed viewport over a draggable grid, in two small iterations.'
 

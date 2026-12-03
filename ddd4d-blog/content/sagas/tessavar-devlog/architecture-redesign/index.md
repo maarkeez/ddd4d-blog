@@ -1,6 +1,6 @@
 +++
 title = 'Architecture redesign'
-date = '2026-02-05'
+date = '2026-10-30'
 draft = false
 description = 'Untangling the cycles: a generated dependency report, one pattern for every two-way dependency, and tests that refuse to let the graph drift back.'
 

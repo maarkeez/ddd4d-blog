@@ -1,6 +1,6 @@
 +++
 title = 'Worlds anyone can build'
-date = '2026-03-03'
+date = '2026-11-21'
 draft = false
 description = 'From a file to a community world: a world builder that places everything, a pull request instead of a server, and a layout that gives a phone screen to the world.'
 

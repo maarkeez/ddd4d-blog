@@ -1,6 +1,6 @@
 +++
 title = 'Quests'
-date = '2026-02-17'
+date = '2026-11-03'
 draft = false
 description = 'Rules, then one, then many: quests built in three slices, from a system with no view to a journal of side quests.'
 

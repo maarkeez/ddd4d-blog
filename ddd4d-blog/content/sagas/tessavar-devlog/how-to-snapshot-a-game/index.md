@@ -1,6 +1,6 @@
 +++
 title = 'How to snapshot a game'
-date = '2026-02-12'
+date = '2026-10-31'
 draft = false
 description = 'Saving a game without replaying events or one giant state object: each subdomain snapshots itself, and a golden fixture pins the format.'
 

@@ -1,6 +1,6 @@
 +++
 title = 'Map builder'
-date = '2026-01-27'
+date = '2026-10-17'
 draft = false
 description = 'Shortening the feedback loop with a visual map builder that reuses the battlefield, stays fast on 128 x 128 maps, and imports files on every platform.'
 

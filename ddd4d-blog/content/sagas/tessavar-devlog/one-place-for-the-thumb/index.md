@@ -1,6 +1,6 @@
 +++
 title = 'One place for the thumb'
-date = '2026-02-19'
+date = '2026-11-03'
 draft = false
 description = 'Moving every panel action into one row at the level of Finish turn, and what that cost: a hole in each panel, a new owner for each button, and colours that mean something.'
 

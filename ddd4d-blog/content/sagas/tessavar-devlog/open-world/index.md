@@ -1,6 +1,6 @@
 +++
 title = 'Open world'
-date = '2026-01-29'
+date = '2026-10-19'
 draft = false
 description = 'From tactical battles to a living world: extending the battle architecture with exploration, wandering enemies, dynamic engagement and NPCs, without a rewrite.'
 

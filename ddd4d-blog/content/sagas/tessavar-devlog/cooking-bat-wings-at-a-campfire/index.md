@@ -1,6 +1,6 @@
 +++
 title = 'Cooking bat wings at a campfire'
-date = '2026-03-12'
+date = '2026-11-30'
 draft = false
 description = 'Turning loot into dinner: a recipe subdomain the inventory never hears of, one generic request to change an inventory, and three ways in judged on video.'
 

@@ -1,6 +1,6 @@
 +++
 title = 'Effect combos'
-date = '2026-03-05'
+date = '2026-11-30'
 draft = false
 description = 'Effects you can chain and read: two small outcomes that make effects interact, and the icons, counts and turns left that let the player see why.'
 

@@ -1,6 +1,6 @@
 +++
 title = 'Storybook'
-date = '2026-02-10'
+date = '2026-10-30'
 draft = false
 description = 'Every view, in every state: a live Storybook for a KorGE game, a link per story, and 38 views moved off the domain.'
 

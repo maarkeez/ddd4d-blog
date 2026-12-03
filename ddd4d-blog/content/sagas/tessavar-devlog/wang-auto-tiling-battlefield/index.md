@@ -1,6 +1,6 @@
 +++
 title = 'Wang auto-tiling battlefield'
-date = '2026-01-08'
+date = '2026-10-01'
 draft = false
 description = 'How smoothing the borders between terrains with Wang tiles turned into questions of validity, occupancy and who owns a transition.'
 

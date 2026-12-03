@@ -1,6 +1,6 @@
 +++
 title = 'Speaking the same language'
-date = '2026-02-24'
+date = '2026-11-10'
 draft = false
 description = 'Settling the words of the game one subdomain at a time, for players, code and coding agents alike: 25 sections, 321 terms and every save version broken on the way.'
 

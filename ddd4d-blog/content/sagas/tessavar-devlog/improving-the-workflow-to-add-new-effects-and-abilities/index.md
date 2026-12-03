@@ -1,6 +1,6 @@
 +++
 title = 'Improving the workflow to add new effects and abilities'
-date = '2025-12-25'
+date = '2026-09-15'
 draft = false
 description = 'How a painful venom ability made me question the domain model underneath it, and how naming effect application made Summon Unit easy to add.'
 

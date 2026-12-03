@@ -1,6 +1,6 @@
 +++
 title = 'Is anyone actually playing?'
-date = '2026-02-26'
+date = '2026-11-17'
 draft = false
 description = 'Counting players before sharing the game: consent first, a free telemetry collector of my own, and the least data for the shortest time.'
 

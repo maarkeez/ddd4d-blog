@@ -1,6 +1,6 @@
 +++
 title = 'Building the CPU brain early'
-date = '2025-12-23'
+date = '2026-09-10'
 draft = false
 description = 'Why a random opponent made my prototype impossible to judge, and why I gave Tessavar a Utility AI before anything else.'
 
