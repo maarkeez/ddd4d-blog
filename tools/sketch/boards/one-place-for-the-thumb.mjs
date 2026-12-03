@@ -16,7 +16,26 @@ function theHoleLeftBehind() {
   ].join('');
 }
 
+// The action row: buttons share the whole width, the first one on the left.
+function sharingTheWidth() {
+  const W = 3 * N + 2 * G, H = BAR_H, gap = 12, row = (i) => i * (H + 16);
+  const split = (n) => (W - gap * (n - 1)) / n;
+  const two = split(2), three = split(3);
+  return [
+    box('grey', 0, row(0), W, H, 'Back'),
+    box('grey', 0, row(1), two, H, 'Back'),
+    box('red', two + gap, row(1), two, H, 'Abandon'),
+    box('grey', 0, row(2), three, H, 'Leave'),
+    box('grey', three + gap, row(2), three, H, 'Sell'),
+    box('blue', 2 * (three + gap), row(2), three, H, 'Buy'),
+  ].join('');
+}
+
 write('ddd4d-blog/content/sagas/tessavar-devlog/one-place-for-the-thumb', {
+  'sharing-the-width': {
+    alt: 'Three action rows of the same width. A lone Back fills the whole row. Back and Abandon, in red, share it in halves. Leave, Sell and Buy, in blue, share it in thirds. The first button always starts on the left.',
+    svg: sharingTheWidth(),
+  },
   'the-hole-left-behind': {
     alt: 'Under an orange bar asking what goes in the hole, three red notes: a longer description leaves a blank band, shrinking leaves a gap above the row, growing adds almost nothing. A green note: spread, the panel keeps its height and evens out its gaps.',
     svg: theHoleLeftBehind(),

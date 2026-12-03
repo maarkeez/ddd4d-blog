@@ -38,11 +38,7 @@ Some buttons stayed out:
 
 A Back of fixed width leaves part of the row empty. So the buttons share the whole width equally:
 
-```text
-[             Back             ]
-[     Back     ] [   Abandon   ]
-[ Leave ] [  Sell  ] [   Buy   ]
-```
+{{< sketch src="sharing-the-width.svg" >}}
 
 A lone button fills the row. And the first one always starts on the left, so Back doesn't jump when stepping out.
 
