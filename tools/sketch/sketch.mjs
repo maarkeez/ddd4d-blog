@@ -83,14 +83,14 @@ export function box(color, x, y, w, h, label = '', rot = 0) {
 /** A square sticky note. */
 export const note = (color, x, y, label, rot = 0) => box(color, x, y, N, N, label, rot);
 
-/** A person: stick figure on top of a yellow name bar, N tall in total. */
-export function actor(x, y, name) {
+/** A person: stick figure on top of a name bar (yellow unless color is given), N tall in total. */
+export function actor(x, y, name, color = 'actor') {
   const o = { seed: seed++, roughness: 0.8, strokeWidth: 2.4, stroke: 'currentColor' };
   const cx = x + ACTOR_W / 2, t = y + 2;
   const head = gen.ellipse(cx, t + 18, 36, 40, o);
   const body = gen.path(`M${cx - 5},${t + 37} C${cx - 26},${t + 46} ${cx - 38},${t + 72} ${cx - 38},${t + 82} ` +
     `L${cx + 36},${t + 81} C${cx + 34},${t + 68} ${cx + 24},${t + 46} ${cx + 5},${t + 37}`, o);
-  return `<g>${paths(head)}${paths(body)}</g>` + box('actor', x, y + N - 40, ACTOR_W, 40, name);
+  return `<g>${paths(head)}${paths(body)}</g>` + box(color, x, y + N - 40, ACTOR_W, 40, name);
 }
 
 /** A light grey dotted arrow. Use only where a path diverges. bend curves it (px, either sign). */

@@ -1,5 +1,6 @@
 // Boards for notes/your-first-user-story-mapping-session. Run: node boards/your-first-user-story-mapping-session.mjs
-// Story map colours (from the draft): activity blue (a bar over its tasks), task green, story yellow, release line grey.
+// Story map colours (from the draft): persona orange (under a stick figure), activity blue (a bar over its tasks), task green, story yellow, release line grey.
+const PERSONA = 'orange';
 import { N, G, BAR_H, box, note, actor, text, write } from '../sketch.mjs';
 
 const col = (i) => i * (N + G);
@@ -41,7 +42,7 @@ const MAP = [
 function block(a, { y = 0, x = 0, stories = false, line = false } = {}) {
   const parts = [];
   const width = span(a.tasks.length);
-  a.personas.forEach((p, i) => parts.push(actor(x + col(i) - 4, y, p)));
+  a.personas.forEach((p, i) => parts.push(actor(x + col(i) - 4, y, p, PERSONA)));
   const barY = y + N + 10, taskY = barY + BAR_H + 16, storyY = taskY + N + G;
   parts.push(box('blue', x, barY, width, BAR_H, a.name));
   let bottom = taskY + N;
@@ -82,7 +83,7 @@ function personas() {
   let x = 0;
   return MAP.map((a) => {
     const w = span(a.personas.length);
-    const svg = a.personas.map((p, i) => actor(x + col(i) - 4, 0, p)).join('') + box('blue', x, N + 10, w, BAR_H, a.name);
+    const svg = a.personas.map((p, i) => actor(x + col(i) - 4, 0, p, PERSONA)).join('') + box('blue', x, N + 10, w, BAR_H, a.name);
     x += w + G * 2;
     return svg;
   }).join('');
