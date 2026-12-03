@@ -33,6 +33,12 @@ h1,
   text-transform: none;
 }
 
+/* Sidebar site title: the theme sets line-height 1 with overflow hidden, which cuts
+   off Fraunces' descenders (the "g" in "Blog"). Give the line room for them. */
+#R-logo.R-default {
+  line-height: 1.3;
+}
+
 /* ---------- DDD4D navigation: home hubs, Diátaxis badges, sagas (see CONTENT.md) ---------- */
 :root {
   --DX-tutorial: var(--BOX-GREEN-color);
@@ -58,7 +64,7 @@ h1,
 .dx-saga { --DX-color: var(--DX-saga); }
 .dx-saga::before { border-radius: 1px; transform: rotate(45deg); }
 
-#R-body h1.ddd4d-home-title { text-wrap: balance; margin-bottom: .2em; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; }
+#R-body h1.ddd4d-home-title { text-wrap: balance; margin-bottom: .2em; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15; overflow: visible; } /* the theme's h1 overflow-x:hidden turns overflow-y into auto, and the tight line-height leaves a 1px scroll */
 .ddd4d-intro { color: var(--DDD4D-muted); max-width: 64ch; }
 .ddd4d-intro p { margin: .4em 0; }
 .ddd4d-section { margin-top: 2.4rem; }
