@@ -18,7 +18,7 @@ The examples come from the book tracking application used in [Your first User St
 
 | Color | Element | Purpose |
 | --- | --- | --- |
-| Orange, with a stick figure | Persona | A kind of user who performs an activity. |
+| White, with a stick figure | Persona | A kind of user who performs an activity. |
 | Blue | Activity | A big thing the user wants to do with the product. Stretched as a bar over its tasks. |
 | Green | Task | A step the user takes to complete an activity. |
 | Yellow | Story | One piece of functionality for a task, written as "As a persona, I want something so that a benefit". |

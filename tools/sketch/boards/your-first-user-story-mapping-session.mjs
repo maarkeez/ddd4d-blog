@@ -1,6 +1,6 @@
 // Boards for notes/your-first-user-story-mapping-session. Run: node boards/your-first-user-story-mapping-session.mjs
-// Story map colours (from the draft): persona orange (under a stick figure), activity blue (a bar over its tasks), task green, story yellow, release line grey.
-const PERSONA = 'orange';
+// Story map colours (from the draft): persona white (under a stick figure), activity blue (a bar over its tasks), task green, story yellow, release line grey.
+const PERSONA = 'white';
 import { N, G, BAR_H, box, note, actor, text, write } from '../sketch.mjs';
 
 const col = (i) => i * (N + G);

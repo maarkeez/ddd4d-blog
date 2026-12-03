@@ -27,7 +27,7 @@ By the end of this exercise, you will have:
 You will need:
 
 - A whiteboard
-- Sticky notes in blue, green, yellow and orange
+- Sticky notes in blue, green, yellow and white
 - A marker, and some tape or a long strip of paper for the release line
 
 ## Step 1: Frame the problem
@@ -68,7 +68,7 @@ This row is the **backbone** of the map. It tells the story of the product from 
 
 Ask: who does each activity?
 
-Place a **persona** above each activity, drawn as a small figure over an **orange note** with its name. If two personas share an activity, place both, side by side.
+Place a **persona** above each activity, drawn as a small figure over a **white note** with its name. If two personas share an activity, place both, side by side.
 
 In our application:
 

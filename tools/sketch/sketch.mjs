@@ -17,6 +17,7 @@ export const COLORS = {
   orange: { fill: '#ffd8a8', stroke: '#fd7e14', ink: '#a8460a' },
   red:    { fill: '#ffc9c9', stroke: '#e03131', ink: '#a51d1d' },
   grey:   { fill: '#e9ecef', stroke: '#868e96', ink: '#495057' },
+  white:  { fill: '#fffdf8', stroke: '#a68a64', ink: '#5c4630' }, // warm paper white, for story map personas
 };
 // Event Storming names for the colours.
 const ALIAS = { event: 'yellow', command: 'blue', policy: 'purple', view: 'green', entity: 'orange', actor: 'yellow', hotspot: 'red' };

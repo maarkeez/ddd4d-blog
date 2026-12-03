@@ -1,9 +1,9 @@
 // Boards for notes/user-story-mapping-color-legend. Run: node boards/user-story-mapping-color-legend.mjs
-// Story map colours: persona orange (under a stick figure), activity blue (a bar over its tasks), task green,
+// Story map colours: persona white (under a stick figure), activity blue (a bar over its tasks), task green,
 // story yellow, release line grey. Not the Event Storming palette.
 import { N, G, BAR_H, box, note, actor, text, write } from '../sketch.mjs';
 
-const PERSONA = 'orange';
+const PERSONA = 'white';
 const col = (i) => i * (N + G);
 const LINE_GAP = 56; // room for the release line between story rows
 
@@ -28,7 +28,7 @@ function slice({ personas, activity, tasks }) {
 
 write('ddd4d-blog/content/notes/user-story-mapping-color-legend', {
   template: {
-    alt: 'The template: a stick figure Persona over an orange name sits on top of a blue Activity bar. The bar stretches over two green Task notes, each with yellow Story notes in a column underneath. A grey release line runs under the top row of stories.',
+    alt: 'The template: a stick figure Persona over a white name sits on top of a blue Activity bar. The bar stretches over two green Task notes, each with yellow Story notes in a column underneath. A grey release line runs under the top row of stories.',
     svg: slice({
       personas: ['Persona'],
       activity: 'Activity',
