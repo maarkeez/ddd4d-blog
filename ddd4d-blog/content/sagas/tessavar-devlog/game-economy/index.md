@@ -30,7 +30,7 @@ I kept the scope deliberately small:
 
 ## Four plans in a day
 
-My first instinct was a single plan for the whole economy. I dropped it: every decision at once, and nothing playable for days. Instead, I wrote four plans and built them all on the 20th of October.
+My first instinct was a single plan for the whole economy. I dropped it: every decision at once, and nothing playable for days. Instead, I wrote four plans and built them all in one day.
 
 {{< sketch src="four-slices.svg" >}}
 
