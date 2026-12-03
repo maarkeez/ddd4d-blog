@@ -1,3 +1,0 @@
-# Sagas
-
-{{< saga-list >}}
