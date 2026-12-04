@@ -48,7 +48,7 @@ tags = ['bounded-context', 'ubiquitous-language']
   - *reference*: exact facts to look up: patterns, notation, checklists.
   
   If a draft mixes two types, split it into two notes and link them.
-- **`topics`**: slugs of folders in `content/topics/`. Topics are chosen by hand. To add one, create `content/topics/<slug>/_index.md` with `title`, `linkTitle` (short name), `description` (one sentence) and `weight` (order on the home page).
+- **`topics`**: slugs of folders in `content/topics/`. Topics are chosen by hand. To add one, create `content/topics/<slug>/_index.md` with `title`, `linkTitle` (short name), `description` (one sentence) and `weight` (order on the home page). Add `hide_on_home = true` to keep a topic off the home page while it has no notes of its own; its topic page and links still work.
 - **`tags`**: lowercase, words joined by dashes, singular (`aggregate`, not `Aggregates`). Reuse existing tags before inventing new ones. Tags drive "Related notes" at the end of every post, so they are how ideas link across topics and sagas.
 - **`description`**: one sentence. Shown in lists and search.
 - **`featured`** (optional): topic slugs whose home page card should show this note in its Diátaxis slot, such as `featured = ['event-storming']`. Feature at most one note per type and topic. A slot with no featured note shows the newest note of that type.
