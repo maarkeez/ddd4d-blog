@@ -1,7 +1,7 @@
 +++
 title = 'How to facilitate a User Story Mapping session'
 date = '2025-12-30'
-draft = true
+draft = false
 description = 'Prepare and run a User Story Mapping workshop, from framing the problem and finding personas to splitting stories, slicing milestones and keeping the map alive.'
 
 diataxis = ['how-to']
