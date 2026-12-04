@@ -1,5 +1,5 @@
 {{- /* DDD4D home: intro, topic hubs, sagas, latest, tags. See CONTENT.md for the content model. */ -}}
-{{- $topics := (site.GetPage "/topics").Pages.ByWeight }}
+{{- $topics := where (site.GetPage "/topics").Pages.ByWeight "Params.hide_on_home" "!=" true }}
 {{- $sagas := (site.GetPage "/sagas").Sections.ByWeight }}
 {{- $latest := where site.RegularPages "Section" "in" (slice "notes" "sagas") }}
 <article class="home ddd4d-home">
